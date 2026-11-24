@@ -1,7 +1,7 @@
 # 🎛️ Central de Links — Destrava Tech
 
 Modo de gerenciamento escolhido pelo proprietário: **Central de links** (acompanhar tudo diretamente pelos painéis).
-Atualizado: 2026-11-24 · Status do site no ar: **PUBLICADO** 🟢 — versão 0.2.3 (ícones Lucide + botão de animações), publicada com autorização explícita do proprietário. O alias abaixo permanece o mesmo.
+Atualizado: 2026-11-24 · Status do site no ar: **PUBLICADO** 🟢 — versão 0.2.3 (ícones Lucide + botão de animações), publicada com autorização explícita do proprietário. A versão 0.2.4 (GTM + XSL do sitemap) está preparada e commitada localmente, **ainda sem deploy**. O alias abaixo permanece o mesmo.
 
 ## O site
 
@@ -11,6 +11,7 @@ Atualizado: 2026-11-24 · Status do site no ar: **PUBLICADO** 🟢 — versão 0
 | 📚 Todos os guias | https://destrava-tech-rho.vercel.app/guias/ |
 | 🔒 Política de Privacidade | https://destrava-tech-rho.vercel.app/privacidade/ |
 | 🗺️ Sitemap (para o Google) | https://destrava-tech-rho.vercel.app/sitemap-index.xml |
+| 🎨 Folha de estilo do sitemap | https://destrava-tech-rho.vercel.app/sitemap.xsl |
 
 ### Rotas da expansão 0.2.0 (já no ar)
 
@@ -21,7 +22,7 @@ Atualizado: 2026-11-24 · Status do site no ar: **PUBLICADO** 🟢 — versão 0
 | 📄 Páginas fixas EN / ES | `/en/{sobre,contato,privacidade,termos}/` · `/es/{sobre,contato,privacidade,termos}/` |
 | ❌ 404 personalizada | qualquer caminho inexistente |
 | 🔍 Verificação do Google | `/googlee2e464378dc22f96.html` |
-| 🗺️ Sitemap com hreflang | `/sitemap-index.xml` → `/sitemap-0.xml` (60 URLs, 180 alternates) |
+| 🗺️ Sitemap com hreflang | `/sitemap-index.xml` → `/sitemap-0.xml` (60 URLs, 180 alternates), com folha local `/sitemap.xsl` |
 
 O arquivo de verificação do Google, `ads.txt`, `robots.txt` e `favicon.svg` vêm de `public/` e são copiados byte a byte; a 404, `sitemap-index.xml` e `sitemap-0.xml` são gerados pelo build. Todos foram confirmados no ar após a publicação.
 
@@ -40,11 +41,12 @@ O arquivo de verificação do Google, `ads.txt`, `robots.txt` e `favicon.svg` v�
 |---|---|---|
 | 💰 AdSense | https://adsense.google.com/ | Configurado e com revisão solicitada — aguardando decisão do Google |
 | 🔍 Search Console | https://search.google.com/search-console | Propriedade verificada; **sitemap lido pelo Google com as 60 páginas**; falta pedir indexação da home e aguardar |
+| 🤖 MCP Search Console (OpenCode) | Ferramenta `search-console` | Instalado globalmente e registrado na skill `service-hub-connector`; login do Google pendente (`npx search-console-mcp setup`). Somente leitura por padrão |
 | 📋 Regras do AdSense | https://support.google.com/adsense/answer/9724 | Consulta |
 
 Verificação de propriedade **não** indexa o site: ela só prova ao Google que você controla a URL. O sitemap já foi **lido com sucesso pelo Google (60 páginas)** — não há mais nada a enviar em *Sitemaps*. Falta apenas abrir o Search Console → **Inspecionar qualquer URL** → cole `https://destrava-tech-rho.vercel.app/` → **Solicitar indexação** e aguardar. Métodos extras de verificação (tag HTML, Analytics, Tag Manager, DNS) são apenas **redundância de posse**, não etapa de indexação. Ver detalhes em `docs/pending-actions.md`.
 
-`https://destrava-tech-rho.vercel.app/sitemap-index.xml` pode parecer "HTML puro" no navegador: é XML cru exibido como texto, comportamento normal. Ele só aponta para `sitemap-0.xml`, onde estão as 60 URLs; o Google confirmou a leitura completa.
+`https://destrava-tech-rho.vercel.app/sitemap-index.xml` aponta para `sitemap-0.xml`, onde estão as 60 URLs; o Google confirmou a leitura completa. Desde a 0.2.4 os dois XML declaram a folha local `/sitemap.xsl`: ela é aplicada em Firefox/Safari, mas o Chrome 158 (17/11/2026) desativou XSLT e mostra o XML no visualizador nativo. Isso não muda o que o Google lê.
 
 ## Gerenciadores locais (Service Hub — já rodando)
 

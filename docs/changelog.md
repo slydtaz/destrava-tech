@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.4 — 2026-11-24 (PREPARADA LOCALMENTE — NÃO PUBLICADA 🟡)
+
+Mudanças commitadas na branch `interface-motion`; **nenhum deploy foi feito nesta rodada**. O site no ar continua na 0.2.3 (`dpl_7bvyYkgAEeM19Kpsc4YYBKeTUFgy`).
+
+- Google Tag Manager `GTM-WLRH4RGN` inserido no `<head>` de `src/layouts/Base.astro` com o trecho enviado pelo proprietário, exatamente como enviado. As 61 páginas geradas contêm o contêiner; não foi inventado `gtm.start`, `<noscript>` ou pageview. As tags dentro do contêiner são configuradas na conta do proprietário.
+- `sitemap-index.xml` e `sitemap-0.xml` passam a declarar `<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>` pelo `xslURL` do `@astrojs/sitemap`. A folha `public/sitemap.xsl` é local, sem pacote/CDN/rota nova, usa cores literais do design system, cobre claro e escuro e mantém 60 URLs e 180 alternates `hreflang` intactos.
+- Textos de privacidade corrigidos em PT/EN/ES, na home e nas três páginas de Privacidade: passam a dizer que o Google Tag Manager é carregado para medir o uso, em vez de negar rastreamento. `SITE.adsEnabled` continua `false` e o banner de consentimento segue desligado.
+- Verificação: `npm run build` exit 0 com 61 páginas, 61 HTML com o contêiner, 60 `<loc>`/180 `<xhtml:link>`, `git diff --check` limpo. Commits locais: `9cf9938`, `559e5fe`, `5ec83c3` e o commit de documentação desta entrada.
+- **Limitação descoberta:** o Chrome 158 (17/11/2026) desativou XSLT no Stable. No Chromium de teste os XML abriram no visualizador nativo e a folha não foi requisitada; a transformação foi validada com `System.Xml.Xsl.XslCompiledTransform` (índice → 1 entrada; `sitemap-0.xml` → 60 entradas e 180 badges de idioma). Firefox e Safari ainda aplicam a folha; o Google lê o XML cru normalmente. Fazer a aparência funcionar no Chrome exigiria outra abordagem, fora do desenho aprovado.
+
 ## 0.2.3 - 2026-11-24 (PUBLICADO 🟢)
 
 Deploy `dpl_7bvyYkgAEeM19Kpsc4YYBKeTUFgy`, aliasado a https://destrava-tech-rho.vercel.app, executado com autorização explícita do proprietário em 2026-11-24. A 0.2.2 (`dpl_45hn5XCYCMqLizgqmvE2EVQs2VMu`) foi a versão anterior no ar.

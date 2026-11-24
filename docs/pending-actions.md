@@ -1,6 +1,6 @@
 # Ações pendentes — quem faz o quê
 
-Atualizado: 2026-11-23
+Atualizado: 2026-11-24
 
 ## Você (proprietário) — antes de enviar ao AdSense
 
@@ -36,6 +36,11 @@ Atualizado: 2026-11-23
 16. **PENDENTE — Search Console:** a verificação de propriedade já foi feita pelo proprietário, mas ela apenas prova posse; **não** coloca o site na busca. ✅ **FEITO (2026-11-23):** (a) o Google leu `sitemap-index.xml` e confirmou as **60 páginas** — não é preciso reenviar; o aspecto de "HTML puro" era apenas XML cru no navegador. **Faltam:** (b) *Inspecionar qualquer URL* → home → *Solicitar indexação*; (c) aguardar dias/semanas. Métodos extras de verificação (tag HTML, Analytics, Tag Manager, DNS) são apenas reserva de posse, não etapa de indexação. Até 2026-11-23 a URL canônica `-rho` não aparecia nos resultados de busca consultados; existe outro projeto com nome parecido em `destrava-tech.vercel.app`.
 
 15. **PENDENTE (limpeza — requer sua confirmação) — excluir o projeto Vercel `slydtx/interface-motion`.** O CLI criou esse projeto por engano no primeiro deploy porque o worktree ainda não estava vinculado ao `destrava-tech`; ele contém apenas uma cópia da versão 0.2.0 e não afeta o site no ar. A exclusão é irreversível e o próprio CLI exige aprovação humana (`vercel project rm interface-motion --confirm-name interface-motion`). Se preferir, deixe o projeto lá.
+
+## Rodada 0.2.4 (2026-11-24 — preparada, não publicada)
+
+17. **PENDENTE — login do Google no MCP Search Console:** o servidor `search-console` está instalado globalmente no OpenCode e registrado na skill `service-hub-connector`, mas `sites_list` responde `No google accounts found`. O proprietário deve rodar `npx search-console-mcp setup` e concluir login, 2FA e consentimento; nenhuma credencial vai para o chat. Por padrão o MCP fica somente leitura: `sitemaps_submit`, `sitemaps_delete` e gestão de propriedades exigem autorização explícita de escrita.
+18. **INFORMAÇÃO — XSLT no Chrome:** o Chrome 158 (17/11/2026) desativou XSLT no Stable. Os XML do sitemap continuam legíveis e o Google lê o conteúdo cru; a folha `/sitemap.xsl` só é aplicada em navegadores que ainda suportam XSLT (Firefox/Safari). Se a aparência no Chrome for importante, é preciso escolher outra abordagem — não feita nesta rodada porque o desenho aprovado exclui nova rota e pacote.
 
 ## Custos
 
