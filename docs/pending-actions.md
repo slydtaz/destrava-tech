@@ -37,10 +37,13 @@ Atualizado: 2026-11-24
 
 15. **PENDENTE (limpeza — requer sua confirmação) — excluir o projeto Vercel `slydtx/interface-motion`.** O CLI criou esse projeto por engano no primeiro deploy porque o worktree ainda não estava vinculado ao `destrava-tech`; ele contém apenas uma cópia da versão 0.2.0 e não afeta o site no ar. A exclusão é irreversível e o próprio CLI exige aprovação humana (`vercel project rm interface-motion --confirm-name interface-motion`). Se preferir, deixe o projeto lá.
 
-## Rodada 0.2.4 (2026-11-24 — preparada, não publicada)
+## Rodada 0.2.4 (2026-11-24 — publicada)
+
+Deploy `dpl_87AdpEZevrEvdkRBpT7SNfhaPApD`, production, alias inalterado, publicado com autorização explícita; validação no ar em `docs/qa-report.md`. Nenhum push ou merge.
 
 17. **PENDENTE — login do Google no MCP Search Console:** o servidor `search-console` está instalado globalmente no OpenCode e registrado na skill `service-hub-connector`, mas `sites_list` responde `No google accounts found`. O proprietário deve rodar `npx search-console-mcp setup` e concluir login, 2FA e consentimento; nenhuma credencial vai para o chat. Por padrão o MCP fica somente leitura: `sitemaps_submit`, `sitemaps_delete` e gestão de propriedades exigem autorização explícita de escrita.
 18. **INFORMAÇÃO — XSLT no Chrome:** o Chrome 158 (17/11/2026) desativou XSLT no Stable. Os XML do sitemap continuam legíveis e o Google lê o conteúdo cru; a folha `/sitemap.xsl` só é aplicada em navegadores que ainda suportam XSLT (Firefox/Safari). Se a aparência no Chrome for importante, é preciso escolher outra abordagem — não feita nesta rodada porque o desenho aprovado exclui nova rota e pacote.
+19. **NOVO — decisão do proprietário sobre analytics/consentimento:** ao conferir o ar após a 0.2.4, o contêiner `GTM-WLRH4RGN` da conta do proprietário disparou um `page_view` do GA4 (`G-FJN8PJVT8Y`) para `google-analytics.com`. O código do site apenas carrega o GTM, como autorizado; a tag veio da configuração do contêiner. O banner LGPD continua desligado porque `SITE.adsEnabled` é `false`. Se esse evento de analytics deve exigir consentimento, a decisão e a configuração do contêiner/banner são do responsável adulto — não afirmar conformidade sem essa decisão.
 
 ## Custos
 

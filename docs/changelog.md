@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.2.4 — 2026-11-24 (PREPARADA LOCALMENTE — NÃO PUBLICADA 🟡)
+## 0.2.4 — 2026-11-24 (PUBLICADA 🟢)
 
-Mudanças commitadas na branch `interface-motion`; **nenhum deploy foi feito nesta rodada**. O site no ar continua na 0.2.3 (`dpl_7bvyYkgAEeM19Kpsc4YYBKeTUFgy`).
+Deploy `dpl_87AdpEZevrEvdkRBpT7SNfhaPApD`, production, alias canônico inalterado em https://destrava-tech-rho.vercel.app, executado com autorização explícita do proprietário em 2026-11-24. A 0.2.3 (`dpl_7bvyYkgAEeM19Kpsc4YYBKeTUFgy`) foi a versão anterior no ar.
+
+Verificação no ar: HTTP 200 em home, guias, privacidade PT/EN/ES e nos dois XML; 404 personalizado com GTM; `sitemap-0.xml` com 60 URLs e 180 alternates e a linha `xml-stylesheet` apontando para `/sitemap.xsl` no mesmo domínio; folha XSL 200; arquivo de verificação do Google 200 com a linha exata; `robots.txt` e `ads.txt` 200; `ads.txt` segue com o publisher de previsão. No navegador, `dataLayer` existe, o primeiro script é `gtm.js?id=GTM-WLRH4RGN`, console sem mensagens e texto novo da Privacidade presente. Nenhum push ou merge; commits locais.
 
 - Google Tag Manager `GTM-WLRH4RGN` inserido no `<head>` de `src/layouts/Base.astro` com o trecho enviado pelo proprietário, exatamente como enviado. As 61 páginas geradas contêm o contêiner; não foi inventado `gtm.start`, `<noscript>` ou pageview. As tags dentro do contêiner são configuradas na conta do proprietário.
 - `sitemap-index.xml` e `sitemap-0.xml` passam a declarar `<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>` pelo `xslURL` do `@astrojs/sitemap`. A folha `public/sitemap.xsl` é local, sem pacote/CDN/rota nova, usa cores literais do design system, cobre claro e escuro e mantém 60 URLs e 180 alternates `hreflang` intactos.

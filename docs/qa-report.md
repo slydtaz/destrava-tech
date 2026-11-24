@@ -2,6 +2,24 @@
 
 Data: 2026-11-23 · Ambiente: Windows, Node v24.19.0, Astro 5 · Navegador de teste: Chromium 157 (Playwright)
 
+## QA do GTM e do sitemap estilizado — 0.2.4 (2026-11-24)
+
+Build final `7dbf7a5` (61 páginas), publicado como `dpl_87AdpEZevrEvdkRBpT7SNfhaPApD` e conferido no ar no alias canônico. Revisão independente do branch sem achados.
+
+| Verificação | Resultado | Evidência |
+|---|---|---|
+| Build e diff | ✅ | `npm run build` exit 0, 61 páginas; `git diff --check` limpo nos quatro commits |
+| GTM no código | ✅ | Trecho idêntico ao enviado em `Base.astro`; 61/61 HTML com `GTM-WLRH4RGN`; ausência de `gtm.start` e `<noscript>` |
+| GTM no ar | ✅ | `dataLayer` é array no navegador, primeiro script é `gtm.js?id=GTM-WLRH4RGN`, script antes de `name="viewport"` |
+| Rotas no ar | ✅ | 200 em `/`, `/guias/`, `/privacidade/`, `/en/`, `/es/` e nas privacidades EN/ES; 404 personalizado com GTM |
+| Sitemap no ar | ✅ | `sitemap-0.xml` 200 com 60 `<loc>`/180 `<xhtml:link>`; `sitemap-index.xml` 200 com `xml-stylesheet`; `/sitemap.xsl` 200 |
+| XSL | ⚠️ | Transformação válida (60 entradas, 180 badges); Chrome 158 removeu XSLT e mostra o XML cru — registrado nas pendências |
+| Textos legais | ✅ | Frases antigas removidas e texto novo presente nas três Privacidades no ar |
+| Arquivos fixos no ar | ✅ | Verificação do Google 200 com a linha exata; `robots.txt` e `ads.txt` 200; `ads.txt` inalterado |
+| Console | ✅ | Zero mensagens no navegador |
+| Anúncios | ✅ | `SITE.adsEnabled: false`; banner de consentimento inalterado na lógica |
+| Observação | ⚠️ | O contêiner do proprietário disparou `page_view` do GA4 (`G-FJN8PJVT8Y`) no ar; veja pendência 19 |
+
 ## QA dos ícones Lucide e do botão de animações — 0.2.3 (2026-11-23 a 2026-11-24)
 
 Executado sobre `npm run preview` do build local do código final desta rodada, commit `eab0f35` (61 páginas), em Chromium via `agent-browser`. As verificações de `c615b4e` foram refeitas depois das correções de revisão, e o build final passou também após os ajustes de persistência e de fallback de revelação. Os commits seguintes desta rodada são só documentação e não alteram o código verificado. Após autorização explícita, o mesmo código foi publicado em 2026-11-24 como deploy `dpl_7bvyYkgAEeM19Kpsc4YYBKeTUFgy` e conferido no ar (linha "Deploy" abaixo). Zero dependência, pacote, CDN, requisição externa ou alteração de sitemap; `SITE.adsEnabled` continua `false`.

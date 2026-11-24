@@ -1,7 +1,7 @@
 # 🎛️ Central de Links — Destrava Tech
 
 Modo de gerenciamento escolhido pelo proprietário: **Central de links** (acompanhar tudo diretamente pelos painéis).
-Atualizado: 2026-11-24 · Status do site no ar: **PUBLICADO** 🟢 — versão 0.2.3 (ícones Lucide + botão de animações), publicada com autorização explícita do proprietário. A versão 0.2.4 (GTM + XSL do sitemap) está preparada e commitada localmente, **ainda sem deploy**. O alias abaixo permanece o mesmo.
+Atualizado: 2026-11-24 · Status do site no ar: **PUBLICADO** 🟢 — versão 0.2.4 (GTM + XSL do sitemap), publicada com autorização explícita do proprietário (`dpl_87AdpEZevrEvdkRBpT7SNfhaPApD`). A 0.2.3 (ícones Lucide + botão de animações) foi a versão anterior. O alias abaixo permanece o mesmo.
 
 ## O site
 
@@ -31,7 +31,7 @@ O arquivo de verificação do Google, `ads.txt`, `robots.txt` e `favicon.svg` v�
 | O quê | Link | Para quê |
 |---|---|---|
 | 📊 Dashboard do projeto | https://vercel.com/slydtx/destrava-tech | Visitas, desempenho, erros |
-| 🚀 Último deploy | https://vercel.com/slydtx/destrava-tech/7bvyYkgAEeM19Kpsc4YYBKeTUFgy | Interface viva 0.2.3 (`dpl_7bvyYkgAEeM19Kpsc4YYBKeTUFgy`) |
+| 🚀 Último deploy | https://vercel.com/slydtx/destrava-tech/87AdpEZevrEvdkRBpT7SNfhaPApD | Interface viva 0.2.4 (`dpl_87AdpEZevrEvdkRBpT7SNfhaPApD`) |
 | ⚙️ Configurações | https://vercel.com/slydtx/destrava-tech/settings | Domínio próprio, proteção, etc. |
 | 📈 Analytics | https://vercel.com/slydtx/destrava-tech/analytics | Visitas (ativar Web Analytics grátis se quiser — sem cookies) |
 
@@ -46,7 +46,7 @@ O arquivo de verificação do Google, `ads.txt`, `robots.txt` e `favicon.svg` v�
 
 Verificação de propriedade **não** indexa o site: ela só prova ao Google que você controla a URL. O sitemap já foi **lido com sucesso pelo Google (60 páginas)** — não há mais nada a enviar em *Sitemaps*. Falta apenas abrir o Search Console → **Inspecionar qualquer URL** → cole `https://destrava-tech-rho.vercel.app/` → **Solicitar indexação** e aguardar. Métodos extras de verificação (tag HTML, Analytics, Tag Manager, DNS) são apenas **redundância de posse**, não etapa de indexação. Ver detalhes em `docs/pending-actions.md`.
 
-`https://destrava-tech-rho.vercel.app/sitemap-index.xml` aponta para `sitemap-0.xml`, onde estão as 60 URLs; o Google confirmou a leitura completa. Desde a 0.2.4 os dois XML declaram a folha local `/sitemap.xsl`: ela é aplicada em Firefox/Safari, mas o Chrome 158 (17/11/2026) desativou XSLT e mostra o XML no visualizador nativo. Isso não muda o que o Google lê.
+`https://destrava-tech-rho.vercel.app/sitemap-index.xml` aponta para `sitemap-0.xml`, onde estão as 60 URLs; o Google confirmou a leitura completa. Desde a 0.2.4 os dois XML declaram a folha local `/sitemap.xsl`: ela é aplicada em Firefox/Safari, mas o Chrome 158 (17/11/2026) desativou XSLT e mostra o XML no visualizador nativo. Isso não muda o que o Google lê. Desde a 0.2.4 o GTM `GTM-WLRH4RGN` é carregado em todas as páginas; no ar o contêiner do proprietário disparou um `page_view` do GA4 (`G-FJN8PJVT8Y`). Anúncios seguem desligados (`SITE.adsEnabled: false`); a decisão sobre consentimento para analytics está em `docs/pending-actions.md`, item 19.
 
 ## Gerenciadores locais (Service Hub — já rodando)
 

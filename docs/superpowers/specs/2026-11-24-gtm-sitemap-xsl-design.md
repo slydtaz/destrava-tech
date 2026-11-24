@@ -1,7 +1,7 @@
 # Google Tag Manager + sitemap estilizado — desenho
 
 Data: 2026-11-24
-Status: aprovado pelo proprietário em 2026-11-24; implementado localmente na mesma data
+Status: aprovado, implementado e publicado em 2026-11-24 (`dpl_87AdpEZevrEvdkRBpT7SNfhaPApD`)
 Escolha do proprietário: opção **A** (XSL local), em vez da página HTML `/mapa-do-site/`.
 
 ## Intenção
