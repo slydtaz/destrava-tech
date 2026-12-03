@@ -11,8 +11,8 @@ export const SITE = {
   url: 'https://destrava-tech-rho.vercel.app',
   locale: 'pt-BR',
   adsEnabled: false,
-  // Preencher com o e-mail de contato do responsável antes de publicar.
-  contactEmail: 'contato@exemplo.invalid',
+  // E-mail oficial de contato/suporte (criado no Gmail).
+  contactEmail: 'destravatech.suporte@gmail.com',
 } as const;
 
 export const PILLARS = {
