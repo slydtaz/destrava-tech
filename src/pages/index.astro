@@ -8,6 +8,14 @@ const guias = (await getCollection('guias', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
 );
 const latest = guias.slice(0, 6);
+const essentialIds = [
+  'whatsapp-privacidade-8-ajustes',
+  'verificacao-em-duas-etapas-whatsapp-google',
+  'golpe-do-pix-sinais-de-alerta',
+];
+const essentials = essentialIds
+  .map((id) => guias.find((g) => g.id === id))
+  .filter((g): g is (typeof guias)[number] => Boolean(g));
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
 ---
 
@@ -67,13 +75,33 @@ const pillarKeys = Object.keys(PILLARS) as PillarKey[];
       </ul>
     </section>
 
+    <section class="section" aria-labelledby="essenciais">
+      <div class="section-head">
+        <h2 id="essenciais">Comece por aqui</h2>
+        <p>Os três guias que mais reduzem risco no dia a dia.</p>
+      </div>
+      <ul class="card-grid">
+        {
+          essentials.map((g) => (
+            <ArticleCard
+              id={g.id}
+              title={g.data.title}
+              description={g.data.description}
+              pillar={g.data.pillar}
+              updated={g.data.updated}
+            />
+          ))
+        }
+      </ul>
+    </section>
+
     <section class="section" aria-labelledby="confianca">
       <div class="section-head">
         <h2 id="confianca">Como este site trabalha</h2>
       </div>
       <div class="prose">
         <ul>
-          <li><strong>Conteúdo original e revisado.</strong> Cada guia é escrito para responder uma dúvida real e passa por revisão humana antes de ser publicado.</li>
+          <li><strong>Conteúdo original e revisado.</strong> Cada guia é escrito para responder uma dúvida real e passa por revisão humana antes de ser publicado. O processo está na <a href="/politica-editorial/">Política Editorial</a>.</li>
           <li><strong>Fontes citadas.</strong> Quando um guia afirma algo sobre segurança ou regras de apps, ele aponta a fonte oficial para você conferir.</li>
           <li><strong>Data de atualização visível.</strong> Tecnologia muda rápido; você sempre sabe quando o guia foi revisado pela última vez.</li>
           <li><strong>Respeito à sua privacidade.</strong> O site não exige cadastro e não coleta seus dados pessoais. Veja a <a href="/privacidade/">Política de Privacidade</a>.</li>

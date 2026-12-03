@@ -2,7 +2,15 @@
 title: 'IA para estudar: como usar sem colar e sem aprender errado'
 description: 'Um método honesto para usar inteligência artificial nos estudos: explicar, praticar e revisar — sem depender dela na prova e sem engolir respostas erradas.'
 pillar: ia
-updated: 2026-11-23
+updated: 2026-12-03
+published: 2026-11-23
+sources:
+  - name: 'UNESCO — Guidance for generative AI in education and research'
+    url: 'https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research'
+  - name: 'OpenAI — Políticas de uso'
+    url: 'https://openai.com/policies/usage-policies/'
+  - name: 'Google — Ajuda do Gemini Apps'
+    url: 'https://support.google.com/gemini/'
 ---
 
 Inteligência artificial pode ser a melhor professora particular que você já teve — ou a muleta que impede você de aprender. A diferença está em **como** você usa. Este guia mostra um método prático para a IA acelerar seus estudos de verdade, sem colar e sem decorar respostas erradas.

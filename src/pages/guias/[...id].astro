@@ -12,7 +12,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, description, pillar, updated, sources } = entry.data;
+const { title, description, pillar, updated, published, sources } = entry.data;
+const publishedDate = published ?? updated;
 const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' });
 
 const all = await getCollection('guias', ({ data }) => !data.draft);
@@ -20,16 +21,40 @@ const related = all
   .filter((g) => g.id !== entry.id && g.data.pillar === pillar)
   .slice(0, 3);
 
+const articleUrl = new URL(Astro.url.pathname, SITE.url).href;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: title,
-  description,
-  dateModified: updated.toISOString().slice(0, 10),
-  inLanguage: 'pt-BR',
-  author: { '@type': 'Organization', name: SITE.name },
-  publisher: { '@type': 'Organization', name: SITE.name },
-  mainEntityOfPage: new URL(Astro.url.pathname, SITE.url).href,
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: title,
+      description,
+      datePublished: publishedDate.toISOString().slice(0, 10),
+      dateModified: updated.toISOString().slice(0, 10),
+      inLanguage: 'pt-BR',
+      author: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: new URL('/sobre/', SITE.url).href,
+      },
+      publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+      mainEntityOfPage: articleUrl,
+      isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Guias',
+          item: new URL('/guias/', SITE.url).href,
+        },
+        { '@type': 'ListItem', position: 3, name: title, item: articleUrl },
+      ],
+    },
+  ],
 };
 ---
 
@@ -41,8 +66,17 @@ const jsonLd = {
         <h1>{title}</h1>
         <div class="article-meta">
           <span>
+            Publicado em
+            <time datetime={publishedDate.toISOString().slice(0, 10)}>
+              {fmt.format(publishedDate)}
+            </time>
+          </span>
+          <span>·</span>
+          <span>
             Atualizado em
-            <time datetime={updated.toISOString().slice(0, 10)}>{fmt.format(updated)}</time>
+            <time datetime={updated.toISOString().slice(0, 10)}>
+              {fmt.format(updated)}
+            </time>
           </span>
           <span>·</span>
           <span>Equipe {SITE.name}</span>
@@ -52,6 +86,19 @@ const jsonLd = {
       <div class="article-body">
         <Content />
       </div>
+
+      <aside class="callout" aria-label="Como este guia foi feito">
+        <p>
+          <strong>Como este guia foi feito.</strong> Conteúdo produzido pela Equipe {SITE.name}
+          com apoio de ferramentas de inteligência artificial e revisão humana antes da
+          publicação. Os passos podem variar conforme a versão do aplicativo e o modelo do
+          aparelho; as fontes oficiais estão listadas abaixo.
+        </p>
+        <p>
+          <a href="/politica-editorial/">Política editorial</a> ·
+          <a href="/contato/">Encontrou um erro? Avise a gente</a>.
+        </p>
+      </aside>
 
       {
         sources && sources.length > 0 && (

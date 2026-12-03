@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+
+<Base
+  title="Política editorial"
+  description="Como o Destrava Tech pesquisa, escreve, revisa, corrige e atualiza seus guias — incluindo o uso de inteligência artificial e as fontes consultadas."
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Transparência</span>
+      <h1>Política editorial</h1>
+      <p class="lead">
+        Como o {SITE.name} pesquisa, escreve, revisa e corrige seus guias. Última atualização:
+        3 de dezembro de 2026.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="legal-body">
+        <h2>Quem faz o site</h2>
+        <p>
+          O {SITE.name} é um projeto independente, conduzido por um estudante de tecnologia com
+          o apoio de um responsável adulto. Não somos ligados ao Google, à Meta, a bancos ou a
+          fabricantes de celular. O contato oficial do projeto está na
+          <a href="/contato/">página de contato</a>.
+        </p>
+
+        <h2>Como o conteúdo é produzido</h2>
+        <p>
+          Cada guia nasce de uma dúvida real — do tipo que aparece no grupo da família ou no
+          dia a dia de quem está aprendendo a usar tecnologia. O processo tem quatro etapas:
+        </p>
+        <ol>
+          <li>
+            <strong>Pesquisa.</strong> Consultamos a documentação oficial do aplicativo ou do
+            serviço e, quando o tema envolve dinheiro ou segurança, fontes de bancos e órgãos
+            públicos.
+          </li>
+          <li>
+            <strong>Escrita.</strong> Transformamos o material em passos curtos, em português
+            simples, com o caminho exato dentro do aplicativo e o que cada ajuste faz — e o que
+            ele não faz.
+          </li>
+          <li>
+            <strong>Revisão humana.</strong> Uma pessoa lê o guia antes da publicação para
+            conferir clareza, coerência e riscos. Nenhum texto é publicado direto por uma
+            ferramenta de inteligência artificial.
+          </li>
+          <li>
+            <strong>Atualização.</strong> Quando um aplicativo muda ou um leitor aponta um erro,
+            corrigimos o texto e atualizamos a data de revisão.
+          </li>
+        </ol>
+
+        <h2>Uso de inteligência artificial</h2>
+        <p>
+          Usamos ferramentas de inteligência artificial como apoio para organizar ideias,
+          revisar linguagem e sugerir perguntas frequentes. Elas não substituem a revisão
+          humana nem a conferência em fontes oficiais. Quando um fato importante — data, regra
+          de aplicativo, procedimento de segurança ou informação sobre dinheiro — não pode ser
+          confirmado, o guia não afirma que é verdade: indica a limitação e pede que o leitor
+          confira no canal oficial.
+        </p>
+        <p>
+          A IA também pode errar. Se você encontrar uma informação incorreta, avise: a correção
+          é publicada e a data do guia é atualizada.
+        </p>
+
+        <h2>Fontes e verificação</h2>
+        <p>
+          Sempre que possível, cada guia lista as fontes consultadas no final, com links para a
+          central de ajuda do aplicativo, para a documentação do serviço ou para o órgão
+          público responsável. Preferimos fontes oficiais a blogs e vídeos de terceiros.
+        </p>
+        <p>
+          Tecnologia muda rápido. Um caminho de menu pode mudar de nome entre versões do
+          Android, do iPhone ou do próprio aplicativo. Por isso os guias avisam quando o passo
+          pode variar e mostram a data da última revisão. Não prometemos que a tela será
+          idêntica no seu aparelho: prometemos explicar o caminho e o motivo de cada ajuste.
+        </p>
+
+        <h2>Correções e atualizações</h2>
+        <p>
+          Encontrou um passo desatualizado, um link quebrado ou uma explicação confusa? Escreva
+          para o <a href="/contato/">contato oficial</a> com o endereço da página e o trecho em
+          questão. Correções factuais são prioridade. Quando o texto muda de forma relevante, a
+          data de atualização no topo do guia também muda.
+        </p>
+
+        <h2>Independência e publicidade</h2>
+        <p>
+          O site é gratuito e pode exibir anúncios do Google AdSense no futuro. Anúncios serão
+          identificados como publicidade e não influenciam o conteúdo: não vendemos posição em
+          guias, não aceitamos pagamento para recomendar um produto e não escondemos limitações
+          de um aplicativo por causa de anunciante.
+        </p>
+        <p>
+          Marcas citadas pertencem aos seus respectivos donos. Não temos vínculo com os
+          fabricantes ou serviços mencionados.
+        </p>
+
+        <h2>O que não fazemos</h2>
+        <ul>
+          <li>Não pedimos senha, PIN, código de verificação ou acesso remoto ao seu aparelho.</li>
+          <li>Não somos suporte oficial de WhatsApp, Google, banco ou fabricante.</li>
+          <li>Não prometemos resultado, recuperação de conta ou devolução de dinheiro.</li>
+          <li>Não damos orientação jurídica, médica ou financeira individual.</li>
+        </ul>
+
+        <h2>Contato</h2>
+        <p>
+          Dúvidas sobre este processo, pedidos de correção e assuntos de privacidade podem ser
+          enviados pela <a href="/contato/">página de contato</a>. Para dados pessoais, veja a
+          <a href="/privacidade/">Política de Privacidade</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>

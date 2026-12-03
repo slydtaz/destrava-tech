@@ -8,6 +8,7 @@ const guias = defineCollection({
     description: z.string(),
     pillar: z.enum(['seguranca', 'whatsapp', 'ia', 'celular']),
     updated: z.coerce.date(),
+    published: z.coerce.date().optional(),
     sources: z
       .array(z.object({ name: z.string(), url: z.string().url() }))
       .optional(),
