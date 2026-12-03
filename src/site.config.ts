@@ -6,7 +6,7 @@ export const SITE = {
   name: 'Destrava Tech',
   tagline: 'Tecnologia explicada sem complicação',
   description:
-    'Guias práticos de tecnologia em português simples: segurança digital, WhatsApp, inteligência artificial e celular. Passo a passo testável, sem jargão.',
+    'Guias práticos de tecnologia em português simples: segurança digital, WhatsApp, inteligência artificial, celular, GitHub, Linux e sistemas. Passo a passo testável, com fontes e data de atualização.',
   // Provisório — trocar pela URL real após o deploy.
   url: 'https://destrava-tech-rho.vercel.app',
   locale: 'pt-BR',
@@ -31,6 +31,18 @@ export const PILLARS = {
   celular: {
     label: 'Celular',
     description: 'Armazenamento, bateria, dados e apps',
+  },
+  github: {
+    label: 'GitHub e código',
+    description: 'Git, GitHub, portfólio e publicação de projetos',
+  },
+  linux: {
+    label: 'Linux',
+    description: 'Terminal, distros e comandos do dia a dia',
+  },
+  sistemas: {
+    label: 'Sistemas',
+    description: 'Windows, macOS, Android, iOS e backup',
   },
 } as const;
 
