@@ -109,6 +109,15 @@ Grupos com “mentores”, “robôs de investimento” ou “suporte premium”
 5. **Registre boletim de ocorrência** se houve pedido de dinheiro ou prejuízo.
 6. **Revise os dispositivos vinculados** e troque senhas de contas que usavam o mesmo número.
 
+## Checklist rápido
+
+- [ ] Ativei a confirmação em duas etapas do WhatsApp com um PIN que não uso em outro lugar.
+- [ ] Nunca compartilho códigos de verificação de 6 dígitos, mesmo com pessoas conhecidas.
+- [ ] Desconfio de pedidos urgentes de dinheiro e confirmo por outra ligação ou pessoalmente.
+- [ ] Verifiquei a privacidade do perfil, do “visto por último” e dos grupos.
+- [ ] Revisei os aparelhos conectados em “Aparelhos conectados”.
+- [ ] Não clico em links estranhos nem instalo apps fora da loja oficial.
+
 ## Perguntas frequentes
 
 ### Se eu ativar a verificação em duas etapas, o golpista não consegue mais nada?

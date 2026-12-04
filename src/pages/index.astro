@@ -17,9 +17,25 @@ const essentials = essentialIds
   .map((id) => guias.find((g) => g.id === id))
   .filter((g): g is (typeof guias)[number] => Boolean(g));
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'pt-BR',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE.url}/buscar/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
 ---
 
-<Base title={SITE.name} description={SITE.description}>
+<Base title={SITE.name} description={SITE.description} jsonLd={jsonLd}>
   <div class="container">
     <section class="hero">
       <span class="kicker">Guias práticos · Português simples</span>
@@ -33,6 +49,16 @@ const pillarKeys = Object.keys(PILLARS) as PillarKey[];
       <p>
         <a class="button" href="/guias/">Ver todos os guias</a>
       </p>
+      <form class="search-form home-search" action="/buscar/" method="get" role="search">
+        <label for="home-q" class="visually-hidden">Buscar nos guias</label>
+        <input
+          id="home-q"
+          name="q"
+          type="search"
+          placeholder="Buscar: WhatsApp, Pix, GitHub, Linux..."
+        />
+        <button class="button secondary" type="submit">Buscar</button>
+      </form>
     </section>
 
     <section class="section" aria-labelledby="pilares">
@@ -102,6 +128,7 @@ const pillarKeys = Object.keys(PILLARS) as PillarKey[];
       </div>
       <div class="prose">
         <ul>
+          <li><strong>Autor identificado.</strong> Os guias são escritos por <a href="/autor/artur-vinhas/">Artur Fernandes Macêdo Vinhas</a>, com revisão humana e fontes citadas.</li>
           <li><strong>Conteúdo original e revisado.</strong> Cada guia é escrito para responder uma dúvida real e passa por revisão humana antes de ser publicado. O processo está na <a href="/politica-editorial/">Política Editorial</a>.</li>
           <li><strong>Fontes citadas.</strong> Quando um guia afirma algo sobre segurança ou regras de apps, ele aponta a fonte oficial para você conferir.</li>
           <li><strong>Data de atualização visível.</strong> Tecnologia muda rápido; você sempre sabe quando o guia foi revisado pela última vez.</li>

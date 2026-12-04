@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { PILLARS, type PillarKey } from '../site.config';
+
+const guias = (await getCollection('guias', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR')
+);
+const pillarKeys = Object.keys(PILLARS) as PillarKey[];
+const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' });
+
+const pages = [
+  { href: '/', label: 'Início' },
+  { href: '/guias/', label: 'Todos os guias' },
+  { href: '/buscar/', label: 'Buscar nos guias' },
+  { href: '/glossario/', label: 'Glossário' },
+  { href: '/sobre/', label: 'Sobre o site' },
+  { href: '/autor/artur-vinhas/', label: 'Autor' },
+  { href: '/politica-editorial/', label: 'Política editorial' },
+  { href: '/perguntas-frequentes/', label: 'Perguntas frequentes' },
+  { href: '/contato/', label: 'Contato' },
+  { href: '/privacidade/', label: 'Política de Privacidade' },
+  { href: '/termos/', label: 'Termos de Uso' },
+];
+---
+
+<Base
+  title="Mapa do site"
+  description="Todas as páginas e guias do Destrava Tech em um só lugar: segurança, WhatsApp, IA, celular, GitHub, Linux e sistemas."
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Navegação</span>
+      <h1>Mapa do site</h1>
+      <p class="lead">
+        Todos os guias e páginas do Destrava Tech, organizados por assunto. Use também a
+        <a href="/buscar/">busca</a> se souber o termo que procura.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="mapa-guias">
+      <div class="section-head">
+        <h2 id="mapa-guias">Guias</h2>
+        <p>{guias.length} guias publicados, com data de atualização e fontes.</p>
+      </div>
+
+      {
+        pillarKeys.map((key) => {
+          const items = guias.filter((g) => g.data.pillar === key);
+          if (items.length === 0) return null;
+          return (
+            <section class="sitemap-group" aria-labelledby={`mapa-${key}`}>
+              <h3 id={`mapa-${key}`}>{PILLARS[key].label}</h3>
+              <ul class="sitemap-list">
+                {items.map((g) => (
+                  <li>
+                    <a href={`/guias/${g.id}/`}>{g.data.title}</a>
+                    <span class="sitemap-date">Atualizado em {fmt.format(g.data.updated)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })
+      }
+    </section>
+
+    <section class="section" aria-labelledby="mapa-paginas">
+      <div class="section-head">
+        <h2 id="mapa-paginas">Páginas do site</h2>
+      </div>
+      <ul class="sitemap-list sitemap-pages">
+        {
+          pages.map((p) => (
+            <li>
+              <a href={p.href}>{p.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

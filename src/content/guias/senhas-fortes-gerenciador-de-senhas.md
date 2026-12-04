@@ -110,6 +110,15 @@ Com senhas únicas, um vazamento fica contido em um serviço. Sem elas, vira uma
 - **Nunca trocar** senhas que já apareceram em vazamentos.
 - **Compartilhar senha por mensagem** em vez de usar o recurso de compartilhamento do próprio gerenciador.
 
+## Checklist rápido
+
+- [ ] Criei uma frase-senha longa e única para o gerenciador de senhas.
+- [ ] Ativei 2FA ou passkey na conta de e-mail principal.
+- [ ] Troquei senhas repetidas dos serviços mais importantes.
+- [ ] Guardei códigos de recuperação em lugar seguro, fora do e-mail.
+- [ ] Não salvo senha-mestra em anotação sem proteção no celular.
+- [ ] Revisei se minhas contas aparecem em vazamentos conhecidos.
+
 ## Perguntas frequentes
 
 ### O gerenciador do navegador é seguro?

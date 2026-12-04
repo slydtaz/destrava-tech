@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { PILLARS } from '../site.config';
+
+const guias = (await getCollection('guias', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
+);
+
+const searchIndex = guias.map((g) => ({
+  id: g.id,
+  title: g.data.title,
+  description: g.data.description,
+  pillar: PILLARS[g.data.pillar].label,
+  updated: g.data.updated.toISOString().slice(0, 10),
+}));
+
+const indexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
+---
+
+<Base
+  title="Buscar nos guias"
+  description="Busque por assunto nos guias do Destrava Tech: WhatsApp, segurança, Pix, GitHub, Linux, Windows, backup e mais."
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Busca</span>
+      <h1>Buscar nos guias</h1>
+      <p class="lead">
+        Digite um assunto, um aplicativo ou uma dúvida. A busca procura no título, na descrição
+        e no tema de todos os guias publicados.
+      </p>
+    </section>
+
+    <section class="section">
+      <form id="search-form" class="search-form" role="search">
+        <label for="q" class="visually-hidden">Buscar nos guias</label>
+        <input
+          id="q"
+          name="q"
+          type="search"
+          placeholder="Ex.: WhatsApp, Pix, GitHub, Linux, backup"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button class="button" type="submit">Buscar</button>
+      </form>
+
+      <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+      <ul id="search-results" class="search-results"></ul>
+    </section>
+  </div>
+
+  <script type="application/json" id="search-index" set:html={indexJson}></script>
+  <script>
+    const dataEl = document.getElementById('search-index');
+    const form = document.getElementById('search-form') as HTMLFormElement | null;
+    const input = document.getElementById('q') as HTMLInputElement | null;
+    const list = document.getElementById('search-results');
+    const status = document.getElementById('search-status');
+
+    type Guide = {
+      id: string;
+      title: string;
+      description: string;
+      pillar: string;
+      updated: string;
+    };
+
+    const items: Guide[] = dataEl?.textContent ? JSON.parse(dataEl.textContent) : [];
+    const normalize = (value: string) =>
+      value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+
+    const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' });
+    const suggestions = ['WhatsApp', 'Pix', 'GitHub', 'Linux', 'backup', 'senhas'];
+
+    function makeResult(item: Guide) {
+      const li = document.createElement('li');
+      li.className = 'search-result';
+
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = item.pillar;
+
+      const heading = document.createElement('h2');
+      const link = document.createElement('a');
+      link.href = `/guias/${item.id}/`;
+      link.textContent = item.title;
+      heading.appendChild(link);
+
+      const description = document.createElement('p');
+      description.textContent = item.description;
+
+      const meta = document.createElement('p');
+      meta.className = 'card-meta';
+      meta.textContent = `Atualizado em ${fmt.format(new Date(item.updated + 'T12:00:00'))}`;
+
+      li.append(badge, heading, description, meta);
+      return li;
+    }
+
+    function render(query: string) {
+      if (!list || !status) return;
+      const q = normalize(query.trim());
+      const found = q
+        ? items.filter((item) =>
+            normalize(`${item.title} ${item.description} ${item.pillar}`).includes(q)
+          )
+        : items.slice(0, 8);
+
+      list.replaceChildren();
+
+      if (found.length === 0) {
+        status.textContent = `Nenhum guia encontrado para “${query.trim()}”. Tente outra palavra.`;
+        const empty = document.createElement('li');
+        empty.className = 'search-empty';
+        empty.textContent = `Sugestões: ${suggestions.join(', ')}.`;
+        list.appendChild(empty);
+        return;
+      }
+
+      status.textContent = q
+        ? `${found.length} ${found.length === 1 ? 'guia encontrado' : 'guias encontrados'}.`
+        : 'Guias recentes:';
+
+      for (const item of found) {
+        list.appendChild(makeResult(item));
+      }
+    }
+
+    function syncUrl(query: string) {
+      const url = new URL(window.location.href);
+      if (query.trim()) url.searchParams.set('q', query.trim());
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
+
+    const initial = new URLSearchParams(window.location.search).get('q') ?? '';
+    if (input) input.value = initial;
+    render(initial);
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input?.value ?? '';
+      syncUrl(value);
+      render(value);
+    });
+
+    let timer: number | undefined;
+    input?.addEventListener('input', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const value = input.value;
+        syncUrl(value);
+        render(value);
+      }, 180);
+    });
+  </script>
+</Base>

@@ -13,6 +13,14 @@ export const SITE = {
   adsEnabled: false,
   // E-mail oficial de contato/suporte (criado no Gmail).
   contactEmail: 'destravatech.suporte@gmail.com',
+  author: {
+    name: 'Artur Fernandes Macêdo Vinhas',
+    shortName: 'Artur Vinhas',
+    slug: 'artur-vinhas',
+    initials: 'AV',
+    role: 'Autor e editor',
+    bio: 'Estudante de tecnologia e autor do Destrava Tech. Escreve guias práticos para quem quer resolver problemas digitais sem depender de jargão.',
+  },
 } as const;
 
 export const PILLARS = {

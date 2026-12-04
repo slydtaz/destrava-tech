@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+
+const terms = [
+  {
+    term: '2FA (verificação em duas etapas)',
+    slug: '2fa',
+    definition:
+      'Segunda camada de proteção além da senha. Pode ser um código de aplicativo autenticador, uma passkey, uma chave física ou SMS. Mesmo que alguém descubra sua senha, ainda falta o segundo fator.',
+    link: '/guias/verificacao-em-duas-etapas-whatsapp-google/',
+  },
+  {
+    term: 'Passkey',
+    slug: 'passkey',
+    definition:
+      'Chave de acesso guardada no aparelho e liberada por digital, rosto ou PIN. Substitui a senha em muitos serviços e é mais resistente a sites falsos, porque não funciona em domínio errado.',
+    link: '/guias/verificacao-em-duas-etapas-whatsapp-google/',
+  },
+  {
+    term: 'Phishing',
+    slug: 'phishing',
+    definition:
+      'Golpe que imita uma empresa, banco ou pessoa para você entregar senha, código ou dados. Chega por e-mail, SMS, ligação ou site falso. O sinal mais confiável é o pedido de informação sensível, não o erro de português.',
+    link: '/guias/phishing-como-reconhecer/',
+  },
+  {
+    term: 'Malware',
+    slug: 'malware',
+    definition:
+      'Programa malicioso instalado no aparelho: vírus, espião, sequestrador de dados e outros. Costuma entrar por app fora da loja oficial, anexo suspeito ou link malicioso.',
+    link: '/guias/phishing-como-reconhecer/',
+  },
+  {
+    term: 'Ransomware',
+    slug: 'ransomware',
+    definition:
+      'Malware que criptografa seus arquivos e cobra resgate para liberar. A melhor defesa é backup offline testado, além de atualizações e cuidado com anexos.',
+    link: '/guias/backup-do-sistema/',
+  },
+  {
+    term: 'VPN',
+    slug: 'vpn',
+    definition:
+      'Túnel que leva seu tráfego até um servidor do provedor. Ajuda em Wi-Fi público, mas não anonimiza, não protege contra phishing e só transfere a confiança da rede para a VPN.',
+    link: '/guias/wifi-publico-seguro/',
+  },
+  {
+    term: 'HTTPS',
+    slug: 'https',
+    definition:
+      'Versão criptografada do HTTP. Protege o conteúdo entre você e o site, mas não garante que o site é honesto: um golpe também pode usar HTTPS.',
+    link: '/guias/wifi-publico-seguro/',
+  },
+  {
+    term: 'LGPD',
+    slug: 'lgpd',
+    definition:
+      'Lei Geral de Proteção de Dados. Dá direitos sobre seus dados pessoais, como confirmação de tratamento, acesso, correção e eliminação. Vale para empresas e serviços que coletam dados no Brasil.',
+    link: '/privacidade/',
+  },
+  {
+    term: 'Pix',
+    slug: 'pix',
+    definition:
+      'Sistema de pagamento instantâneo do Banco Central. A transferência cai na hora e, depois de confirmada, normalmente não pode ser cancelada — por isso golpes exploram a pressa.',
+    link: '/guias/golpe-do-pix-sinais-de-alerta/',
+  },
+  {
+    term: 'MED (Mecanismo Especial de Devolução)',
+    slug: 'med',
+    definition:
+      'Mecanismo do Pix para tentar bloquear e devolver valores em casos de fraude. O banco analisa o pedido; não é garantia automática. Quanto antes você registrar, melhor.',
+    link: '/guias/golpe-do-pix-sinais-de-alerta/',
+  },
+  {
+    term: 'Gerenciador de senhas',
+    slug: 'gerenciador-de-senhas',
+    definition:
+      'Cofre criptografado que guarda senhas únicas e preenche os logins. Você decora só a senha-mestra. Reduz a repetição de senhas, que é o maior risco depois de um vazamento.',
+    link: '/guias/senhas-fortes-gerenciador-de-senhas/',
+  },
+  {
+    term: 'Backup',
+    slug: 'backup',
+    definition:
+      'Cópia guardada para restaurar depois. É diferente de sincronização: se você apagar um arquivo na pasta sincronizada, ele some dos dois lados. Backup precisa de cópia separada e teste de restauração.',
+    link: '/guias/backup-do-sistema/',
+  },
+  {
+    term: 'Sincronização',
+    slug: 'sincronizacao',
+    definition:
+      'Mantém dois lugares iguais automaticamente. É conforto, não segurança: erro, ransomware ou exclusão se propagam para todos os dispositivos conectados.',
+    link: '/guias/backup-do-sistema/',
+  },
+  {
+    term: 'Git',
+    slug: 'git',
+    definition:
+      'Programa de controle de versão que registra o histórico do projeto. Roda no computador e permite voltar a versões anteriores, criar branches e juntar mudanças.',
+    link: '/guias/github-primeiros-passos/',
+  },
+  {
+    term: 'GitHub',
+    slug: 'github',
+    definition:
+      'Serviço online que hospeda repositórios Git e adiciona issues, pull requests, revisão, automações e publicação de sites. Git e GitHub não são a mesma coisa.',
+    link: '/guias/github-primeiros-passos/',
+  },
+  {
+    term: 'Commit',
+    slug: 'commit',
+    definition:
+      'Registro de um conjunto de mudanças no Git, com mensagem e autor. É o ponto de retorno do histórico; commits pequenos e claros facilitam revisão e correção.',
+    link: '/guias/git-branches-pull-requests/',
+  },
+  {
+    term: 'Branch',
+    slug: 'branch',
+    definition:
+      'Linha paralela de desenvolvimento. Permite testar uma mudança sem mexer na branch principal; depois, o trabalho é juntado por merge ou pull request.',
+    link: '/guias/git-branches-pull-requests/',
+  },
+  {
+    term: 'Pull request',
+    slug: 'pull-request',
+    definition:
+      'Pedido para juntar uma branch ao projeto, com espaço para revisão, comentários e ajustes. É a forma mais comum de contribuir em equipe no GitHub.',
+    link: '/guias/git-branches-pull-requests/',
+  },
+  {
+    term: 'Terminal',
+    slug: 'terminal',
+    definition:
+      'Interface de texto para dar comandos ao sistema. Não é obrigatório para tudo, mas é o caminho mais direto para Git, Linux e automações.',
+    link: '/guias/comandos-linux-essenciais/',
+  },
+  {
+    term: 'Kernel',
+    slug: 'kernel',
+    definition:
+      'Núcleo do sistema operacional: conversa com processador, memória, disco e periféricos. No Linux, o kernel é combinado com programas e interface para formar uma distribuição.',
+    link: '/guias/linux-para-iniciantes/',
+  },
+  {
+    term: 'Distribuição Linux',
+    slug: 'distribuicao-linux',
+    definition:
+      'Pacote que junta kernel, programas, gerenciador de pacotes e interface. Ubuntu, Mint, Fedora e Arch são distribuições; o kernel é o mesmo, mudam os programas e o ritmo de atualização.',
+    link: '/guias/linux-para-iniciantes/',
+  },
+  {
+    term: 'Permissão',
+    slug: 'permissao',
+    definition:
+      'Regra que diz quem pode ler, escrever ou executar um arquivo ou pasta. No Linux, aparece como rwx para dono, grupo e outros; o número 777 libera tudo para todos e deve ser evitado.',
+    link: '/guias/permissoes-linux/',
+  },
+  {
+    term: 'sudo',
+    slug: 'sudo',
+    definition:
+      'Comando que executa uma ação com privilégio de administrador. Use só quando necessário: um comando errado com sudo pode alterar o sistema inteiro.',
+    link: '/guias/permissoes-linux/',
+  },
+  {
+    term: 'Cache',
+    slug: 'cache',
+    definition:
+      'Cópia temporária de dados para acelerar apps e sites. Pode ocupar espaço e causar comportamento estranho quando corrompida; limpar o cache é diferente de apagar seus dados.',
+    link: '/guias/liberar-espaco-celular-sem-perder-nada/',
+  },
+];
+
+const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: `Glossário do ${SITE.name}`,
+  url: pageUrl,
+  hasDefinedTerm: terms.map((t) => ({
+    '@type': 'DefinedTerm',
+    name: t.term,
+    description: t.definition,
+    url: `${pageUrl}#${t.slug}`,
+  })),
+};
+---
+
+<Base
+  title="Glossário de tecnologia"
+  description="Glossário simples de termos de tecnologia: 2FA, passkey, phishing, ransomware, VPN, HTTPS, Git, commit, branch, Linux, kernel, permissões, backup e mais."
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Glossário</span>
+      <h1>Termos de tecnologia sem mistério</h1>
+      <p class="lead">
+        Definições curtas dos termos que aparecem nos guias. Cada verbete aponta para o guia
+        completo quando existe um.
+      </p>
+    </section>
+
+    <section class="section">
+      <dl class="glossary">
+        {
+          terms.map((t) => (
+            <div class="glossary-item" id={t.slug}>
+              <dt>{t.term}</dt>
+              <dd>
+                <p>{t.definition}</p>
+                <p class="glossary-link">
+                  <a href={t.link}>Ler o guia completo</a>
+                </p>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+</Base>

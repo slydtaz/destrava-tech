@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+
+const faqs = [
+  {
+    q: 'O conteúdo do Destrava Tech é gratuito?',
+    a: 'Sim. Todos os guias são abertos e não exigem cadastro. O site pode exibir anúncios no futuro para se manter gratuito, sempre identificados como publicidade.',
+  },
+  {
+    q: 'Quem escreve os guias?',
+    a: `Os guias são escritos e editados por ${SITE.author.name}, estudante de tecnologia, com o apoio de um responsável adulto. O perfil completo está na página do autor.`,
+  },
+  {
+    q: 'Como o conteúdo é produzido e revisado?',
+    a: 'Cada guia passa por pesquisa em fontes oficiais, escrita em linguagem simples e revisão humana antes da publicação. O processo completo, incluindo uso de inteligência artificial, está na Política Editorial.',
+  },
+  {
+    q: 'O site usa inteligência artificial para escrever?',
+    a: 'Usamos ferramentas de IA como apoio para organizar ideias e revisar linguagem. Nenhum texto é publicado direto por uma ferramenta: a conferência de fatos e a decisão final são humanas.',
+  },
+  {
+    q: 'Com que frequência os guias são atualizados?',
+    a: 'Quando um aplicativo muda, uma fonte é corrigida ou um leitor aponta um erro. Cada guia mostra a data de publicação e a data da última atualização.',
+  },
+  {
+    q: 'O site pede senha, PIN ou código de verificação?',
+    a: 'Nunca. Nenhum guia ou contato do Destrava Tech pede senha, PIN, código de verificação ou acesso remoto ao seu aparelho. Se alguém pedir em nome do site, é golpe.',
+  },
+  {
+    q: 'Encontrei um erro. Como aviso?',
+    a: 'Use a página de contato, informando o endereço do guia e o trecho em questão. Correções factuais são prioridade e a data de atualização é revisada.',
+  },
+  {
+    q: 'Posso compartilhar ou reproduzir os guias?',
+    a: 'Você pode compartilhar o link e citar trechos com crédito ao Destrava Tech. Reproduzir o texto integral em outro site sem autorização não é permitido.',
+  },
+  {
+    q: 'O site coleta meus dados pessoais?',
+    a: 'Nesta fase, o site não tem cadastro, formulários, comentários nem analytics de terceiros. A hospedagem registra logs técnicos de acesso. Os detalhes estão na Política de Privacidade.',
+  },
+  {
+    q: 'O Destrava Tech é ligado ao Google, à Meta ou a bancos?',
+    a: 'Não. É um projeto independente. Marcas citadas pertencem aos seus donos e não há vínculo, patrocínio ou aprovação oficial.',
+  },
+];
+
+const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: pageUrl,
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Base
+  title="Perguntas frequentes"
+  description="Perguntas frequentes sobre o Destrava Tech: autoria, uso de IA, revisão, atualizações, privacidade, correções e publicidade."
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Sobre o site</span>
+      <h1>Perguntas frequentes</h1>
+      <p class="lead">
+        Dúvidas sobre quem escreve, como o conteúdo é feito e o que o site faz com seus dados.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="faq-list">
+        {
+          faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="faq-more">
+        Não encontrou a resposta? <a href="/contato/">Fale com a gente</a> ou leia a
+        <a href="/politica-editorial/">Política Editorial</a>.
+      </p>
+    </section>
+  </div>
+</Base>

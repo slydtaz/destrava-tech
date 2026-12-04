@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE, PILLARS, type PillarKey } from '../../site.config';
+
+const guias = (await getCollection('guias', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
+);
+const pillarKeys = Object.keys(PILLARS) as PillarKey[];
+const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' });
+const authorUrl = new URL(Astro.url.pathname, SITE.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.author.name,
+    url: authorUrl,
+    jobTitle: SITE.author.role,
+    description: SITE.author.bio,
+    knowsAbout: [
+      'Segurança digital',
+      'WhatsApp',
+      'Inteligência artificial',
+      'GitHub',
+      'Linux',
+      'Windows',
+      'Android',
+      'Backup',
+    ],
+    worksFor: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+};
+---
+
+<Base
+  title="Artur Fernandes Macêdo Vinhas"
+  description="Autor e editor do Destrava Tech: quem escreve os guias, como o conteúdo é pesquisado e revisado, e os temas que o site cobre."
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Autor</span>
+      <h1>{SITE.author.name}</h1>
+      <p class="lead">
+        Estudante de tecnologia, autor e editor do {SITE.name}. Escrevo guias práticos para
+        quem quer resolver problemas digitais sem depender de jargão.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="author-profile">
+        <div class="author-avatar author-avatar-lg" aria-hidden="true">{SITE.author.initials}</div>
+        <div>
+          <p class="author-name">{SITE.author.name}</p>
+          <p>{SITE.author.role} · {SITE.name}</p>
+          <p>
+            Projeto independente, conduzido com o apoio de um responsável adulto. Contato
+            oficial: <a href="/contato/">página de contato</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="legal-body">
+        <h2>Por que escrevo</h2>
+        <p>
+          Muita gente trava na tecnologia não por falta de capacidade, mas por falta de uma
+          explicação decente. Os guias do {SITE.name} nascem de dúvidas reais — do tipo que
+          aparece no grupo da família, no trabalho ou no primeiro contato com uma ferramenta
+          nova.
+        </p>
+        <p>
+          A proposta é simples: explicar o caminho, mostrar o que cada ajuste faz e avisar
+          quando algo pode variar. Sem prometer milagre, sem esconder limitação e sem tratar
+          você como especialista.
+        </p>
+
+        <h2>O que você encontra aqui</h2>
+        <p>
+          Guias de segurança digital, WhatsApp, inteligência artificial, celular, GitHub,
+          Linux e sistemas. O foco é o uso do dia a dia: proteger contas, entender um golpe,
+          instalar um sistema, publicar um projeto e resolver problemas sem perder arquivos.
+        </p>
+
+        <h2>Como trabalho</h2>
+        <p>
+          Cada guia passa por pesquisa em fontes oficiais, escrita em linguagem simples e
+          revisão humana antes da publicação. Uso ferramentas de inteligência artificial como
+          apoio para organizar e revisar texto, mas a conferência de fatos e a decisão final são
+          humanas. Quando um passo depende de versão, aparelho ou região, o texto avisa.
+        </p>
+        <p>
+          O processo completo, incluindo uso de IA, fontes, correções e atualizações, está na
+          <a href="/politica-editorial/">Política Editorial</a>.
+        </p>
+
+        <h2>Independência</h2>
+        <p>
+          O site é gratuito e pode exibir anúncios no futuro. Anúncios serão identificados como
+          publicidade e não mudam a recomendação: não vendo posição em guia nem escondo uma
+          limitação por causa de anunciante. Não tenho vínculo com Google, Meta, bancos ou
+          fabricantes citados.
+        </p>
+
+        <h2>Contato</h2>
+        <p>
+          Correções, sugestões de pauta e dúvidas podem ser enviadas pela
+          <a href="/contato/">página de contato</a>. Para assuntos de privacidade, veja a
+          <a href="/privacidade/">Política de Privacidade</a>. Nunca envie senha, PIN ou código
+          de verificação.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="guias-do-autor">
+      <div class="section-head">
+        <h2 id="guias-do-autor">Guias por tema</h2>
+        <p>Todos os guias publicados no site, organizados por assunto.</p>
+      </div>
+
+      {
+        pillarKeys.map((key) => {
+          const items = guias.filter((g) => g.data.pillar === key);
+          if (items.length === 0) return null;
+          return (
+            <section class="author-guide-group" aria-labelledby={`autor-${key}`}>
+              <h3 id={`autor-${key}`}>{PILLARS[key].label}</h3>
+              <ul class="author-guide-list">
+                {items.map((g) => (
+                  <li>
+                    <a href={`/guias/${g.id}/`}>{g.data.title}</a>
+                    <span class="author-guide-date">Atualizado em {fmt.format(g.data.updated)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })
+      }
+    </section>
+  </div>
+</Base>
