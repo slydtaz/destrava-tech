@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import topicos from '../content/data/topicos-30dias.json';
+import { SITE } from '../site.config';
+
+const ordenacao = Astro.url.searchParams.get('ordenar') ?? 'crescimento';
+const categoria = Astro.url.searchParams.get('categoria') ?? '';
+
+const todos = topicos.topicos;
+const categorias = Array.from(new Set(todos.map((t) => t.categoria)));
+
+let filtrados = todos;
+if (categoria) {
+  filtrados = filtrados.filter((t) => t.categoria === categoria);
+}
+
+const ord = ordenacao === 'volume'
+  ? [...filtrados].sort((a, b) => b.volume - a.volume)
+  : [...filtrados].sort((a, b) => {
+      const pa = parseInt(String(a.crescimento).replace(/\D/g, ''), 10) ?? 0;
+      const pb = parseInt(String(b.crescimento).replace(/\D/g, ''), 10) ?? 0;
+      return pb - pa;
+    });
+---
+
+<Base
+  title="HOT - Tópicos mais procurados nos últimos 30 dias"
+  description="O que o Brasil anda buscando no Google nos últimos 30 dias: golpes, gov.br, WhatsApp, Android, iPhone, notebook e mais. Com links para os guias do Destrava Tech."
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Tendências</span>
+      <h1>HOT - Tópicos mais falados e procurados</h1>
+      <p class="lead">
+        Assuntos de tecnologia e segurança que mais cresceram nas buscas do Brasil nos
+        últimos 30 dias. Cada item aponta para o guia correspondente, quando existe.
+      </p>
+      <p class="field-hint">
+        Coletado em {topicos.coletado_em} · Fonte: {topicos.fonte} · Período: {topicos.periodo}.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="legal-body">
+        <form class="hot-filtros" role="search" aria-label="Filtrar tópicos HOT">
+          <p class="field">
+            <label for="hot-categoria">Categoria</label>
+            <select id="hot-categoria" name="categoria">
+              <option value="">Todas</option>
+              {categorias.map((c) => `<option value="${c}" ${c === categoria ? 'selected' : ''}>${c}</option>`)}
+            </select>
+          </p>
+          <p class="field">
+            <label for="hot-ordenar">Ordenar por</label>
+            <select id="hot-ordenar" name="ordenar">
+              <option value="crescimento" {ordenacao === 'crescimento' ? 'selected' : ''}>Crescimento (alta)</option>
+              <option value="volume" {ordenacao === 'volume' ? 'selected' : ''}>Volume de buscas</option>
+            </select>
+          </p>
+          <p class="field">
+            <button class="button" type="submit">Aplicar</button>
+          </p>
+        </form>
+
+        <table class="tabela-hot">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tópico</th>
+              <th>Categoria</th>
+              <th>Volume</th>
+              <th>Crescimento (30 dias)</th>
+              <th>Tipo</th>
+              <th>Guia</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ord.map((t, i) => (
+              <tr>
+                <td>{i + 1}</td>
+                <td>{t.topico}</td>
+                <td>{t.categoria}</td>
+                <td>{t.volume}</td>
+                <td>{t.crescimento}</td>
+                <td>{t.tipo}</td>
+                <td>
+                  {t.link ? (
+                    <a href={t.link}>Ler guia</a>
+                  ) : (
+                    <span class="sem-guia">-</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        {ord.length === 0 && (
+          <p class="tip-status" data-kind="error">Nenhum tópico encontrado para este filtro.</p>
+        )}
+      </div>
+    </section>
+  </div>
+
+</Base>

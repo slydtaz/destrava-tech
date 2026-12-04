@@ -1,0 +1,234 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+
+<Base
+  title="Envie uma dica"
+  description="Sugira um guia, correção ou assunto para o Destrava Tech. Sua dica vai direto para o e-mail do projeto."
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Participe</span>
+      <h1>Envie uma dica</h1>
+      <p class="lead">
+        Tem uma dúvida que viraria um bom guia? Encontrou algo confuso? Conte pra gente.
+        Sua mensagem vai direto para a equipe do Destrava Tech.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="legal-body">
+        <form id="tip-form" class="tip-form" novalidate>
+          <p class="field">
+            <label for="tip-name">Seu nome (opcional)</label>
+            <input id="tip-name" name="name" type="text" autocomplete="name" maxlength="120" />
+          </p>
+          <p class="field">
+            <label for="tip-email">Seu e-mail (opcional, para resposta)</label>
+            <input id="tip-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" />
+          </p>
+          <p class="field">
+            <label for="tip-subject">Assunto</label>
+            <select id="tip-subject" name="subject">
+              <option value="Sugestão de guia">Sugestão de guia</option>
+              <option value="Correção">Correção em um guia</option>
+              <option value="Dúvida">Dúvida</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </p>
+          <p class="field">
+            <label for="tip-message">Sua dica <span aria-hidden="true">*</span></label>
+            <textarea
+              id="tip-message"
+              name="message"
+              rows="7"
+              required
+              minlength="10"
+              maxlength="3000"
+              placeholder="Ex.: Queria um guia explicando como recuperar conta do Instagram sem e-mail..."
+            ></textarea>
+            <span class="field-hint">Mínimo 10 caracteres. Não envie senhas, códigos ou dados pessoais sensíveis.</span>
+          </p>
+          <p class="field field-hp" aria-hidden="true">
+            <label for="tip-website">Site</label>
+            <input id="tip-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </p>
+          <p class="field field-limite" style="display:none;">
+            <span id="limite-texto" class="field-hint"></span>
+          </p>
+          <p class="field">
+            <button class="button" type="submit" id="tip-submit">Enviar dica</button>
+          </p>
+          <p id="tip-status" class="tip-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <h2>O que acontece com sua mensagem</h2>
+        <p>
+          A dica é recebida pela equipe do
+          <strong>{SITE.name}</strong> e usada só para ler sugestões e, se você
+          deixar e-mail, responder. Não fazemos cadastro nem newsletter. Veja a
+          <a href="/privacidade/">Política de Privacidade</a>.
+        </p>
+        <p class="field-hint">
+          Limite: no máximo <strong>3 dicas por hora</strong> e
+          <strong>10 por dia</strong> por navegador/sessão.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ contactEmail: SITE.contactEmail }}>
+    const STORAGE_KEY = 'destrava_dicas';
+    const MAX_POR_HORA = 3;
+    const MAX_POR_DIA = 10;
+    const HORA_MS = 3_600_000;
+    const DIA_MS = 86_400_000;
+
+    const form = document.getElementById('tip-form');
+    const status = document.getElementById('tip-status');
+    const submit = document.getElementById('tip-submit');
+    const limiteTexto = document.getElementById('limite-texto');
+    const limiteRow = document.getElementById('limite-texto')?.closest('.field-limite');
+
+    function agora() {
+      return Date.now();
+    }
+
+    function lerHistorico() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { sessao: '', envios: [] };
+      } catch {
+        return { sessao: '', envios: [] };
+      }
+    }
+
+    function gravarHistorico(h) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(h));
+      } catch {
+        /* sem storage */
+      }
+    }
+
+    function garantirSessao(h) {
+      if (!h.sessao) {
+        h.sessao = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2);
+        gravarHistorico(h);
+      }
+      return h.sessao;
+    }
+
+    function janela(tempos, corte) {
+      return tempos.filter((t) => t > corte);
+    }
+
+    function atualizarLimiteUI(h) {
+      const agoraTs = agora();
+      const corteHora = agoraTs - HORA_MS;
+      const corteDia = agoraTs - DIA_MS;
+      const hora = janela(h.envios, corteHora).length;
+      const dia = janela(h.envios, corteDia).length;
+      const restanteHora = Math.max(0, MAX_POR_HORA - hora);
+      const restanteDia = Math.max(0, MAX_POR_DIA - dia);
+
+      if (limiteTexto) {
+        limiteTexto.textContent = `Restam ${restanteHora} dica(s) nesta hora e ${restanteDia} hoje.`;
+      }
+      return { hora, dia, restanteHora, restanteDia };
+    }
+
+    function estaLimitado(h) {
+      const { restanteHora, restanteDia } = atualizarLimiteUI(h);
+      return restanteHora <= 0 || restanteDia <= 0;
+    }
+
+    function setStatus(text, kind) {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.kind = kind || '';
+    }
+
+    let historico = lerHistorico();
+    const sessao = garantirSessao(historico);
+    atualizarLimiteUI(historico);
+
+    if (!form || !submit) return;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const h = lerHistorico();
+      garantirSessao(h);
+      if (estaLimitado(h)) {
+        setStatus('Limite atingido: aguarde antes de enviar outra dica.', 'error');
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const subject = String(data.get('subject') || 'Dica');
+      const message = String(data.get('message') || '').trim();
+      const honeypot = String(data.get('website') || '').trim();
+
+      if (honeypot) {
+        setStatus('Recebido.', 'ok');
+        form.reset();
+        return;
+      }
+      if (message.length < 10) {
+        setStatus('Escreva uma dica com pelo menos 10 caracteres.', 'error');
+        return;
+      }
+
+      const payload = {
+        name: name || 'Anônimo',
+        email: email || '(não informado)',
+        subject,
+        message,
+        page: window.location.href,
+        sessionToken: sessao,
+        sentAt: new Date(agora()).toISOString(),
+      };
+
+      submit.disabled = true;
+      setStatus('Enviando...', '');
+
+      try {
+        const res = await fetch('/api/tips', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.status === 429) {
+          const erro = await res.json();
+          setStatus(erro.mensagem || 'Limite atingido no servidor.', 'error');
+          // grava tentativa bloqueada no histórico para alinhar UI
+          h.envios.push(agora());
+          gravarHistorico(h);
+          atualizarLimiteUI(h);
+          return;
+        }
+
+        if (!res.ok) throw new Error('bad status');
+
+        // grava envio bem-sucedido
+        h.envios.push(agora());
+        gravarHistorico(h);
+        atualizarLimiteUI(h);
+
+        form.reset();
+        setStatus('Dica enviada. Obrigado por ajudar o Destrava Tech!', 'ok');
+      } catch {
+        // Fallback: abre o cliente de e-mail com a dica pronta.
+        const body = `Nome: ${payload.name}\nE-mail: ${payload.email}\nAssunto: ${subject}\n\n${message}`;
+        window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent('[Dica Destrava Tech] ' + subject)}&body=${encodeURIComponent(body)}`;
+        setStatus('Não deu para enviar pelo site. Abrindo seu e-mail para concluir.', 'error');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+</Base>

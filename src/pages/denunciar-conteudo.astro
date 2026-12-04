@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+
+<Base
+  title="Denunciar conteúdo ou pedido de remoção"
+  description="Como reportar conteúdo ilegal, cópia não autorizada, uso indevido de marca ou dado pessoal no Destrava Tech. Canal oficial e prazo de resposta."
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Canal oficial</span>
+      <h1>Denunciar conteúdo ou pedir remoção</h1>
+      <p class="lead">
+        Se você encontrou no {SITE.name} algo ilegal, cópia não autorizada, informação
+        pessoal exposta ou conteúdo que viole direitos, use este canal. A gente leva a sério.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="legal-body">
+        <h2>O que você pode reportar</h2>
+        <ul>
+          <li><strong>Conteúdo ilegal</strong> ou que incentive atividade ilegal.</li>
+          <li><strong>Violação de direitos autorais</strong> (cópia de texto, imagem ou material seu).</li>
+          <li><strong>Uso indevido de marca</strong> ou falsa afiliação.</li>
+          <li><strong>Dados pessoais expostos</strong> sem autorização (LGPD).</li>
+          <li><strong>Informação perigosa ou gravemente incorreta</strong> que possa causar dano.</li>
+          <li><strong>Malware, phishing ou link malicioso</strong> publicado por engano.</li>
+        </ul>
+
+        <h2>Como enviar a denúncia</h2>
+        <p>
+          Envie um e-mail para
+          <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent('[Denúncia/Remoção] Destrava Tech')}`}>{SITE.contactEmail}</a>
+          com o assunto <strong>"Denúncia/Remoção"</strong>. Inclua:
+        </p>
+        <ol>
+          <li><strong>URL da página</strong> (link completo).</li>
+          <li><strong>O que está errado</strong> (trecho, imagem ou descrição clara).</li>
+          <li><strong>Por que deve ser removido/corrigido</strong> (lei, direito autoral, dado pessoal, etc.).</li>
+          <li><strong>Sua identificação e contato</strong> (nome e e-mail para retorno).</li>
+          <li><strong>Prova</strong>, quando houver (ex.: você é o autor, titular do dado ou representante legal).</li>
+        </ol>
+
+        <form id="report-form" class="tip-form" novalidate>
+          <p class="field">
+            <label for="report-url">URL da página <span aria-hidden="true">*</span></label>
+            <input id="report-url" name="url" type="url" required placeholder="https://destrava-tech-rho.vercel.app/..." />
+          </p>
+          <p class="field">
+            <label for="report-type">Tipo de denúncia</label>
+            <select id="report-type" name="type">
+              <option value="Conteúdo ilegal">Conteúdo ilegal</option>
+              <option value="Direitos autorais">Direitos autorais / cópia</option>
+              <option value="Dados pessoais (LGPD)">Dados pessoais expostos (LGPD)</option>
+              <option value="Marca / falsa afiliação">Uso indevido de marca / falsa afiliação</option>
+              <option value="Informação perigosa">Informação perigosa ou gravemente incorreta</option>
+              <option value="Link malicioso">Link malicioso / phishing</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </p>
+          <p class="field">
+            <label for="report-name">Seu nome</label>
+            <input id="report-name" name="name" type="text" autocomplete="name" maxlength="120" />
+          </p>
+          <p class="field">
+            <label for="report-email">Seu e-mail para retorno <span aria-hidden="true">*</span></label>
+            <input id="report-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="200" />
+          </p>
+          <p class="field">
+            <label for="report-message">Descreva o problema <span aria-hidden="true">*</span></label>
+            <textarea id="report-message" name="message" rows="7" required minlength="20" maxlength="4000" placeholder="Explique o que está na página, por que é um problema e o que você pede (corrigir ou remover)."></textarea>
+          </p>
+          <p class="field field-hp" aria-hidden="true">
+            <label for="report-website">Site</label>
+            <input id="report-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </p>
+          <p class="field">
+            <button class="button" type="submit">Gerar e-mail de denúncia</button>
+          </p>
+          <p class="field-hint">Este formulário abre seu aplicativo de e-mail com a denúncia pronta. Nada é publicado no site.</p>
+          <p id="report-status" class="tip-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <h2>Prazo e tratamento</h2>
+        <p>
+          Confirmamos o recebimento e analisamos denúncias com prioridade. Quando o pedido for
+          válido, removemos ou corrigimos o conteúdo e registramos a atualização. Pedidos
+          incompletos podem atrasar a análise — por isso inclua a URL e a justificativa.
+        </p>
+        <p>
+          Denúncias de boa-fé são bem-vindas. O envio de denúncia falsa, de má-fé ou com
+          informação deliberadamente enganosa pode gerar responsabilidade legal.
+        </p>
+
+        <h2>Dados pessoais</h2>
+        <p>
+          Os dados enviados na denúncia (nome, e-mail, descrição) são usados apenas para
+          tratar o pedido, conforme a <a href="/privacidade/">Política de Privacidade</a>.
+          Para exercer direitos da LGPD, use o assunto <strong>"Privacidade"</strong>.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ contactEmail: SITE.contactEmail }}>
+    const form = document.getElementById('report-form');
+    const status = document.getElementById('report-status');
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const honeypot = String(data.get('website') || '').trim();
+      if (honeypot) { status.textContent = 'Recebido.'; form.reset(); return; }
+      const url = String(data.get('url') || '').trim();
+      const type = String(data.get('type') || '').trim();
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      if (!url || !email || message.length < 20) {
+        status.textContent = 'Preencha URL, seu e-mail e a descrição (mínimo 20 caracteres).';
+        status.dataset.kind = 'error';
+        return;
+      }
+      const body = `URL: ${url}\nTipo: ${type}\nNome: ${name || '(não informado)'}\nE-mail de retorno: ${email}\n\nDescrição:\n${message}\n\n---\nEnviado pela página de denúncia do Destrava Tech.`;
+      window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent('[Denúncia/Remoção] ' + type)}&body=${encodeURIComponent(body)}`;
+      status.textContent = 'Abrindo seu aplicativo de e-mail com a denúncia pronta.';
+      status.dataset.kind = 'ok';
+    });
+  </script>
+</Base>

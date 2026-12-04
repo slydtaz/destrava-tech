@@ -1,0 +1,28 @@
+{
+  "coletado_em": "2026-12-04",
+  "periodo": "ultimos_30_dias",
+  "fonte": "Google Trends Brasil (SpyTrends / AgoraEncontrei), 30/11 a 03/12/2026",
+  "topicos": [
+    { "topico": "Golpe de voz clonada / deepfake", "categoria": "Segurança", "volume": 8500, "crescimento": "+126%", "tipo": "procurado", "link": "/guias/golpe-da-voz-clonada-deepfake-como-se-proteger/" },
+    { "topico": "Conta gov.br segura e 2FA", "categoria": "Segurança", "volume": 6200, "crescimento": "+40%", "tipo": "procurado", "link": "/guias/conta-gov-br-segura-recuperacao/" },
+    { "topico": "Celular Android novo: configuração segura", "categoria": "Celular", "volume": 5400, "crescimento": "+30%", "tipo": "procurado", "link": "/guias/celular-android-novo-configuracao-segura/" },
+    { "topico": "Golpe do WhatsApp com código de verificação", "categoria": "WhatsApp", "volume": 9800, "crescimento": "+200%", "tipo": "procurado", "link": "/guias/golpe-do-whatsapp-como-se-proteger/" },
+    { "topico": "Figurinhas com som WhatsApp", "categoria": "WhatsApp", "volume": 20000, "crescimento": "+200%", "tipo": "procurado", "link": null },
+    { "topico": "Novo app Caixa dinheiro", "categoria": "Bancos", "volume": 20000, "crescimento": "+1000%", "tipo": "procurado", "link": null },
+    { "topico": "Golpe do Pix / MED", "categoria": "Bancos", "volume": 7100, "crescimento": "+100%", "tipo": "procurado", "link": "/guias/golpe-do-pix-sinais-de-alerta/" },
+    { "topico": "Android ou iPhone: como escolher", "categoria": "Celular", "volume": 5000, "crescimento": "+70%", "tipo": "procurado", "link": "/guias/android-iphone-qual-escolher/" },
+    { "topico": "Como escolher notebook", "categoria": "Sistemas", "volume": 4300, "crescimento": "+60%", "tipo": "procurado", "link": "/guias/como-escolher-notebook/" },
+    { "topico": "PlayStation 5 / PlayStation 6", "categoria": "Games", "volume": 10000, "crescimento": "+300%", "tipo": "procurado", "link": null },
+    { "topico": "Nintendo Switch 2", "categoria": "Games", "volume": 2000, "crescimento": "+100%", "tipo": "procurado", "link": null },
+    { "topico": "GitHub Pages: publicar site", "categoria": "GitHub e código", "volume": 1800, "crescimento": "+90%", "tipo": "procurado", "link": "/guias/github-pages-publicar-site/" },
+    { "topico": "Git comandos do dia a dia", "categoria": "GitHub e código", "volume": 1600, "crescimento": "+80%", "tipo": "procurado", "link": "/guias/git-comandos-do-dia-a-dia/" },
+    { "topico": "PowerShell primeiros passos", "categoria": "Sistemas", "volume": 1200, "crescimento": "+50%", "tipo": "procurado", "link": "/guias/powershell-primeiros-passos/" },
+    { "topico": "Docker primeiros passos", "categoria": "Linux", "volume": 1400, "crescimento": "+70%", "tipo": "procurado", "link": "/guias/docker-primeiros-passos/" },
+    { "topico": "E-mail seguro: 2FA e recuperação", "categoria": "Segurança", "volume": 5900, "crescimento": "+50%", "tipo": "procurado", "link": "/guias/email-seguro-2fa-recuperacao/" },
+    { "topico": "Windows 11 primeiros passos", "categoria": "Sistemas", "volume": 3100, "crescimento": "+50%", "tipo": "procurado", "link": "/guias/windows-11-primeiros-passos/" },
+    { "topico": "Linux para iniciantes", "categoria": "Linux", "volume": 2600, "crescimento": "+40%", "tipo": "procurado", "link": "/guias/linux-para-iniciantes/" },
+    { "topico": "5G", "categoria": "Celular", "volume": 2000, "crescimento": "+300%", "tipo": "procurado", "link": null },
+    { "topico": "Inteligência artificial", "categoria": "IA", "volume": 3000, "crescimento": "+60%", "tipo": "procurado", "link": null }
+  ],
+  "nota": "Volumes são aproximados do Google Trends Brasil e servem de referência. Os links apontam para guias do Destrava Tech quando existem."
+}
