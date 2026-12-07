@@ -13,10 +13,11 @@ export const SITE = {
   adsEnabled: false,
   // E-mail oficial de contato/suporte (criado no Gmail).
   contactEmail: 'destravatech.suporte@gmail.com',
-  // Webhook do Make para receber dicas (POST JSON). Criar cenario no Make com trigger
-  // "Webhooks > Custom webhook" e acao "Email > Send an email" para contactEmail.
-  // Deixe vazio para usar fallback mailto: ate configurar.
-  tipsWebhookUrl: '',
+  // Webhook do Make que recebe as dicas (POST JSON do formulário /dicas/).
+  // É uma URL pública de recebimento: qualquer visitante pode vê-la no HTML gerado.
+  // Limites antiabuso ficam no navegador (3/hora, 10/dia por sessão) + honeypot.
+  // Para trocar sem editar código, defina PUBLIC_TIPS_WEBHOOK_URL no build (Vercel).
+  tipsWebhookUrl: 'https://hook.us2.make.com/m5ue5ou7gl94qgl2n1g7oii5u9bhvell',
   author: {
     name: 'Artur Fernandes Macêdo Vinhas',
     shortName: 'Artur Vinhas',

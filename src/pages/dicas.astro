@@ -1,6 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
+
+// O site é gerado como estático na Vercel, então não há endpoint /api/tips em produção.
+// O envio é feito direto ao webhook do Make (configure PUBLIC_TIPS_WEBHOOK_URL no build).
+const WEBHOOK_URL =
+  import.meta.env.PUBLIC_TIPS_WEBHOOK_URL || SITE.tipsWebhookUrl || '';
 ---
 
 <Base
@@ -78,7 +83,7 @@ import { SITE } from '../site.config';
     </section>
   </div>
 
-  <script define:vars={{ contactEmail: SITE.contactEmail }}>
+  <script define:vars={{ contactEmail: SITE.contactEmail, webhookUrl: WEBHOOK_URL }}>
     const STORAGE_KEY = 'destrava_dicas';
     const MAX_POR_HORA = 3;
     const MAX_POR_DIA = 10;
@@ -196,21 +201,13 @@ import { SITE } from '../site.config';
       setStatus('Enviando...', '');
 
       try {
-        const res = await fetch('/api/tips', {
+        if (!webhookUrl) throw new Error('webhook não configurado');
+
+        const res = await fetch(webhookUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
-
-        if (res.status === 429) {
-          const erro = await res.json();
-          setStatus(erro.mensagem || 'Limite atingido no servidor.', 'error');
-          // grava tentativa bloqueada no histórico para alinhar UI
-          h.envios.push(agora());
-          gravarHistorico(h);
-          atualizarLimiteUI(h);
-          return;
-        }
 
         if (!res.ok) throw new Error('bad status');
 
