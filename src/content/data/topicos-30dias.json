@@ -1,6 +1,6 @@
 {
   "coletado_em": "2026-12-04",
-  "periodo": "ultimos_30_dias",
+  "periodo": "últimos 30 dias",
   "fonte": "Google Trends Brasil (SpyTrends / AgoraEncontrei), 30/11 a 03/12/2026",
   "topicos": [
     { "topico": "Golpe de voz clonada / deepfake", "categoria": "Segurança", "volume": 8500, "crescimento": "+126%", "tipo": "procurado", "link": "/guias/golpe-da-voz-clonada-deepfake-como-se-proteger/" },
