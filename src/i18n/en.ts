@@ -73,6 +73,12 @@ const dict = {
   'pillar.whatsapp.description': 'Features, privacy and Meta AI',
   'pillar.ia.description': 'Artificial intelligence for study and tasks',
   'pillar.celular.description': 'Storage, battery, data and apps',
+  'pillar.github': "GitHub and code",
+  'pillar.linux': "Linux",
+  'pillar.sistemas': "Systems",
+  'pillar.github.description': "Git, GitHub, portfolio and publishing projects",
+  'pillar.linux.description': "Terminal, distros and everyday commands",
+  'pillar.sistemas.description': "Windows, macOS, Android, iOS and backup",
 
   'guides.kicker': 'Guide library',
   'guides.title': 'All guides',

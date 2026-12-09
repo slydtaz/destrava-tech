@@ -1327,6 +1327,12 @@ a.card:hover {
   color: #991b1b;
   font-weight: 600;
 }
+[data-theme='dark'] .tip-status[data-kind='ok'] {
+  color: #4ade80;
+}
+[data-theme='dark'] .tip-status[data-kind='error'] {
+  color: #fca5a5;
+}
 
 /* HOT: tabela de tópicos com rolagem horizontal no mobile */
 .tabela-wrap {
@@ -1356,7 +1362,7 @@ a.card:hover {
 }
 
 .tabela-hot tbody tr:hover {
-  background: #fcfcfc;
+  background: color-mix(in srgb, var(--color-card) 88%, var(--color-foreground));
 }
 
 .tabela-hot td:nth-child(1),

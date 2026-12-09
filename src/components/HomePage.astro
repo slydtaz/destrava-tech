@@ -68,7 +68,7 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
       </div>
       <ul class="pillar-grid">
         {
-          pillarKeys.map((key) => (
+          pillarKeys.filter((key) => guias.some((g) => g.data.pillar === key)).map((key) => (
             <li>
               <a class="card pillar-card cover-pillar" href={pillarHref(key)}>
                 <div class="pillar-art">
