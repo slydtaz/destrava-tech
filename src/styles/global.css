@@ -997,6 +997,12 @@ a.card:hover {
   font-weight: 700;
 }
 
+.author-role {
+  margin: 0.15rem 0 0.5rem;
+  color: var(--color-muted-foreground);
+  font-size: 0.9rem;
+}
+
 .author-links {
   display: flex;
   flex-wrap: wrap;

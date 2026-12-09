@@ -46,6 +46,11 @@ const dict = {
   'translation.link': 'Ver la versión en portugués',
 
   'article.updated': 'Actualizado el',
+  'article.by': "Por",
+  'article.readingTime': "{n} min de lectura",
+  'article.aboutAuthor': "Sobre el autor",
+  'author.role': "Autor y editor",
+  'author.bio': "Estudiante de tecnología y autor de Destrava Tech. Escribe guías prácticas para quien quiere resolver problemas digitales sin jerga.",
   'article.sources': 'Fuentes consultadas',
   'article.aboutSources': 'Sobre las fuentes',
   'article.related': 'Sigue por aquí',

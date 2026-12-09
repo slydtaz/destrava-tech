@@ -44,10 +44,20 @@ const jsonLd = {
   description,
   dateModified: dateIso,
   inLanguage: locales[lang],
-  author: { '@type': 'Organization', name: SITE.name },
+  author: {
+    '@type': 'Person',
+    name: SITE.author.name,
+    url: new URL(`/autor/${SITE.author.slug}/`, SITE.url).href,
+    jobTitle: t(lang, 'author.role'),
+  },
   publisher: { '@type': 'Organization', name: SITE.name },
   mainEntityOfPage: new URL(Astro.url.pathname, SITE.url).href,
 };
+
+const palavras = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
+const minutosLeitura = Math.max(1, Math.round(palavras / 200));
+const leitura = t(lang, 'article.readingTime').replace('{n}', String(minutosLeitura));
+const autorHref = localizedPath('pt', `/autor/${SITE.author.slug}/`);
 ---
 
 <Base
@@ -85,11 +95,15 @@ const jsonLd = {
         <h1>{title}</h1>
         <div class="article-meta">
           <span>
+            {t(lang, 'article.by')} <a href={autorHref} rel="author">{SITE.author.shortName}</a>
+          </span>
+          <span>·</span>
+          <span>
             {t(lang, 'article.updated')}
             <time datetime={dateIso}>{fmt.format(updated)}</time>
           </span>
           <span>·</span>
-          <span>{SITE.name}</span>
+          <span>{leitura}</span>
         </div>
         <button
           class="copy-link"
@@ -152,6 +166,17 @@ const jsonLd = {
       </section>
 
       <AdSlot slot="artigo-fim" />
+
+      <aside class="author-box" aria-labelledby="autor-box">
+        <span class="author-avatar" aria-hidden="true">{SITE.author.initials}</span>
+        <div>
+          <h2 id="autor-box" class="author-name">
+            <a href={autorHref} rel="author">{SITE.author.name}</a>
+          </h2>
+          <p class="author-role">{t(lang, 'author.role')}</p>
+          <p>{t(lang, 'author.bio')}</p>
+        </div>
+      </aside>
     </article>
 
     {
