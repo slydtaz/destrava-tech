@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import { slugFromId, localizedPath, t, type Lang } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { SITE, PILLARS, type PillarKey } from '../../../site.config';
+
+const lang: Lang = 'en';
+const guias = (await getCollection('guias', ({ data }) => !data.draft && data.lang === lang)).sort(
+  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
+);
+const pillarKeys = Object.keys(PILLARS) as PillarKey[];
+const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
+const authorUrl = new URL(Astro.url.pathname, SITE.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.author.name,
+    url: authorUrl,
+    jobTitle: t(lang, 'author.role'),
+    description: t(lang, 'author.bio'),
+    worksFor: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+};
+---
+
+<Base
+  title={SITE.author.name}
+  description={`Author and editor of ${SITE.name}: who writes the guides, how the content is researched, and the topics the site covers.`}
+  jsonLd={jsonLd}
+  lang={lang}
+  path={Astro.url.pathname}
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Author</span>
+      <h1>{SITE.author.name}</h1>
+      <p class="lead">
+        Technology student, author and editor of {SITE.name}. I write practical guides for
+        people who want to solve digital problems without jargon.
+      </p>
+      <p class="field-hint">
+        <a href={localizedPath('pt', `/autor/${SITE.author.slug}/`)} hreflang="pt-BR">
+          Versão em português
+        </a>
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="author-profile">
+        <div class="author-avatar author-avatar-lg" aria-hidden="true">{SITE.author.initials}</div>
+        <div>
+          <p class="author-name">{SITE.author.name}</p>
+          <p>{t(lang, 'author.role')} · {SITE.name}</p>
+          <p>
+            Independent project, run with the support of an adult guardian. Contact:{' '}
+            <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {
+      pillarKeys.map((key) => {
+        const items = guias.filter((g) => g.data.pillar === key);
+        if (items.length === 0) return null;
+        return (
+          <section class="section author-guide-group" aria-labelledby={`autor-${key}`}>
+            <h2 id={`autor-${key}`}>{t(lang, `pillar.${key}`)}</h2>
+            <ul class="author-guide-list">
+              {items.map((g) => (
+                <li>
+                  <a href={localizedPath(lang, `/guias/${slugFromId(g.id)}/`)}>{g.data.title}</a>
+                  <span class="author-guide-date">Updated on {fmt.format(g.data.updated)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+  </div>
+</Base>

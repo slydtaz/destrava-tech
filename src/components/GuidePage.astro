@@ -8,6 +8,7 @@ import AnimatedExample from './AnimatedExample.astro';
 import TranslationNotice from './TranslationNotice.astro';
 import { SITE } from '../site.config';
 import { localizedPath, slugFromId, t, type Lang } from '../i18n';
+import { resolveHref } from '../i18n/routes';
 
 interface Props {
   entry: CollectionEntry<'guias'>;
@@ -57,7 +58,7 @@ const jsonLd = {
 const palavras = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
 const minutosLeitura = Math.max(1, Math.round(palavras / 200));
 const leitura = t(lang, 'article.readingTime').replace('{n}', String(minutosLeitura));
-const autorHref = localizedPath('pt', `/autor/${SITE.author.slug}/`);
+const autorHref = resolveHref(lang, `/autor/${SITE.author.slug}/`);
 ---
 
 <Base

@@ -2,12 +2,12 @@
 
 ## 0.3.0 — 2026-12-09 (LOCAL, não publicado)
 
-Merge da branch `interface-motion` (i18n, tema claro/escuro, movimento) com a `main` (HOT, dicas, denúncias e 21 guias novos). Build local com **91 páginas**.
+Merge da branch `interface-motion` (i18n, tema claro/escuro, movimento) com a `main` (HOT, dicas, denúncias e 21 guias novos). Build local com **93 páginas**.
 
 - **Header**: navegação para HOT, Dicas e Denunciar no desktop e no menu mobile; seletor **PT/EN/ES**, botão de **tema** e botão de **animações**, todos com 44 px e rótulos traduzidos. Em páginas ainda só em português, EN/ES apontam para a home do idioma (sem 404).
 - **Tema**: claro/escuro aplicado antes da pintura, persistido em `dt-theme`, preservado no ClientRouter; paleta escura medida (texto 19:1, secundário 7,8:1, destaque 7,5:1). Status de formulário e hover da tabela HOT agora têm variante escura.
 - **Idiomas**: 35 guias em PT (14 também em EN/ES), páginas fixas espelhadas em `/en/` e `/es/`, `hreflang`/canonical por idioma, sitemap com i18n.
-- **Artigos**: byline “Por Artur Vinhas”, tempo de leitura, caixa do autor e `Person` no JSON-LD (além de TOC e copiar link).
+- **Artigos**: byline “Por Artur Vinhas”, tempo de leitura, caixa do autor e `Person` no JSON-LD (além de TOC e copiar link). Página do autor também em `/en/autor/` e `/es/autor/`, listando os guias do idioma.
 - **Correções**: nomes dos 7 pilares (GitHub/Linux/Sistemas), cards de pilar vazios no PT e com “0 guias” no EN/ES, privacidade/termos EN/ES deixam de ser rascunho (data 03/12, foro do domicílio do usuário) e “Sobre” EN/ES nomeia o autor.
 - **Verificação**: auditoria de links/meta/âncoras/sitemap com 0 problemas em 92 arquivos HTML; axe-core 4.12.1 com 0 violações em home, HOT, dicas, guias e artigo; tema e idioma testados em navegação client-side; formulário `/dicas/` entregou e-mail pelo webhook após o merge; `/hot/` filtra e ordena no navegador; sitemap 90 URLs e XSL 200.
 - **Pendente**: push/deploy exige autorização explícita do proprietário. Commits locais até `70911bf` + os desta rodada.
