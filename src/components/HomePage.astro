@@ -330,35 +330,13 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
   }
 
   :global(:root[data-motion='on']) .cover-word {
-    animation: word-in 160ms ease both;
+    animation: word-in 160ms ease backwards;
     animation-delay: calc(var(--i, 0) * 15ms);
   }
 
   /* Texto nunca abaixo de opacity 1: com fill 'both' em scroll-driven
      animation, o valor final fica preso enquanto o elemento está visível e
      0,4 derrubaria o contraste abaixo de AA. O movimento basta. */
-  @keyframes swap-out {
-    from {
-      opacity: 1;
-      transform: none;
-    }
-    to {
-      opacity: 1;
-      transform: translateY(-4px);
-    }
-  }
-
-  @keyframes swap-in {
-    from {
-      opacity: 1;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
   @keyframes draw-line {
     from {
       transform: scaleX(0);
@@ -369,18 +347,8 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
   }
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    :global(:root[data-motion='on']) .swap-from {
-      animation: swap-out 200ms ease both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
-    :global(:root[data-motion='on']) .swap-to {
-      animation: swap-in 200ms ease both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
+    /* Texto não recebe transform ligado ao scroll: valores fracionários
+       deixam a fonte borrada no navegador. Só a linha decorativa se move. */
     :global(:root[data-motion='on']) .how-line {
       animation: draw-line 200ms ease both;
       animation-timeline: view();

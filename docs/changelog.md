@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 — 2026-12-09 (LOCAL, não publicado)
+
+- **Denúncia envia direto**: `/denunciar-conteudo/` deixa de abrir o cliente de e-mail do visitante; o formulário faz POST no webhook do Make com limites (3/hora, 10/dia), honeypot e fallback `mailto:` só em falha.
+- **Descrição nos e-mails**: o template do Make está salvo incompleto (termina em “Enviado em”); até ele ser reaberto e salvo, a descrição e a URL viajam no campo “Pagina”, que o e-mail exibe. Tipos e demais campos continuam intactos.
+- **Texto borrado**: removidas as animações presas ao scroll (`reveal-up`) e os transforms fracionários do título e das palavras de troca; transição de página virou fade sem `translate`. Cards e parágrafos ficam com opacity 1 e `transform: none`.
+- **Guias expandidos**: Wi-Fi público, falso suporte no WhatsApp, tradução com IA e celular no exterior passaram de 339–533 para 1.109–1.251 palavras, com passos verificáveis e sem estatística inventada.
+- **Verificação**: build 93 páginas; auditoria 0 problemas; formulários testados de ponta a ponta (e-mails recebidos com descrição); cards sem opacity/transform parciais.
+- **Pendente**: push/deploy exige autorização do proprietário; corrigir o template do Make exige login na conta do produto.
+
 ## 0.3.0 — 2026-12-09 (LOCAL, não publicado)
 
 Merge da branch `interface-motion` (i18n, tema claro/escuro, movimento) com a `main` (HOT, dicas, denúncias e 21 guias novos). Build local com **93 páginas**.

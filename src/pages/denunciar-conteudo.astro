@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
+
+const WEBHOOK_URL =
+  import.meta.env.PUBLIC_TIPS_WEBHOOK_URL || SITE.tipsWebhookUrl || '';
 ---
 
 <Base
@@ -77,9 +80,13 @@ import { SITE } from '../site.config';
             <input id="report-website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </p>
           <p class="field">
-            <button class="button" type="submit">Gerar e-mail de denúncia</button>
+            <button class="button" type="submit" id="report-submit">Enviar denúncia</button>
           </p>
-          <p class="field-hint">Este formulário abre seu aplicativo de e-mail com a denúncia pronta. Nada é publicado no site.</p>
+          <p class="field-hint">
+            O formulário envia a denúncia direto para a equipe do {SITE.name}. Se o envio
+            falhar, seu aplicativo de e-mail abre com o texto pronto. Nada é publicado no site.
+            Limite: 3 denúncias por hora e 10 por dia por navegador.
+          </p>
           <p id="report-status" class="tip-status" role="status" aria-live="polite"></p>
         </form>
 
@@ -104,28 +111,123 @@ import { SITE } from '../site.config';
     </section>
   </div>
 
-  <script define:vars={{ contactEmail: SITE.contactEmail }}>
+  <script define:vars={{ contactEmail: SITE.contactEmail, webhookUrl: WEBHOOK_URL }}>
+    const STORAGE_KEY = 'destrava_denuncias';
+    const MAX_POR_HORA = 3;
+    const MAX_POR_DIA = 10;
+    const HORA_MS = 3_600_000;
+    const DIA_MS = 86_400_000;
+
     const form = document.getElementById('report-form');
     const status = document.getElementById('report-status');
-    form?.addEventListener('submit', (event) => {
+    const submit = document.getElementById('report-submit');
+
+    const lerHistorico = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { sessao: '', envios: [] };
+      } catch {
+        return { sessao: '', envios: [] };
+      }
+    };
+
+    const gravarHistorico = (h) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(h));
+      } catch {
+        /* storage bloqueado */
+      }
+    };
+
+    const garantirSessao = (h) => {
+      if (!h.sessao) {
+        h.sessao = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2);
+        gravarHistorico(h);
+      }
+      return h.sessao;
+    };
+
+    const janela = (tempos, corte) => tempos.filter((t) => t > corte);
+    const estaLimitado = (h) => {
+      const agora = Date.now();
+      return (
+        janela(h.envios, agora - HORA_MS).length >= MAX_POR_HORA ||
+        janela(h.envios, agora - DIA_MS).length >= MAX_POR_DIA
+      );
+    };
+
+    const setStatus = (text, kind) => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.kind = kind || '';
+    };
+
+    const historico = lerHistorico();
+    const sessao = garantirSessao(historico);
+
+    form?.addEventListener('submit', async (event) => {
       event.preventDefault();
+      const h = lerHistorico();
+      garantirSessao(h);
+      if (estaLimitado(h)) {
+        setStatus('Limite atingido: aguarde antes de enviar outra denúncia.', 'error');
+        return;
+      }
+
       const data = new FormData(form);
       const honeypot = String(data.get('website') || '').trim();
-      if (honeypot) { status.textContent = 'Recebido.'; form.reset(); return; }
+      if (honeypot) {
+        setStatus('Recebido.', 'ok');
+        form.reset();
+        return;
+      }
+
       const url = String(data.get('url') || '').trim();
-      const type = String(data.get('type') || '').trim();
+      const type = String(data.get('type') || 'Outro').trim();
       const name = String(data.get('name') || '').trim();
       const email = String(data.get('email') || '').trim();
       const message = String(data.get('message') || '').trim();
+
       if (!url || !email || message.length < 20) {
-        status.textContent = 'Preencha URL, seu e-mail e a descrição (mínimo 20 caracteres).';
-        status.dataset.kind = 'error';
+        setStatus('Preencha URL, seu e-mail e a descrição (mínimo 20 caracteres).', 'error');
         return;
       }
+
       const body = `URL: ${url}\nTipo: ${type}\nNome: ${name || '(não informado)'}\nE-mail de retorno: ${email}\n\nDescrição:\n${message}\n\n---\nEnviado pela página de denúncia do Destrava Tech.`;
-      window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent('[Denúncia/Remoção] ' + type)}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Abrindo seu aplicativo de e-mail com a denúncia pronta.';
-      status.dataset.kind = 'ok';
+      const payload = {
+        name: name || 'Anônimo',
+        email,
+        subject: `[Denúncia/Remoção] ${type}`,
+        message: body,
+        // O template do Make termina em "Enviado em": até ser corrigido, a
+        // URL e a descrição vão no campo "Pagina", que o e-mail exibe.
+        page: `URL denunciada: ${url}\n\n${message}`,
+        sessionToken: sessao,
+        sentAt: new Date().toISOString(),
+      };
+
+      if (submit) submit.disabled = true;
+      setStatus('Enviando...', '');
+
+      try {
+        if (!webhookUrl) throw new Error('webhook não configurado');
+        const res = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('bad status');
+
+        h.envios.push(Date.now());
+        gravarHistorico(h);
+        form.reset();
+        setStatus('Denúncia enviada. Obrigado por ajudar a manter o site correto.', 'ok');
+      } catch {
+        window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent('[Denúncia/Remoção] ' + type)}&body=${encodeURIComponent(body)}`;
+        setStatus('Não deu para enviar pelo site. Abrindo seu e-mail para concluir.', 'error');
+      } finally {
+        if (submit) submit.disabled = false;
+      }
     });
   </script>
 </Base>

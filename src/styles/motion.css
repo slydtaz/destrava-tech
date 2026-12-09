@@ -55,22 +55,18 @@
 @keyframes page-out {
   from {
     opacity: 1;
-    translate: 0 0;
   }
   to {
     opacity: 0;
-    translate: 0 -6px;
   }
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    translate: 6px 0;
   }
   to {
     opacity: 1;
-    translate: 0 0;
   }
 }
 
@@ -167,46 +163,15 @@
 }
 
 /* ---------- Revelação ao rolar ----------
-   O estado final é visível por padrão; o movimento só melhora conteúdo já legível.
-   Sem parallax e sem scroll-scrub quando data-motion='off'. */
+   O estado final é visível por padrão e os textos não recebem animação presa
+   ao scroll: valores fracionários de opacity/transform deixavam a fonte
+   borrada e apagada enquanto a página rolava. Conteúdo aparece direto. */
 
 .reveal,
 .card,
 .section-head {
   opacity: 1;
   transform: none;
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@supports ((animation-timeline: view()) and (animation-range: entry)) {
-  :root[data-motion='on'] :is(.reveal, .card, .section-head) {
-    /* `animation` vem primeiro: a abreviatura redefine animation-timeline.
-       `backwards` libera o `transform` do hover depois que a entrada termina. */
-    animation: reveal-up 280ms ease backwards;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
-  }
-}
-
-/* Navegador sem scroll-driven animations: o script reveal.ts aplica a classe
-   no <html> e marca cada elemento como visível quando ele entra na viewport. */
-html.has-reveal-fallback :is(.reveal:not(.is-visible), .card:not(.is-visible), .section-head:not(.is-visible)) {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-html.has-reveal-fallback :is(.reveal, .card, .section-head) {
-  transition: opacity 280ms ease, transform 280ms ease;
 }
 
 /* Movimento desligado: estado final visível, sem animação e sem transição. */
