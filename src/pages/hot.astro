@@ -56,6 +56,7 @@ const categoria = '';
           <p class="field">
             <button class="button" type="submit">Aplicar</button>
           </p>
+          <p class="field-hint" id="hot-contagem" role="status" aria-live="polite"></p>
         </form>
 
         <div class="tabela-wrap">
@@ -105,6 +106,7 @@ const categoria = '';
     const ordenarSelect = document.getElementById('hot-ordenar');
     const tbody = document.querySelector('.tabela-hot tbody');
     const vazio = document.querySelector('.hot-vazio');
+    const contagem = document.getElementById('hot-contagem');
 
     function aplicar() {
       if (!tbody || !categoriaSelect || !ordenarSelect) return;
@@ -129,6 +131,12 @@ const categoria = '';
       }
 
       if (vazio) vazio.hidden = numero !== 0;
+      if (contagem) {
+        contagem.textContent =
+          numero === 0
+            ? 'Nenhum tópico neste filtro.'
+            : `${numero} ${numero === 1 ? 'tópico' : 'tópicos'} neste filtro.`;
+      }
 
       const url = new URL(window.location.href);
       if (categoria) url.searchParams.set('categoria', categoria);
