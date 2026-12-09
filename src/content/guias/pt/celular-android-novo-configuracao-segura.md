@@ -119,6 +119,15 @@ Se um app pedir acesso que não combina com a função (lanterna pedindo contato
 
 Se o celular for roubado, o ladrão tenta primeiro o que aparece desbloqueado: WhatsApp, e-mail e banco.
 
+## Primeiras 24 horas
+
+1. Conecte no Wi-Fi de casa e deixe o sistema atualizar por completo antes de instalar o resto.
+2. Entre com a conta Google e restaure o backup do aparelho antigo. Confira se as fotos e o WhatsApp voltaram.
+3. Revise os apps que já vieram instalados e desative o que você não usa. Cada app a menos é uma permissão a menos.
+4. Configure o bloqueio de tela antes de sair de casa, mesmo que ainda esteja organizando o resto.
+5. Anote o IMEI e guarde fora do celular. Se o aparelho sumir, esse número ajuda no boletim e no bloqueio.
+6. Teste chamada, internet e notificações. Configuração que não foi testada costuma falhar justo quando você precisa.
+
 ## Checklist rápido (30 minutos)
 
 - [ ] Sistema Android atualizado.
