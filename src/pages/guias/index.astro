@@ -19,6 +19,12 @@ const pillarKeys = Object.keys(PILLARS) as PillarKey[];
       <p class="lead">{t('pt', 'guides.lead')}</p>
     </section>
 
+    <div class="guides-search">
+      <label for="guides-q">Buscar nos guias</label>
+      <input id="guides-q" type="search" placeholder="Ex.: WhatsApp, senha, notebook, backup" autocomplete="off" />
+      <p class="field-hint" id="guides-count" role="status" aria-live="polite"></p>
+    </div>
+
     <nav class="pillar-filter" aria-label={t('pt', 'guides.filterLabel')}>
       <button type="button" data-pillar-filter="all" aria-pressed="true">
         {t('pt', 'guides.filterAll')}
@@ -61,4 +67,55 @@ const pillarKeys = Object.keys(PILLARS) as PillarKey[];
       })
     }
   </div>
+
+  <script>
+    const busca = document.getElementById('guides-q');
+    const contagem = document.getElementById('guides-count');
+    const secoes = [...document.querySelectorAll('[data-pillar-section]')];
+    const botoesPilar = [...document.querySelectorAll('[data-pillar-filter]')];
+
+    const normalizar = (texto) =>
+      String(texto || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+
+    function aplicarBusca() {
+      if (!busca) return;
+      const termo = normalizar(busca.value);
+      const pilarAtivo = botoesPilar.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.pillarFilter || 'all';
+      let total = 0;
+
+      for (const secao of secoes) {
+        let visiveisNaSecao = 0;
+        for (const card of secao.querySelectorAll('.card')) {
+          const casa = !termo || normalizar(card.textContent).includes(termo);
+          card.hidden = !casa;
+          if (casa) visiveisNaSecao += 1;
+        }
+        const pilarOk = pilarAtivo === 'all' || secao.dataset.pillarSection === pilarAtivo;
+        secao.hidden = !pilarOk || visiveisNaSecao === 0;
+        total += visiveisNaSecao;
+      }
+
+      if (contagem) {
+        contagem.textContent = termo
+          ? total === 0
+            ? 'Nenhum guia encontrado para essa busca.'
+            : `${total} ${total === 1 ? 'guia encontrado' : 'guias encontrados'}.`
+          : '';
+      }
+    }
+
+    let debounce;
+    busca?.addEventListener('input', () => {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(aplicarBusca, 150);
+    });
+    for (const botao of botoesPilar) {
+      botao.addEventListener('click', () => window.setTimeout(aplicarBusca, 0));
+    }
+    aplicarBusca();
+  </script>
 </Base>

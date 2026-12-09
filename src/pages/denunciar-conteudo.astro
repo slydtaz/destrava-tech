@@ -74,6 +74,7 @@ const WEBHOOK_URL =
           <p class="field">
             <label for="report-message">Descreva o problema <span aria-hidden="true">*</span></label>
             <textarea id="report-message" name="message" rows="7" required minlength="20" maxlength="4000" placeholder="Explique o que está na página, por que é um problema e o que você pede (corrigir ou remover)."></textarea>
+            <span class="field-hint" id="report-contador" aria-live="polite"></span>
           </p>
           <p class="field field-hp" aria-hidden="true">
             <label for="report-website">Site</label>
@@ -101,6 +102,19 @@ const WEBHOOK_URL =
           informação deliberadamente enganosa pode gerar responsabilidade legal.
         </p>
 
+        <h2>Antes de enviar</h2>
+        <ul>
+          <li>Você é o autor, o titular do dado ou o representante legal do que está pedindo? Diga isso na descrição.</li>
+          <li>Incluiu a URL completa, com o caminho da página e não só o domínio?</li>
+          <li>Explicou o que deve ser corrigido ou removido, e por quê?</li>
+          <li>Deixou um e-mail que você realmente acessa para retorno?</li>
+        </ul>
+        <p>
+          Se a denúncia envolver risco imediato à vida ou crime em andamento, procure primeiro
+          a polícia (190) ou a delegacia eletrônica do seu estado. Este canal é para conteúdo
+          do site, não para emergências.
+        </p>
+
         <h2>Dados pessoais</h2>
         <p>
           Os dados enviados na denúncia (nome, e-mail, descrição) são usados apenas para
@@ -121,6 +135,17 @@ const WEBHOOK_URL =
     const form = document.getElementById('report-form');
     const status = document.getElementById('report-status');
     const submit = document.getElementById('report-submit');
+    const messageField = document.getElementById('report-message');
+    const contador = document.getElementById('report-contador');
+
+    const atualizarContador = () => {
+      if (!contador || !messageField) return;
+      const total = messageField.value.length;
+      const max = Number(messageField.getAttribute('maxlength')) || 4000;
+      contador.textContent = `${total} de ${max} caracteres.`;
+    };
+    messageField?.addEventListener('input', atualizarContador);
+    atualizarContador();
 
     const lerHistorico = () => {
       try {

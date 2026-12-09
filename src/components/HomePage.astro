@@ -6,6 +6,7 @@ import Illustration from './Illustration.astro';
 import TranslationNotice from './TranslationNotice.astro';
 import { SITE, PILLARS, type PillarKey } from '../site.config';
 import { localizedPath, slugFromId, t, type Lang } from '../i18n';
+import topicos from '../content/data/topicos-30dias.json';
 
 interface Props {
   lang: Lang;
@@ -19,6 +20,12 @@ const guias = (await getCollection('guias', ({ data }) => !data.draft && data.la
 );
 const latest = guias.slice(0, 6);
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
+const hotTop = [...topicos.topicos]
+  .sort(
+    (a, b) =>
+      Number(String(b.crescimento).replace(/\D/g, '')) - Number(String(a.crescimento).replace(/\D/g, ''))
+  )
+  .slice(0, 5);
 const pillarHref = (key: PillarKey): string =>
   guias.some((g) => g.data.pillar === key)
     ? localizedPath(lang, `/guias/#${key}`)
@@ -130,6 +137,30 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
         }
       </ul>
     </section>
+
+    {
+      lang === 'pt' && (
+        <section class="section" aria-labelledby="hot-teaser">
+          <div class="section-head">
+            <h2 id="hot-teaser">HOT: o que o Brasil está buscando</h2>
+            <a href="/hot/">Ver a lista completa</a>
+          </div>
+          <ol class="hot-teaser-list">
+            {hotTop.map((t2) => (
+              <li>
+                <a href={t2.link || '/hot/'}>{t2.topico}</a>
+                <span class="hot-teaser-meta">
+                  {t2.categoria} · {t2.crescimento}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p class="field-hint">
+            Tópicos de tecnologia e segurança que mais cresceram nas buscas dos últimos 30 dias.
+          </p>
+        </section>
+      )
+    }
 
     <section class="section" aria-labelledby="confianca">
       <div class="section-head">
@@ -297,6 +328,29 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
     font-size: 0.9rem;
     font-weight: 600;
     text-align: center;
+  }
+
+  .hot-teaser-list {
+    display: grid;
+    gap: var(--space-2);
+    max-inline-size: var(--measure);
+    margin: 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  .hot-teaser-list li::marker {
+    color: var(--color-accent-text);
+    font-weight: 700;
+  }
+
+  .hot-teaser-list a {
+    font-weight: 600;
+  }
+
+  .hot-teaser-meta {
+    display: block;
+    color: var(--color-muted-foreground);
+    font-size: 0.9rem;
   }
 
   .trust-list {

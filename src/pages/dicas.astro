@@ -54,6 +54,7 @@ const WEBHOOK_URL =
               placeholder="Ex.: Queria um guia explicando como recuperar conta do Instagram sem e-mail..."
             ></textarea>
             <span class="field-hint">Mínimo 10 caracteres. Não envie senhas, códigos ou dados pessoais sensíveis.</span>
+            <span class="field-hint" id="tip-contador" aria-live="polite"></span>
           </p>
           <p class="field field-hp" aria-hidden="true">
             <label for="tip-website">Site</label>
@@ -69,15 +70,22 @@ const WEBHOOK_URL =
         </form>
 
         <h2>O que acontece com sua mensagem</h2>
+        <ol>
+          <li>A dica chega no e-mail da equipe do <strong>{SITE.name}</strong>.</li>
+          <li>Lemos a sugestão e verificamos se ela já tem guia publicado.</li>
+          <li>Se fizer sentido, o assunto entra na fila de pauta; se você deixou e-mail, respondemos.</li>
+        </ol>
         <p>
-          A dica é recebida pela equipe do
-          <strong>{SITE.name}</strong> e usada só para ler sugestões e, se você
-          deixar e-mail, responder. Não fazemos cadastro nem newsletter. Veja a
-          <a href="/privacidade/">Política de Privacidade</a>.
+          A dica é usada só para ler sugestões e responder. Não fazemos cadastro nem newsletter.
+          Veja a <a href="/privacidade/">Política de Privacidade</a>.
         </p>
         <p class="field-hint">
           Limite: no máximo <strong>3 dicas por hora</strong> e
           <strong>10 por dia</strong> por navegador/sessão.
+        </p>
+        <p>
+          Quer saber o que as pessoas estão buscando antes de sugerir?
+          Veja os <a href="/hot/">tópicos HOT dos últimos 30 dias</a>.
         </p>
       </div>
     </section>
@@ -93,6 +101,18 @@ const WEBHOOK_URL =
     const form = document.getElementById('tip-form');
     const status = document.getElementById('tip-status');
     const submit = document.getElementById('tip-submit');
+    const messageField = document.getElementById('tip-message');
+    const contador = document.getElementById('tip-contador');
+
+    const atualizarContador = () => {
+      if (!contador || !messageField) return;
+      const total = messageField.value.length;
+      const max = Number(messageField.getAttribute('maxlength')) || 3000;
+      contador.textContent = `${total} de ${max} caracteres.`;
+      contador.dataset.estado = total < 10 ? 'curto' : 'ok';
+    };
+    messageField?.addEventListener('input', atualizarContador);
+    atualizarContador();
     const limiteTexto = document.getElementById('limite-texto');
     const limiteRow = document.getElementById('limite-texto')?.closest('.field-limite');
 

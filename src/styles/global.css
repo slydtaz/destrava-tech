@@ -1340,7 +1340,52 @@ a.card:hover {
   color: #fca5a5;
 }
 
-/* HOT: tabela de tópicos com rolagem horizontal no mobile */
+/* Busca nos guias */
+.guides-search {
+  display: grid;
+  gap: 0.35rem;
+  max-inline-size: 30rem;
+  margin-block: var(--space-6) var(--space-4);
+}
+
+.guides-search label {
+  font-weight: 600;
+}
+
+.guides-search input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  font: inherit;
+}
+
+/* HOT: filtros e tabela de tópicos */
+.hot-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4);
+  align-items: end;
+  margin-block: var(--space-6);
+}
+
+.hot-filtros .field {
+  min-inline-size: 0;
+}
+
+.hot-acoes {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.hot-acoes .button {
+  flex: 1 1 auto;
+}
+
 .tabela-wrap {
   overflow-x: auto;
   margin: var(--space-6) 0;

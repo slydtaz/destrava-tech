@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3 — 2026-12-09 (LOCAL, não publicado)
+
+- **HOT**: busca por palavra-chave, filtro por tipo, contagem por categoria no seletor, botão “Limpar”, explicação de como ler volume/crescimento e seção “O que estes números não dizem”. Filtros sincronizam com a URL (`q`, `categoria`, `tipo`, `ordenar`).
+- **Guias**: busca instantânea na lista, com contagem de resultados e ocultação de seções vazias; combina com o filtro por pilar.
+- **Dicas**: contador de caracteres, passo a passo do que acontece com a mensagem e link para o HOT.
+- **Denúncia**: contador de caracteres, checklist “Antes de enviar” e orientação para emergências (190/delegacia eletrônica).
+- **Home**: bloco com os 5 tópicos HOT de maior crescimento (somente PT), ligando para o guia ou para a lista.
+- **Verificação**: build 93 páginas; auditoria 0 problemas; axe 0 violações; mobile 390 px sem overflow e tabela com rolagem própria.
+- **Pendente**: push/deploy não autorizado nesta janela.
+
 ## 0.3.2 — 2026-12-09 (LOCAL, não publicado)
 
 - **Make corrigido no navegador**: template do Gmail reaberto e salvo por inteiro (`Mensagem de {{2.name}} ({{2.email}})`, assunto, página e mensagem) e assunto do e-mail passou a usar `{{2.subject}}`.

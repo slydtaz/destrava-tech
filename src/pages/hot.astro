@@ -3,7 +3,10 @@ import Base from '../layouts/Base.astro';
 import topicos from '../content/data/topicos-30dias.json';
 
 const todos = topicos.topicos;
-const categorias = Array.from(new Set(todos.map((t) => t.categoria)));
+const contarPorCategoria = new Map();
+for (const t of todos) contarPorCategoria.set(t.categoria, (contarPorCategoria.get(t.categoria) ?? 0) + 1);
+const categorias = [...contarPorCategoria.keys()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const tipos = [...new Set(todos.map((t) => t.tipo))];
 
 const numero = (valor) => {
   const n = parseInt(String(valor).replace(/\D/g, ''), 10);
@@ -36,13 +39,35 @@ const categoria = '';
 
     <section class="section">
       <div class="legal-body">
+        <h2>Como ler esta lista</h2>
+        <p>
+          <strong>Volume</strong> é a ordem de grandeza das buscas no período. <strong>Crescimento</strong>
+          compara o fim do período com o começo: +100% significa que a procura dobrou.
+          <strong>Procurado</strong> indica busca por informação; <strong>falado</strong> indica assunto
+          em conversa pública. Os números são aproximados e servem para orientar, não para medir
+          mercado.
+        </p>
+
         <form class="hot-filtros" role="search" aria-label="Filtrar tópicos HOT">
+          <p class="field">
+            <label for="hot-busca">Buscar tópico</label>
+            <input id="hot-busca" name="q" type="search" placeholder="Ex.: WhatsApp, golpe, 5G" autocomplete="off" />
+          </p>
           <p class="field">
             <label for="hot-categoria">Categoria</label>
             <select id="hot-categoria" name="categoria">
               <option value="">Todas</option>
               {categorias.map((c) => (
-                <option value={c} selected={c === categoria}>{c}</option>
+                <option value={c} selected={c === categoria}>{c} ({contarPorCategoria.get(c)})</option>
+              ))}
+            </select>
+          </p>
+          <p class="field">
+            <label for="hot-tipo">Tipo</label>
+            <select id="hot-tipo" name="tipo">
+              <option value="">Todos</option>
+              {tipos.map((tp) => (
+                <option value={tp}>{tp}</option>
               ))}
             </select>
           </p>
@@ -53,8 +78,9 @@ const categoria = '';
               <option value="volume" {ordenacao === 'volume' ? 'selected' : ''}>Volume de buscas</option>
             </select>
           </p>
-          <p class="field">
+          <p class="field hot-acoes">
             <button class="button" type="submit">Aplicar</button>
+            <button class="button secondary" type="button" id="hot-limpar">Limpar</button>
           </p>
           <p class="field-hint" id="hot-contagem" role="status" aria-live="polite"></p>
         </form>
@@ -74,7 +100,7 @@ const categoria = '';
             </thead>
             <tbody>
               {ord.map((t, i) => (
-                <tr data-categoria={t.categoria} data-volume={t.volume} data-crescimento={numero(t.crescimento)}>
+                <tr data-categoria={t.categoria} data-tipo={t.tipo} data-volume={t.volume} data-crescimento={numero(t.crescimento)}>
                   <td>{i + 1}</td>
                   <td>{t.topico}</td>
                   <td>{t.categoria}</td>
@@ -96,26 +122,54 @@ const categoria = '';
 
         <p class="tip-status hot-vazio" data-kind="error" hidden>Nenhum tópico encontrado para este filtro.</p>
 
+        <h2>O que estes números não dizem</h2>
+        <p>
+          A lista não mede intenção de compra, não separa curiosidade de problema real e não
+          cobre quem busca por voz ou dentro de aplicativos. Volume alto não significa assunto
+          mais importante: significa assunto mais buscado no período. Use a lista como ponto de
+          partida para entender o que as pessoas estão tentando resolver.
+        </p>
+        <p>
+          Quando o tópico tem um guia no site, a coluna “Guia” leva direto para ele. Quando não
+          tem, o assunto entra na fila de pauta — e você pode sugerir prioridade pela página
+          <a href="/dicas/">Envie uma dica</a>.
+        </p>
+
       </div>
     </section>
   </div>
 
   <script>
     const form = document.querySelector('.hot-filtros');
+    const buscaInput = document.getElementById('hot-busca');
     const categoriaSelect = document.getElementById('hot-categoria');
+    const tipoSelect = document.getElementById('hot-tipo');
     const ordenarSelect = document.getElementById('hot-ordenar');
+    const limpar = document.getElementById('hot-limpar');
     const tbody = document.querySelector('.tabela-hot tbody');
     const vazio = document.querySelector('.hot-vazio');
     const contagem = document.getElementById('hot-contagem');
 
+    const normalizar = (texto) =>
+      String(texto || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+
     function aplicar() {
       if (!tbody || !categoriaSelect || !ordenarSelect) return;
       const categoria = categoriaSelect.value;
+      const tipo = tipoSelect?.value || '';
+      const termo = normalizar(buscaInput?.value || '');
       const ordenar = ordenarSelect.value === 'volume' ? 'volume' : 'crescimento';
       const linhas = [...tbody.rows];
 
       for (const linha of linhas) {
-        linha.hidden = Boolean(categoria) && linha.dataset.categoria !== categoria;
+        const casaCategoria = !categoria || linha.dataset.categoria === categoria;
+        const casaTipo = !tipo || linha.dataset.tipo === tipo;
+        const casaTermo = !termo || normalizar(linha.cells[1].textContent).includes(termo);
+        linha.hidden = !(casaCategoria && casaTipo && casaTermo);
       }
 
       const ordenadas = [...linhas].sort((a, b) => {
@@ -139,19 +193,39 @@ const categoria = '';
       }
 
       const url = new URL(window.location.href);
-      if (categoria) url.searchParams.set('categoria', categoria);
-      else url.searchParams.delete('categoria');
-      if (ordenar === 'volume') url.searchParams.set('ordenar', 'volume');
-      else url.searchParams.delete('ordenar');
+      const setParam = (chave, valor) => {
+        if (valor) url.searchParams.set(chave, valor);
+        else url.searchParams.delete(chave);
+      };
+      setParam('q', buscaInput?.value.trim() || '');
+      setParam('categoria', categoria);
+      setParam('tipo', tipo);
+      setParam('ordenar', ordenar === 'volume' ? 'volume' : '');
       window.history.replaceState(null, '', url);
     }
 
     const params = new URLSearchParams(window.location.search);
+    if (params.get('q') && buscaInput) buscaInput.value = params.get('q');
     if (params.get('categoria')) categoriaSelect.value = params.get('categoria');
+    if (params.get('tipo') && tipoSelect) tipoSelect.value = params.get('tipo');
     if (params.get('ordenar') === 'volume') ordenarSelect.value = 'volume';
 
+    let debounce;
+    buscaInput?.addEventListener('input', () => {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(aplicar, 150);
+    });
     categoriaSelect?.addEventListener('change', aplicar);
+    tipoSelect?.addEventListener('change', aplicar);
     ordenarSelect?.addEventListener('change', aplicar);
+    limpar?.addEventListener('click', () => {
+      if (buscaInput) buscaInput.value = '';
+      categoriaSelect.value = '';
+      if (tipoSelect) tipoSelect.value = '';
+      ordenarSelect.value = 'crescimento';
+      aplicar();
+      buscaInput?.focus();
+    });
     form?.addEventListener('submit', (event) => {
       event.preventDefault();
       aplicar();
