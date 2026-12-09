@@ -197,11 +197,9 @@ const WEBHOOK_URL =
       const payload = {
         name: name || 'Anônimo',
         email,
-        subject: `[Denúncia/Remoção] ${type}`,
+        subject: `destrava_tech-denuncia - ${name || 'Anônimo'}`,
         message: body,
-        // O template do Make termina em "Enviado em": até ser corrigido, a
-        // URL e a descrição vão no campo "Pagina", que o e-mail exibe.
-        page: `URL denunciada: ${url}\n\n${message}`,
+        page: url,
         sessionToken: sessao,
         sentAt: new Date().toISOString(),
       };

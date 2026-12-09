@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 — 2026-12-09 (LOCAL, não publicado)
+
+- **Make corrigido no navegador**: template do Gmail reaberto e salvo por inteiro (`Mensagem de {{2.name}} ({{2.email}})`, assunto, página e mensagem) e assunto do e-mail passou a usar `{{2.subject}}`.
+- **Assunto dos e-mails**: `destrava_tech-dica - <nome> - <assunto escolhido>` e `destrava_tech-denuncia - <nome>`, conforme pedido.
+- **Site**: workaround do campo “Pagina” removido; mensagem volta ao campo `message` e a página volta a ser a URL real.
+- **Verificado**: dica e denúncia de teste chegaram com assunto no formato novo e descrição completa no corpo.
+
 ## 0.3.1 — 2026-12-09 (LOCAL, não publicado)
 
 - **Denúncia envia direto**: `/denunciar-conteudo/` deixa de abrir o cliente de e-mail do visitante; o formulário faz POST no webhook do Make com limites (3/hora, 10/dia), honeypot e fallback `mailto:` só em falha.

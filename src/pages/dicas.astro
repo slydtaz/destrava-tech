@@ -190,12 +190,10 @@ const WEBHOOK_URL =
       const payload = {
         name: name || 'Anônimo',
         email: email || '(não informado)',
-        subject,
+        // O cenário do Make usa este assunto como assunto do e-mail.
+        subject: `destrava_tech-dica - ${name || 'Anônimo'} - ${subject}`,
         message,
-        // O template do Make está incompleto (termina em "Enviado em").
-        // Até ele ser reaberto e salvo por inteiro, a descrição vai no campo
-        // que o e-mail atual exibe: "Pagina".
-        page: `${message}\n\n(enviado de ${window.location.href})`,
+        page: window.location.href,
         sessionToken: sessao,
         sentAt: new Date(agora()).toISOString(),
       };
