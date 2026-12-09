@@ -1,14 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
+import { slugFromId } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { PILLARS } from '../site.config';
 
-const guias = (await getCollection('guias', ({ data }) => !data.draft)).sort(
+const guias = (await getCollection('guias', ({ data }) => !data.draft && data.lang === 'pt')).sort(
   (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
 );
 
 const searchIndex = guias.map((g) => ({
-  id: g.id,
+  id: slugFromId(g.id),
   title: g.data.title,
   description: g.data.description,
   pillar: PILLARS[g.data.pillar].label,

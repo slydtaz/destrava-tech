@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { slugFromId } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { PILLARS, type PillarKey } from '../site.config';
 
-const guias = (await getCollection('guias', ({ data }) => !data.draft)).sort(
+const guias = (await getCollection('guias', ({ data }) => !data.draft && data.lang === 'pt')).sort(
   (a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR')
 );
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
@@ -57,7 +58,7 @@ const pages = [
               <ul class="sitemap-list">
                 {items.map((g) => (
                   <li>
-                    <a href={`/guias/${g.id}/`}>{g.data.title}</a>
+                    <a href={`/guias/${slugFromId(g.id)}/`}>{g.data.title}</a>
                     <span class="sitemap-date">Atualizado em {fmt.format(g.data.updated)}</span>
                   </li>
                 ))}

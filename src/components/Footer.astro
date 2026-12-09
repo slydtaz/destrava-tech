@@ -1,30 +1,46 @@
 ---
 import { SITE } from '../site.config';
+import { localizedPath, t } from '../i18n';
+import { resolveHref } from '../i18n/routes';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
 const year = new Date().getFullYear();
+const rights = t(lang, 'footer.rights').replace('{year}', String(year));
+
+const links = [
+  { href: '/guias/', key: 'footer.guides' },
+  { href: '/hot/', key: 'footer.hot' },
+  { href: '/dicas/', key: 'footer.tips' },
+  { href: '/denunciar-conteudo/', key: 'footer.report' },
+  { href: '/glossario/', key: 'footer.glossary' },
+  { href: '/buscar/', key: 'footer.search' },
+  { href: '/mapa-do-site/', key: 'footer.sitemap' },
+  { href: '/perguntas-frequentes/', key: 'footer.faq' },
+  { href: '/sobre/', key: 'footer.about' },
+  { href: '/contato/', key: 'footer.contact' },
+  { href: '/privacidade/', key: 'footer.privacy' },
+  { href: '/termos/', key: 'footer.terms' },
+] as const;
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
       <strong>{SITE.name}</strong>
-      <p>Tecnologia explicada sem complicação.<br />© {year} — Guias com autor identificado, data de atualização e fontes citadas.</p>
+      <p>{t(lang, 'footer.tagline')}<br />{rights}</p>
     </div>
-    <nav class="footer-nav" aria-label="Rodapé">
+    <nav class="footer-nav" aria-label={t(lang, 'footer.nav')}>
       <ul>
-        <li><a href="/guias/">Guias</a></li>
-        <li><a href="/buscar/">Buscar</a></li>
-        <li><a href="/glossario/">Glossário</a></li>
-        <li><a href="/mapa-do-site/">Mapa do site</a></li>
-        <li><a href="/sobre/">Sobre</a></li>
-        <li><a href="/autor/artur-vinhas/">Autor</a></li>
-        <li><a href="/politica-editorial/">Política editorial</a></li>
-        <li><a href="/perguntas-frequentes/">Perguntas frequentes</a></li>
-        <li><a href="/dicas/">Envie uma dica</a></li>
-        <li><a href="/denunciar-conteudo/">Denunciar conteúdo</a></li>
-        <li><a href="/hot/">Tópicos HOT (30 dias)</a></li>
-        <li><a href="/contato/">Contato</a></li>
-        <li><a href="/privacidade/">Privacidade</a></li>
-        <li><a href="/termos/">Termos</a></li>
+        {
+          links.map((link) => (
+            <li><a href={resolveHref(lang, link.href)}>{t(lang, link.key)}</a></li>
+          ))
+        }
       </ul>
     </nav>
   </div>
