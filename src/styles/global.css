@@ -36,7 +36,15 @@
 
   --measure: 68ch;
   --radius: 0.5rem;
+  --radius-lg: 0.75rem;
   --header-height: 4.25rem;
+
+  /* Elevação e movimento do design system */
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 12px 28px -14px rgba(9, 9, 11, 0.22);
+  --shadow-lg: 0 28px 60px -24px rgba(9, 9, 11, 0.3);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --transition: 180ms var(--ease);
 
   /* Borda reforçada só para controles: a borda decorativa não atinge 3:1. */
   --color-border-control: #71717a;
@@ -63,6 +71,10 @@
   --color-destructive: #f87171;
   --color-ring: #ffffff;
   --color-border-control: #64748b;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 16px 34px -18px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 70px -28px rgba(0, 0, 0, 0.8);
 }
 
 /* Superfícies claras dentro do tema escuro (consent-bar usa primary como fundo)
@@ -513,7 +525,7 @@ main:focus:not(:focus-visible) {
 /* ---------- Cards ---------- */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   gap: var(--space-4);
   list-style: none;
   margin: 0;
@@ -527,9 +539,10 @@ main:focus:not(:focus-visible) {
   padding: var(--space-6);
   background: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   position: relative;
-  transition: border-color 180ms ease, transform 180ms ease;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 /* O título é o único link do card; o ::after torna o card inteiro clicável. */
@@ -543,11 +556,13 @@ main:focus:not(:focus-visible) {
    um <a>, por isso o seletor direto também precisa entrar aqui. */
 .card:has(a:hover),
 a.card:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border));
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
-.card:has(a:focus-visible) {
+.card:has(a:focus-visible),
+a.card:focus-visible {
   outline: 3px solid var(--color-ring);
   outline-offset: 3px;
 }
@@ -630,13 +645,30 @@ a.card:hover {
   border: 1px solid var(--color-primary);
   border-radius: var(--radius);
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .button:hover {
   background: var(--color-accent-text);
   border-color: var(--color-accent-text);
   color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .button.secondary {
@@ -670,10 +702,16 @@ a.card:hover {
 .article-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   align-items: center;
   font-size: 0.85rem;
   color: var(--color-muted-foreground);
+}
+
+@media (max-width: 40rem) {
+  .article-meta .meta-sep {
+    display: none;
+  }
 }
 
 .article-body {
@@ -769,6 +807,10 @@ a.card:hover {
   max-inline-size: var(--measure);
 }
 
+.legal-body.wide {
+  max-inline-size: 72rem;
+}
+
 .legal-body h2 {
   margin-block-start: 1.6em;
 }
@@ -792,17 +834,56 @@ a.card:hover {
 }
 
 .footer-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
-  justify-content: space-between;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .footer-grid {
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
+
+.footer-brand p {
+  margin-block: var(--space-2) 0;
+  max-inline-size: 32ch;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.footer-rights {
+  font-size: 0.8rem;
+  color: var(--color-muted-foreground);
+}
+
+.footer-heading {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-foreground);
 }
 
 .footer-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -810,6 +891,12 @@ a.card:hover {
 
 .footer-nav a {
   color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
 }
 
 /* Links que ficam sozinhos em uma linha: área de toque mínima de 24px. */
@@ -943,6 +1030,10 @@ a.card:hover {
   font-size: 0.86rem;
 }
 
+.toc-mobile {
+  padding: var(--space-2) var(--space-4);
+}
+
 .toc-mobile summary {
   display: flex;
   align-items: center;
@@ -950,6 +1041,53 @@ a.card:hover {
   cursor: pointer;
   font-weight: 700;
   color: var(--color-primary);
+  list-style: none;
+}
+
+.toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-mobile summary::after {
+  content: '+';
+  margin-inline-start: auto;
+  font-weight: 700;
+  color: var(--color-accent-text);
+}
+
+.toc-mobile[open] summary::after {
+  content: '−';
+}
+
+.toc-mobile ol {
+  margin-block-start: var(--space-2);
+}
+
+.toc-desktop .toc-title {
+  font-size: 0.95rem;
+}
+
+/* Cabeçalho da tabela acompanha a rolagem dentro do wrapper. */
+.tabela-hot thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--color-card);
+  border-block-end: 1px solid var(--color-border-control);
+}
+
+.tabela-hot tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--color-card) 94%, var(--color-foreground));
+}
+
+/* Foco visível em todos os campos de formulário. */
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible,
+.guides-search input:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 1px;
+  border-color: var(--color-border-control);
 }
 
 .toc-desktop {
@@ -1283,6 +1421,36 @@ a.card:hover {
   }
 }
 /* ---------- Formulários (dicas / denúncia) ---------- */
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .split-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.split-aside {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.split-aside h2 {
+  margin-block-start: 0;
+  font-size: 1.35rem;
+}
+
+.split-aside > :last-child {
+  margin-block-end: 0;
+}
+
 .tip-form {
   max-inline-size: var(--measure);
   display: grid;

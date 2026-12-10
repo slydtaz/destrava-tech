@@ -75,20 +75,22 @@ const autorHref = resolveHref(lang, `/autor/${SITE.author.slug}/`);
       )
     }
 
-    {
-      toc.length > 1 && (
-        <nav class="toc" aria-labelledby="toc-title">
-          <h2 id="toc-title">{t(lang, 'article.toc')}</h2>
-          <ol>
-            {toc.map((heading) => (
-              <li class={`toc-depth-${heading.depth}`}>
-                <a href={`#${heading.slug}`}>{heading.text}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
+    <div class="article-layout">
+      <div class="article-main">
+        {
+          toc.length > 1 && (
+            <details class="toc toc-mobile">
+              <summary>{t(lang, 'article.toc')}</summary>
+              <ol>
+                {toc.map((heading) => (
+                  <li class={`toc-depth-${heading.depth}`}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )
+        }
 
     <article>
       <header class="article-header">
@@ -98,12 +100,12 @@ const autorHref = resolveHref(lang, `/autor/${SITE.author.slug}/`);
           <span>
             {t(lang, 'article.by')} <a href={autorHref} rel="author">{SITE.author.shortName}</a>
           </span>
-          <span>·</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
           <span>
             {t(lang, 'article.updated')}
             <time datetime={dateIso}>{fmt.format(updated)}</time>
           </span>
-          <span>·</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
           <span>{leitura}</span>
         </div>
         <button
@@ -179,6 +181,23 @@ const autorHref = resolveHref(lang, `/autor/${SITE.author.slug}/`);
         </div>
       </aside>
     </article>
+      </div>
+
+      {
+        toc.length > 1 && (
+          <nav class="toc toc-desktop" aria-label={t(lang, 'article.toc')}>
+            <h2 class="toc-title">{t(lang, 'article.toc')}</h2>
+            <ol>
+              {toc.map((heading) => (
+                <li class={`toc-depth-${heading.depth}`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+    </div>
 
     {
       related.length > 0 && (

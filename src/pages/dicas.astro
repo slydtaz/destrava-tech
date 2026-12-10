@@ -23,8 +23,9 @@ const WEBHOOK_URL =
     </section>
 
     <section class="section">
-      <div class="legal-body">
-        <form id="tip-form" class="tip-form" novalidate>
+      <div class="legal-body wide">
+        <div class="split-layout">
+          <form id="tip-form" class="tip-form" novalidate>
           <p class="field">
             <label for="tip-name">Seu nome (opcional)</label>
             <input id="tip-name" name="name" type="text" autocomplete="name" maxlength="120" />
@@ -67,26 +68,29 @@ const WEBHOOK_URL =
             <button class="button" type="submit" id="tip-submit">Enviar dica</button>
           </p>
           <p id="tip-status" class="tip-status" role="status" aria-live="polite"></p>
-        </form>
+          </form>
 
-        <h2>O que acontece com sua mensagem</h2>
-        <ol>
-          <li>A dica chega no e-mail da equipe do <strong>{SITE.name}</strong>.</li>
-          <li>Lemos a sugestão e verificamos se ela já tem guia publicado.</li>
-          <li>Se fizer sentido, o assunto entra na fila de pauta; se você deixou e-mail, respondemos.</li>
-        </ol>
-        <p>
-          A dica é usada só para ler sugestões e responder. Não fazemos cadastro nem newsletter.
-          Veja a <a href="/privacidade/">Política de Privacidade</a>.
-        </p>
-        <p class="field-hint">
-          Limite: no máximo <strong>3 dicas por hora</strong> e
-          <strong>10 por dia</strong> por navegador/sessão.
-        </p>
-        <p>
-          Quer saber o que as pessoas estão buscando antes de sugerir?
-          Veja os <a href="/hot/">tópicos HOT dos últimos 30 dias</a>.
-        </p>
+          <aside class="split-aside">
+            <h2>O que acontece com sua mensagem</h2>
+            <ol>
+              <li>A dica chega no e-mail da equipe do <strong>{SITE.name}</strong>.</li>
+              <li>Lemos a sugestão e verificamos se ela já tem guia publicado.</li>
+              <li>Se fizer sentido, o assunto entra na fila de pauta; se você deixou e-mail, respondemos.</li>
+            </ol>
+            <p>
+              A dica é usada só para ler sugestões e responder. Não fazemos cadastro nem newsletter.
+              Veja a <a href="/privacidade/">Política de Privacidade</a>.
+            </p>
+            <p class="field-hint">
+              Limite: no máximo <strong>3 dicas por hora</strong> e
+              <strong>10 por dia</strong> por navegador/sessão.
+            </p>
+            <p>
+              Quer saber o que as pessoas estão buscando antes de sugerir?
+              Veja os <a href="/hot/">tópicos HOT dos últimos 30 dias</a>.
+            </p>
+          </aside>
+        </div>
       </div>
     </section>
   </div>

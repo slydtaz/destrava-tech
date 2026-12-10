@@ -12,36 +12,58 @@ const { lang } = Astro.props;
 const year = new Date().getFullYear();
 const rights = t(lang, 'footer.rights').replace('{year}', String(year));
 
-const links = [
-  { href: '/guias/', key: 'footer.guides' },
-  { href: '/hot/', key: 'footer.hot' },
-  { href: '/dicas/', key: 'footer.tips' },
-  { href: '/denunciar-conteudo/', key: 'footer.report' },
-  { href: '/glossario/', key: 'footer.glossary' },
-  { href: '/buscar/', key: 'footer.search' },
-  { href: '/mapa-do-site/', key: 'footer.sitemap' },
-  { href: '/perguntas-frequentes/', key: 'footer.faq' },
-  { href: '/sobre/', key: 'footer.about' },
-  { href: '/contato/', key: 'footer.contact' },
-  { href: '/privacidade/', key: 'footer.privacy' },
-  { href: '/termos/', key: 'footer.terms' },
+const groups = [
+  {
+    title: 'footer.groupNav',
+    links: [
+      { href: '/guias/', key: 'footer.guides' },
+      { href: '/hot/', key: 'footer.hot' },
+      { href: '/glossario/', key: 'footer.glossary' },
+      { href: '/buscar/', key: 'footer.search' },
+      { href: '/mapa-do-site/', key: 'footer.sitemap' },
+      { href: '/perguntas-frequentes/', key: 'footer.faq' },
+    ],
+  },
+  {
+    title: 'footer.groupJoin',
+    links: [
+      { href: '/dicas/', key: 'footer.tips' },
+      { href: '/denunciar-conteudo/', key: 'footer.report' },
+      { href: '/contato/', key: 'footer.contact' },
+    ],
+  },
+  {
+    title: 'footer.groupLegal',
+    links: [
+      { href: '/sobre/', key: 'footer.about' },
+      { href: '/privacidade/', key: 'footer.privacy' },
+      { href: '/termos/', key: 'footer.terms' },
+    ],
+  },
 ] as const;
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div>
-      <strong>{SITE.name}</strong>
-      <p>{t(lang, 'footer.tagline')}<br />{rights}</p>
+    <div class="footer-brand">
+      <a class="footer-logo" href={localizedPath(lang, '/')}>{SITE.name}</a>
+      <p>{t(lang, 'footer.tagline')}</p>
+      <p class="footer-rights">{rights}</p>
     </div>
-    <nav class="footer-nav" aria-label={t(lang, 'footer.nav')}>
-      <ul>
-        {
-          links.map((link) => (
-            <li><a href={resolveHref(lang, link.href)}>{t(lang, link.key)}</a></li>
-          ))
-        }
-      </ul>
-    </nav>
+
+    {
+      groups.map((group) => (
+        <nav class="footer-nav" aria-label={t(lang, group.title)}>
+          <h2 class="footer-heading">{t(lang, group.title)}</h2>
+          <ul>
+            {group.links.map((link) => (
+              <li>
+                <a href={resolveHref(lang, link.href)}>{t(lang, link.key)}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
   </div>
 </footer>

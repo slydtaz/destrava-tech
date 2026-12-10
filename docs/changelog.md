@@ -1,6 +1,19 @@
 # Changelog
 
-## 0.3.3 — 2026-12-09 (LOCAL, não publicado)
+## 0.4.0 - 2026-12-10 (LOCAL, não publicado)
+
+Evolução visual sobre a mesma fundação **Swiss Modernism 2.0** (Libre Bodoni + Public Sans, preto editorial + rosa). Nenhuma biblioteca nova: referências como Transitions.dev, Bencho, BoardUI e Aceternity UI foram usadas só como padrão de interação, implementado em Astro/CSS nativo.
+
+- **Tokens**: escala de sombras (`--shadow-sm/md/lg`), raio grande, curva e duração de transição; grid de cards passou a 20rem com sombra e hover discretos.
+- **Home**: hero com H1 menor e `text-wrap: balance`, CTA secundária "Ver tópicos HOT" (PT), pilares em 3 colunas sem offset, "Como funciona" em cards numerados (substitui a linha animada) e teaser HOT como painel com ranking numerado.
+- **Artigo**: TOC em sidebar `sticky` no desktop e em chips recolhíveis (`details`) no mobile; artigo vem antes do sumário; separadores da byline somem no mobile.
+- **Rodapé**: três grupos rotulados (Navegar, Participar, Sobre o site) + marca, em grid responsivo; chaves i18n novas em PT/EN/ES.
+- **Formulários**: `/dicas/` em duas colunas no desktop (form + painel explicativo); foco visível em todos os campos; botões com `:active`, `:focus-visible` e `:disabled`.
+- **Tabela HOT**: cabeçalho `sticky` e zebra.
+- **Verificação**: build 93 páginas; auditoria de links/meta/âncoras com 0 problemas; axe-core 0 violações em home, guias, artigo, HOT, dicas e denúncia; 390/768/1024/1440 px sem overflow, tema claro e escuro conferidos.
+- **Pendente**: push/deploy exige autorização explícita do proprietário.
+
+## 0.3.3 - 2026-12-09 (LOCAL, não publicado)
 
 - **HOT**: busca por palavra-chave, filtro por tipo, contagem por categoria no seletor, botão “Limpar”, explicação de como ler volume/crescimento e seção “O que estes números não dizem”. Filtros sincronizam com a URL (`q`, `categoria`, `tipo`, `ordenar`).
 - **Guias**: busca instantânea na lista, com contagem de resultados e ocultação de seções vazias; combina com o filtro por pilar.

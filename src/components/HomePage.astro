@@ -61,6 +61,7 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
           <p class="lead">{t(lang, 'home.lead')}</p>
           <p class="cover-actions">
             <a class="button" href={localizedPath(lang, '/guias/')}>{t(lang, 'home.cta')}</a>
+            {lang === 'pt' && <a class="button secondary" href="/hot/">Ver tópicos HOT</a>}
           </p>
         </div>
         <div class="cover-art">
@@ -98,23 +99,16 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
         <h2 id="como-funciona">{t(lang, 'home.how')}</h2>
       </div>
       <p class="how-intro">{t(lang, 'home.howLine')}</p>
-      <div class="how-flow">
-        <div class="how-track" aria-hidden="true">
-          <span class="how-line"></span>
-          <span class="how-node">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg>
-          </span>
-          <span class="how-node">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg>
-          </span>
-          <span class="how-node">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg>
-          </span>
-        </div>
-        <ol class="how-steps">
-          {howSteps.map((step) => <li>{step}</li>)}
-        </ol>
-      </div>
+      <ol class="how-cards">
+        {
+          howSteps.map((step, i) => (
+            <li class="how-card">
+              <span class="how-num" aria-hidden="true">{i + 1}</span>
+              <p>{step}</p>
+            </li>
+          ))
+        }
+      </ol>
     </section>
 
     <section class="section" aria-labelledby="recentes">
@@ -202,12 +196,13 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
 
   .cover-title {
     font-family: var(--font-display);
-    font-size: clamp(2.1rem, 7.5vw, 4.75rem);
+    font-size: clamp(2rem, 6.2vw, 4.1rem);
     font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    max-inline-size: 18ch;
-    margin-block: var(--space-3) var(--space-4);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    max-inline-size: 16ch;
+    margin-block: var(--space-3) var(--space-3);
   }
 
   .cover-word {
@@ -219,10 +214,10 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-3);
-    margin-block: 0 var(--space-6);
+    margin-block: var(--space-4) var(--space-6);
     font-family: var(--font-display);
-    font-size: clamp(1.3rem, 3.5vw, 2rem);
-    line-height: 1.2;
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    line-height: 1.3;
   }
 
   .swap-from {
@@ -256,14 +251,16 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
     padding: 0;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 40rem) {
     .pillar-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-6);
     }
+  }
 
-    .pillar-grid li:nth-child(even) {
-      margin-block-start: var(--space-8);
+  @media (min-width: 64rem) {
+    .pillar-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
     }
   }
 
@@ -282,65 +279,83 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
     color: var(--color-secondary);
   }
 
-  .how-flow {
-    max-inline-size: 46rem;
-  }
-
-  .how-track {
-    position: relative;
+  .how-cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    block-size: 1.25rem;
-    margin-block-end: var(--space-2);
-  }
-
-  .how-line {
-    position: absolute;
-    inset-inline: 16.666%;
-    inset-block-start: 0.5625rem;
-    block-size: 2px;
-    background: var(--color-accent);
-    transform: scaleX(1);
-    transform-origin: left center;
-  }
-
-  .how-node {
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
-    color: var(--color-accent);
-    justify-self: center;
-    align-self: center;
-  }
-
-  .how-node svg {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-  }
-
-  .how-steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
     list-style: none;
-    margin: 0;
+    margin: var(--space-6) 0 0;
     padding: 0;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-align: center;
+  }
+
+  @media (min-width: 48rem) {
+    .how-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .how-card {
+    padding: var(--space-6);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .how-num {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    margin-block-end: var(--space-3);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    color: var(--color-accent-text);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .how-card p {
+    margin: 0;
+    color: var(--color-secondary);
   }
 
   .hot-teaser-list {
     display: grid;
-    gap: var(--space-2);
-    max-inline-size: var(--measure);
-    margin: 0;
-    padding-inline-start: 1.25rem;
+    gap: 0;
+    max-inline-size: 42rem;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    counter-reset: hot-rank;
   }
 
-  .hot-teaser-list li::marker {
+  .hot-teaser-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    counter-increment: hot-rank;
+  }
+
+  .hot-teaser-list li:first-child {
+    border-block-start: 0;
+  }
+
+  .hot-teaser-list li::before {
+    content: counter(hot-rank);
+    flex: 0 0 auto;
+    inline-size: 1.5rem;
     color: var(--color-accent-text);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 
   .hot-teaser-list a {
@@ -348,9 +363,9 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
   }
 
   .hot-teaser-meta {
-    display: block;
     color: var(--color-muted-foreground);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 
   .trust-list {
@@ -401,12 +416,6 @@ const howSteps = [t(lang, 'home.how1'), t(lang, 'home.how2'), t(lang, 'home.how3
   }
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    /* Texto não recebe transform ligado ao scroll: valores fracionários
-       deixam a fonte borrada no navegador. Só a linha decorativa se move. */
-    :global(:root[data-motion='on']) .how-line {
-      animation: draw-line 200ms ease both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
+    /* Sem animação presa ao scroll no texto. */
   }
 </style>
