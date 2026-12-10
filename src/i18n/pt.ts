@@ -129,6 +129,11 @@ const dict = {
   'consent.privacy': 'Política de Privacidade',
   'consent.accept': 'Aceitar',
   'consent.reject': 'Recusar',
+  'adblock.label': 'Aviso sobre bloqueador de anúncios',
+  'adblock.title': 'Parece que você usa um bloqueador de anúncios',
+  'adblock.text':
+    'Os anúncios são a única renda que mantém o site no ar — e o conteúdo continua gratuito. Desbloquear aqui ajuda a manter tudo de pé.',
+  'adblock.close': 'Fechar aviso',
 } satisfies Record<string, string>;
 
 export default dict;

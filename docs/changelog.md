@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 - 2026-12-10 (local → publicado)
+
+- **Aviso de bloqueador de anúncios**: componente novo (`AdblockNotice.astro`) com detecção 100% local por elemento-isca (`.adsbox`, `.ad-banner`, `#ad-banner-728x90`), sem script externo e sem requisição de rede. Só existe no HTML quando `SITE.adsEnabled = true`; hoje o build não inclui nem o markup nem o script.
+- **Comportamento**: cartão fixo, não modal, com `role="status"`, botão de fechar de 44 px, foco visível, contraste 10,4:1 (claro) e 6,9:1 (escuro), texto em PT/EN/ES. Dispensa em `localStorage` (`dt-adblock-dismissed`) com `try/catch`; sem storage, apenas não persiste. Espera o banner de consentimento sair para não empilhar dois avisos fixos.
+- **Datas**: `mapa-do-site` e busca passaram a formatar com `timeZone: 'UTC'` (antes, data de frontmatter em UTC meia-noite caía para o dia anterior em UTC-3); `/hot/` usa `T12:00:00Z` com o mesmo fuso.
+- **Verificação**: build 93 páginas; auditoria 94 documentos, 0 problemas; axe 0 violações em home, HOT, mapa do site e busca. Teste com `adsEnabled: true`: aviso aparece com bloqueador simulado, some sem bloqueador, fecha por teclado (Enter), não volta após reload e não gera overflow em 320 px. Config revertida para `false` e build final conferido (sem markup, sem script).
+- **Pendente**: ativar `adsEnabled` só depois da aprovação do AdSense.
+
 ## 0.4.0 - 2026-12-10 (publicado — commits 6774b45..7d0ad94)
 
 Evolução visual sobre a mesma fundação **Swiss Modernism 2.0** (Libre Bodoni + Public Sans, preto editorial + rosa). Nenhuma biblioteca nova: referências como Transitions.dev, Bencho, BoardUI e Aceternity UI foram usadas só como padrão de interação, implementado em Astro/CSS nativo.

@@ -128,6 +128,11 @@ const dict = {
   'consent.privacy': 'Privacy Policy',
   'consent.accept': 'Accept',
   'consent.reject': 'Decline',
+  'adblock.label': 'Notice about ad blocker',
+  'adblock.title': 'It looks like you use an ad blocker',
+  'adblock.text':
+    'Ads are the only income that keeps this site online — and the content stays free. Allowing ads here helps keep it running.',
+  'adblock.close': 'Close notice',
 } satisfies Record<string, string>;
 
 export default dict;

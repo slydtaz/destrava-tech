@@ -955,6 +955,112 @@ a.card:focus-visible {
   color: var(--color-on-primary);
 }
 
+/* ---------- Aviso de bloqueador de anúncios ----------
+   Só renderiza quando SITE.adsEnabled = true E a isca de detecção é bloqueada.
+   Cartão pequeno no rodapé da viewport: não modal, dispensável, nunca cobre o
+   conteúdo principal de forma permanente. */
+.adblock-notice {
+  position: fixed;
+  inset-inline: var(--space-4);
+  inset-block-end: var(--space-4);
+  z-index: 45;
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  max-inline-size: 34rem;
+  margin-inline: auto;
+  padding: var(--space-4);
+  color: var(--color-foreground);
+  background: var(--color-card);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9rem;
+}
+
+.adblock-notice[hidden] {
+  display: none;
+}
+
+.adblock-notice-body {
+  min-inline-size: 0;
+}
+
+.adblock-notice-title {
+  margin: 0 0 var(--space-1);
+  font-weight: 700;
+}
+
+.adblock-notice-text {
+  margin: 0;
+  color: var(--color-secondary);
+}
+
+.adblock-notice-close {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1) 0 0;
+  padding: 0;
+  color: var(--color-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.adblock-notice-close:hover {
+  color: var(--color-foreground);
+  background: var(--color-muted);
+}
+
+.adblock-notice-close:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.adblock-notice-close svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+
+/* O aviso ocupa o canto inferior: o botão de voltar ao topo sobe para não
+   ficar embaixo do cartão. */
+.has-adblock-notice .back-to-top {
+  inset-block-end: calc(var(--space-4) + 10rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .adblock-notice {
+    transition: opacity var(--transition), transform var(--transition);
+  }
+}
+
+/* Em telas estreitas o cartão precisa caber sem cobrir a leitura. */
+@media (max-width: 26rem) {
+  .adblock-notice {
+    inset-inline: var(--space-3);
+    padding: var(--space-3);
+    gap: var(--space-2);
+    font-size: 0.85rem;
+  }
+
+  .adblock-notice-title {
+    font-size: 0.9rem;
+  }
+
+  .adblock-notice-close {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  .has-adblock-notice .back-to-top {
+    inset-block-end: calc(var(--space-4) + 9rem);
+  }
+}
+
 /* ---------- Breadcrumbs ---------- */
 .breadcrumbs {
   display: flex;

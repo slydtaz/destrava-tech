@@ -8,7 +8,7 @@ const guias = (await getCollection('guias', ({ data }) => !data.draft && data.la
   (a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR')
 );
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
-const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' });
+const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
 
 const pages = [
   { href: '/', label: 'Início' },

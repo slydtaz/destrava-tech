@@ -33,7 +33,7 @@ const categoria = '';
         últimos 30 dias. Cada item aponta para o guia correspondente, quando existe.
       </p>
       <p class="field-hint">
-        Coletado em {new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(new Date(`${topicos.coletado_em}T12:00:00`))} · Fonte: {topicos.fonte} · Período: {topicos.periodo}.
+        Coletado em {new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${topicos.coletado_em}T12:00:00Z`))} · Fonte: {topicos.fonte} · Período: {topicos.periodo}.
       </p>
     </section>
 

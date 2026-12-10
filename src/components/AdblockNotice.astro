@@ -1,0 +1,171 @@
+---
+// Aviso honesto de bloqueador de anúncios.
+// Só existe no HTML quando SITE.adsEnabled = true: enquanto o AdSense não for
+// aprovado, nenhum byte deste componente chega ao visitante.
+// Nada de serviço externo: a detecção é local, com elemento-isca no DOM.
+import { SITE } from '../site.config';
+import { t } from '../i18n';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+{
+  SITE.adsEnabled && (
+    <aside
+      class="adblock-notice"
+      data-adblock-notice
+      role="status"
+      aria-label={t(lang, 'adblock.label')}
+      hidden
+    >
+      <div class="adblock-notice-body">
+        <p class="adblock-notice-title">{t(lang, 'adblock.title')}</p>
+        <p class="adblock-notice-text">{t(lang, 'adblock.text')}</p>
+      </div>
+      <button
+        class="adblock-notice-close"
+        type="button"
+        data-adblock-close
+        aria-label={t(lang, 'adblock.close')}
+        title={t(lang, 'adblock.close')}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </aside>
+
+    <script is:inline>
+      // is:inline: o aviso só existe quando adsEnabled = true, então o script
+      // também só vai junto com ele. Nenhuma dependência, nenhuma rede.
+      (() => {
+        const DISMISS_KEY = 'dt-adblock-dismissed';
+
+        const isDismissed = () => {
+          try {
+            return localStorage.getItem(DISMISS_KEY) === '1';
+          } catch {
+            // localStorage bloqueado: trata como "não dispensado", mas o aviso
+            // continua dispensável durante a sessão.
+            return false;
+          }
+        };
+
+        // Cria duas iscas com os nomes de classe/ID mais usados por listas de
+        // bloqueio. Se qualquer uma sumir, há bloqueador ativo.
+        const isBlocked = () => {
+          if (!document.body) return false;
+          const host = document.createElement('div');
+          host.setAttribute('aria-hidden', 'true');
+          host.style.cssText =
+            'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none;';
+
+          const make = (tag, cls, id) => {
+            const el = document.createElement(tag);
+            if (cls) el.className = cls;
+            if (id) el.id = id;
+            el.style.cssText = 'display:block;width:300px;height:250px;';
+            el.innerHTML = '&nbsp;';
+            host.appendChild(el);
+            return el;
+          };
+
+          const baitA = make('div', 'adsbox ad-banner ad-placement adsbygoogle');
+          const baitB = make('div', 'ad-slot ad-unit sponsored-ad', 'ad-banner-728x90');
+          document.body.appendChild(host);
+
+          const hidden = (el) => {
+            const rect = el.getBoundingClientRect();
+            const style = getComputedStyle(el);
+            return (
+              rect.height === 0 ||
+              rect.width === 0 ||
+              el.offsetHeight === 0 ||
+              style.display === 'none' ||
+              style.visibility === 'hidden' ||
+              style.opacity === '0'
+            );
+          };
+
+          const blocked = hidden(baitA) || hidden(baitB);
+          host.remove();
+          return blocked;
+        };
+
+        const setVisible = (visible) => {
+          const notice = document.querySelector('[data-adblock-notice]');
+          if (!notice) return;
+          notice.hidden = !visible;
+          document.body.classList.toggle('has-adblock-notice', visible);
+        };
+
+        // O banner de consentimento ocupa o rodapé da tela. Enquanto ele existir,
+        // o aviso espera: dois cartões fixos empilhados seriam ruído. Depois da
+        // escolha, o banner é removido e a detecção roda.
+        const waitForConsent = (fn) => {
+          if (!document.querySelector('.consent-bar')) {
+            fn();
+            return;
+          }
+          const observer = new MutationObserver(() => {
+            if (document.querySelector('.consent-bar')) return;
+            observer.disconnect();
+            fn();
+          });
+          observer.observe(document.body, { childList: true });
+          window.setTimeout(() => observer.disconnect(), 60000);
+        };
+
+        const run = () => {
+          const notice = document.querySelector('[data-adblock-notice]');
+          if (!notice) return;
+          if (isDismissed()) return;
+
+          waitForConsent(() => {
+            if (isDismissed()) return;
+            // Espera o bloqueador aplicar as regras de CSS antes de medir.
+            window.setTimeout(() => {
+              if (isDismissed()) return;
+              try {
+                if (isBlocked()) setVisible(true);
+              } catch {
+                // Medição falhou: segue sem aviso, nunca quebra a página.
+              }
+            }, 900);
+          });
+        };
+
+        // Fechar é um listener de documento: sobrevive às trocas de página do
+        // ClientRouter, quando o HTML do aviso é substituído.
+        document.addEventListener('click', (event) => {
+          const button = event.target instanceof Element ? event.target.closest('[data-adblock-close]') : null;
+          if (!button) return;
+          try {
+            localStorage.setItem(DISMISS_KEY, '1');
+          } catch {
+            // Sem localStorage, o aviso volta em outra página; nada quebra.
+          }
+          setVisible(false);
+        });
+
+        document.addEventListener('astro:page-load', run);
+        run();
+      })();
+    </script>
+  )
+}

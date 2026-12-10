@@ -75,7 +75,7 @@ const indexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase();
 
-    const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' });
+    const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
     const suggestions = ['WhatsApp', 'Pix', 'GitHub', 'Linux', 'backup', 'senhas'];
 
     function makeResult(item: Guide) {

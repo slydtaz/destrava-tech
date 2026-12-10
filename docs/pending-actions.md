@@ -56,6 +56,10 @@ Deploy automático pela integração Git da Vercel após push na `main` (commits
 24. ✅ **FEITO (2026-12-10) - segredo OAuth do Gmail rotacionado:** cliente `Destrava Tech Mail CLI` (projeto `destrava-tech`, conta macedoartur1250@gmail.com). O secret antigo (8/dez, o que havia vazado) foi **desativado e excluído**; o novo (10/dez) está em `C:\Users\MARY\.gmail-mcp\oauth-keys.json` e foi validado pelo endpoint `oauth2.googleapis.com/token` (refresh OK) e por `list_labels`/`search_emails` das duas contas (`destrava`, `pessoal`). Cópia de backup com o secret antigo foi apagada.
 25. **PENDENTE - apagar `C:\Users\MARY\Downloads\importante\client_secret_2_...json`:** contém o secret ativo em pasta não criptografada. O mesmo valor já está em `oauth-keys.json`; o arquivo baixado pode ser removido.
 
+26. **INFORMAÇÃO - reenviar o site ao AdSense não força recrawl do ads.txt (10/dez):** a página do site mostra **“Preparando”**, com as etapas “Verifique a propriedade do site” e **“Revisão solicitada”** já concluídas. Não existe botão de recrawl do ads.txt na interface. Excluir e cadastrar de novo **reinicia a análise** e joga fora a posição na fila — por isso **não foi feito**. O ads.txt está correto no ar (`200`, `text/plain`, `google.com, pub-1903855512494155, DIRECT, f08c47fec0942fa0`); falta apenas o rastreio periódico do Google.
+27. ✅ **FEITO (2026-12-10) - aviso de bloqueador de anúncios:** componente `AdblockNotice.astro` com detecção local (isca no DOM), sem script externo, sem rede. Só entra no HTML com `SITE.adsEnabled = true`; hoje `false`, então o build não leva markup nem script. Cartão fixo, `role="status"`, botão de 44 px, contraste 10,4:1 / 6,9:1, dispensa persistida em `localStorage` com `try/catch`. Testado com bloqueador simulado, teclado e 320 px.
+28. ✅ **FEITO (2026-12-10) - datas com fuso fixo:** `mapa-do-site` e busca usam `timeZone: 'UTC'`; `/hot/` usa `T12:00:00Z`. Antes, data de frontmatter em UTC meia-noite aparecia um dia antes em UTC-3.
+
 ## Custos
 
 - Hoje: **R$ 0** (hospedagem gratuita, sem domínio próprio).
