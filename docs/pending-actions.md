@@ -46,6 +46,16 @@ Deploy `dpl_87AdpEZevrEvdkRBpT7SNfhaPApD`, production, alias inalterado, publica
 18. **INFORMAÇÃO — XSLT no Chrome:** o Chrome 158 (17/11/2026) desativou XSLT no Stable. Os XML do sitemap continuam legíveis e o Google lê o conteúdo cru; a folha `/sitemap.xsl` só é aplicada em navegadores que ainda suportam XSLT (Firefox/Safari). Se a aparência no Chrome for importante, é preciso escolher outra abordagem — não feita nesta rodada porque o desenho aprovado exclui nova rota e pacote.
 19. **NOVO — decisão do proprietário sobre analytics/consentimento:** ao conferir o ar após a 0.2.4, o contêiner `GTM-WLRH4RGN` da conta do proprietário disparou um `page_view` do GA4 (`G-FJN8PJVT8Y`) para `google-analytics.com`. O código do site apenas carrega o GTM, como autorizado; a tag veio da configuração do contêiner. O banner LGPD continua desligado porque `SITE.adsEnabled` é `false`. Se esse evento de analytics deve exigir consentimento, a decisão e a configuração do contêiner/banner são do responsável adulto — não afirmar conformidade sem essa decisão.
 
+## Rodada 0.4.0 (2026-12-10 - publicada)
+
+Deploy automático pela integração Git da Vercel após push na `main` (commits `6774b45`, `06eaaa2`, `7d0ad94`, `bf83739`). Produção servindo o CSS novo (`_id_.CMRG81h4.css`), 10 rotas conferidas com 200, axe-core 0 violações.
+
+21. ✅ **FEITO (2026-12-10) - sitemap reenviado ao Search Console:** `sitemap-index.xml` aceito, `lastDownloaded` 2026-12-10 16:49 UTC, 0 erros/avisos.
+22. **INFORMAÇÃO - /hot/ ainda desconhecida pelo Google:** `URL is unknown to Google`. A URL está no sitemap e no menu de todas as páginas, então tende a ser descoberta; não é possível forçar pelo painel porque a propriedade pertence ao service account do MCP e `destravatech.suporte@gmail.com` não tem acesso. Indexing API segue desativada no projeto 347626597503 (e, por regra do Google, só atende JobPosting/BroadcastEvent).
+23. **INFORMAÇÃO - AdSense (10/dez 17:00 GMT-3):** site em **“Preparando”** (em análise), `ads.txt` marcado **“Não encontrado”** apesar de o arquivo responder 200 com `google.com, pub-1903855512494155, DIRECT, f08c47fec0942fa0` e `Content-Type: text/plain`. O rastreio do ads.txt é periódico; nenhuma correção possível do nosso lado. Aviso pendente é só sobre a Ucrânia; pagamentos US$ 0,00.
+24. ✅ **FEITO (2026-12-10) - segredo OAuth do Gmail rotacionado:** cliente `Destrava Tech Mail CLI` (projeto `destrava-tech`, conta macedoartur1250@gmail.com). O secret antigo (8/dez, o que havia vazado) foi **desativado e excluído**; o novo (10/dez) está em `C:\Users\MARY\.gmail-mcp\oauth-keys.json` e foi validado pelo endpoint `oauth2.googleapis.com/token` (refresh OK) e por `list_labels`/`search_emails` das duas contas (`destrava`, `pessoal`). Cópia de backup com o secret antigo foi apagada.
+25. **PENDENTE - apagar `C:\Users\MARY\Downloads\importante\client_secret_2_...json`:** contém o secret ativo em pasta não criptografada. O mesmo valor já está em `oauth-keys.json`; o arquivo baixado pode ser removido.
+
 ## Custos
 
 - Hoje: **R$ 0** (hospedagem gratuita, sem domínio próprio).
