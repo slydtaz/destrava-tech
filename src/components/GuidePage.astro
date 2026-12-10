@@ -77,21 +77,6 @@ const autorHref = resolveHref(lang, `/autor/${SITE.author.slug}/`);
 
     <div class="article-layout">
       <div class="article-main">
-        {
-          toc.length > 1 && (
-            <details class="toc toc-mobile">
-              <summary>{t(lang, 'article.toc')}</summary>
-              <ol>
-                {toc.map((heading) => (
-                  <li class={`toc-depth-${heading.depth}`}>
-                    <a href={`#${heading.slug}`}>{heading.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          )
-        }
-
     <article>
       <header class="article-header">
         <span class="badge">{t(lang, `pillar.${pillar}`)}</span>
@@ -131,6 +116,21 @@ const autorHref = resolveHref(lang, `/autor/${SITE.author.slug}/`);
           <Illustration src={`/illustrations/guide-${slug}.svg`} />
         </div>
       </header>
+
+      {
+        toc.length > 1 && (
+          <details class="toc toc-mobile">
+            <summary>{t(lang, 'article.toc')}</summary>
+            <ol>
+              {toc.map((heading) => (
+                <li class={`toc-depth-${heading.depth}`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )
+      }
 
       <div class="article-body">
         <Content />
