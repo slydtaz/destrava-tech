@@ -1,17 +1,17 @@
 # Changelog
 
-## 0.4.0 - 2026-12-10 (LOCAL, não publicado)
+## 0.4.0 - 2026-12-10 (publicado — commits 6774b45..7d0ad94)
 
 Evolução visual sobre a mesma fundação **Swiss Modernism 2.0** (Libre Bodoni + Public Sans, preto editorial + rosa). Nenhuma biblioteca nova: referências como Transitions.dev, Bencho, BoardUI e Aceternity UI foram usadas só como padrão de interação, implementado em Astro/CSS nativo.
 
 - **Tokens**: escala de sombras (`--shadow-sm/md/lg`), raio grande, curva e duração de transição; grid de cards passou a 20rem com sombra e hover discretos.
 - **Home**: hero com H1 menor e `text-wrap: balance`, CTA secundária "Ver tópicos HOT" (PT), pilares em 3 colunas sem offset, "Como funciona" em cards numerados (substitui a linha animada) e teaser HOT como painel com ranking numerado.
-- **Artigo**: TOC em sidebar `sticky` no desktop e em chips recolhíveis (`details`) no mobile; artigo vem antes do sumário; separadores da byline somem no mobile.
+- **Artigo**: TOC em sidebar `sticky` no desktop e em chips recolhíveis (`details`) no mobile, sempre depois do título e antes do corpo; separadores da byline somem no mobile.
 - **Rodapé**: três grupos rotulados (Navegar, Participar, Sobre o site) + marca, em grid responsivo; chaves i18n novas em PT/EN/ES.
 - **Formulários**: `/dicas/` em duas colunas no desktop (form + painel explicativo); foco visível em todos os campos; botões com `:active`, `:focus-visible` e `:disabled`.
 - **Tabela HOT**: cabeçalho `sticky` e zebra.
 - **Verificação**: build 93 páginas; auditoria de links/meta/âncoras com 0 problemas; axe-core 0 violações em home, guias, artigo, HOT, dicas e denúncia; 390/768/1024/1440 px sem overflow, tema claro e escuro conferidos.
-- **Pendente**: push/deploy exige autorização explícita do proprietário.
+- **Publicado**: push na `main` disparou o deploy automático da Vercel; produção em `destrava-tech-rho.vercel.app` serve o build novo (mesmo hash de CSS), sitemap-index com 92 URLs.
 
 ## 0.3.3 - 2026-12-09 (LOCAL, não publicado)
 
