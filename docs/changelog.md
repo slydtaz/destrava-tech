@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 - 2026-12-13 (publicado)
+
+- **Guias novos (PT)**: “Assinaturas esquecidas: como achar e cancelar cobranças recorrentes” (1.297 palavras), “Git: como desfazer erros sem apagar seu trabalho” (1.417) e “Golpe do falso emprego: como reconhecer antes de pagar ou enviar dados” (1.321), todos com fontes oficiais (Google Play, Apple, git-scm, Receita Federal, CERT.br) e ilustração própria. Catálogo PT vai a 38 guias; sitemap com 95 URLs.
+- **Checklist com progresso salvo**: as listas de passos dos guias agora são interativas. O progresso fica em `localStorage` (`dt-checklist:<rota>:<lista>`, com `try/catch`), aparece como “X de Y marcados” com `aria-live` e botão “Limpar marcações”; o guia lembra o que você já fez ao voltar.
+- **Compartilhar no WhatsApp**: botão ao lado de “Copiar link”, com `target="_blank" rel="noopener noreferrer"` e aviso de nova aba para leitor de tela.
+- **Verificação**: build 96 páginas; auditoria 97 documentos com 0 problemas; axe 0 violações nos 3 guias novos, na lista de guias e no guia com checklist; progresso restaurado após reload e limpo pelo botão; 3 ilustrações respondendo 200.
+
 ## 0.4.1 - 2026-12-10 (local → publicado)
 
 - **Aviso de bloqueador de anúncios**: componente novo (`AdblockNotice.astro`) com detecção 100% local por elemento-isca (`.adsbox`, `.ad-banner`, `#ad-banner-728x90`), sem script externo e sem requisição de rede. Só existe no HTML quando `SITE.adsEnabled = true`; hoje o build não inclui nem o markup nem o script.

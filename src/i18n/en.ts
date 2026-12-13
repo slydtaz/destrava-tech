@@ -70,6 +70,9 @@ const dict = {
   'article.toc': 'On this page',
   'article.copyLink': 'Copy link to this guide',
   'article.copied': 'Link copied',
+  'article.shareWhatsapp': 'Share on WhatsApp',
+  'guide.checklistProgress': '{done} of {total} checked',
+  'guide.checklistReset': 'Clear checkmarks',
   'article.copyFailed': 'Could not copy the link',
 
   'pillar.seguranca': 'Digital security',

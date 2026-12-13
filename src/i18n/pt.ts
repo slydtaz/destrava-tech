@@ -71,6 +71,9 @@ const dict = {
   'article.toc': 'Neste guia',
   'article.copyLink': 'Copiar link deste guia',
   'article.copied': 'Link copiado',
+  'article.shareWhatsapp': 'Compartilhar no WhatsApp',
+  'guide.checklistProgress': '{done} de {total} marcados',
+  'guide.checklistReset': 'Limpar marcações',
   'article.copyFailed': 'Não foi possível copiar',
 
   'pillar.seguranca': 'Segurança digital',

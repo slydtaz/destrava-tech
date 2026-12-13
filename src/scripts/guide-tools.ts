@@ -81,8 +81,90 @@ export function setupGuideTools(): void {
       });
     }
 
-    const back = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
-    if (back) {
+    // Checklist com progresso salvo por guia (localStorage, sempre com try/catch).
+    const article = document.querySelector<HTMLElement>('article[data-checklist-progress]');
+    if (article) {
+      const template = article.dataset.checklistProgress ?? '{done}/{total}';
+      const resetLabel = article.dataset.checklistReset ?? 'Limpar';
+      const lists = [...article.querySelectorAll<HTMLUListElement>('ul.contains-task-list')];
+
+      lists.forEach((list, listIndex) => {
+        const boxes = [...list.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+        if (boxes.length === 0) return;
+
+        const storageKey = `dt-checklist:${window.location.pathname}:${listIndex}`;
+
+        const bar = document.createElement('div');
+        bar.className = 'checklist-progress';
+        const count = document.createElement('span');
+        count.className = 'checklist-progress-count';
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'checklist-reset';
+        reset.textContent = resetLabel;
+        bar.append(count, reset);
+        list.before(bar);
+
+        const save = (): void => {
+          const checked = boxes
+            .map((box, index) => (box.checked ? index : -1))
+            .filter((index) => index >= 0);
+          try {
+            if (checked.length === 0) localStorage.removeItem(storageKey);
+            else localStorage.setItem(storageKey, JSON.stringify(checked));
+          } catch {
+            // Sem armazenamento: o progresso vale só nesta página.
+          }
+        };
+
+        const update = (): void => {
+          const done = boxes.filter((box) => box.checked).length;
+          count.textContent = template
+            .replace('{done}', String(done))
+            .replace('{total}', String(boxes.length));
+          reset.hidden = done === 0;
+        };
+
+        const restore = (): void => {
+          try {
+            const raw = localStorage.getItem(storageKey);
+            if (!raw) return;
+            const saved: unknown = JSON.parse(raw);
+            if (!Array.isArray(saved)) return;
+            for (const index of saved) {
+              if (typeof index === 'number' && boxes[index]) boxes[index].checked = true;
+            }
+          } catch {
+            // JSON inválido ou storage bloqueado: começa do zero.
+          }
+        };
+
+        for (const box of boxes) {
+          box.disabled = false;
+          box.addEventListener('change', () => {
+            save();
+            update();
+          });
+        }
+
+        const onReset = (): void => {
+          for (const box of boxes) box.checked = false;
+          save();
+          update();
+        };
+        reset.addEventListener('click', onReset);
+
+        restore();
+        update();
+
+        disposers.push(() => {
+          reset.removeEventListener('click', onReset);
+          bar.remove();
+        });
+      });
+    }
+
+    const back = document.querySelector<HTMLButtonElement>('[data-back-to-top]');    if (back) {
       const motionOff = (): boolean => document.documentElement.dataset.motion === 'off';
       const onScroll = (): void => {
         back.hidden = window.scrollY < 400;

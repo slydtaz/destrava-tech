@@ -1745,6 +1745,17 @@ a.card:focus-visible {
   gap: var(--space-2);
 }
 
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.share-link {
+  text-decoration: none;
+}
+
 .copy-link svg {
   inline-size: 1rem;
   block-size: 1rem;
@@ -1757,6 +1768,71 @@ a.card:focus-visible {
 
 .copy-link[data-state='ok'] .copy-icon-check {
   display: block;
+}
+
+/* ---------- Checklist com progresso salvo ---------- */
+.checklist-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  max-inline-size: var(--measure);
+  margin-block: var(--space-6) var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+}
+
+.checklist-progress[hidden] {
+  display: none;
+}
+
+.checklist-progress-count {
+  font-weight: 700;
+  color: var(--color-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.checklist-reset {
+  min-block-size: 44px;
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent-text);
+  background: transparent;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.checklist-reset[hidden] {
+  display: none;
+}
+
+.checklist-reset:hover {
+  background: var(--color-muted);
+}
+
+.checklist-reset:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.contains-task-list .task-list-item input[type='checkbox'] {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  margin-inline-end: var(--space-1);
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.contains-task-list .task-list-item:has(input:checked) {
+  color: var(--color-muted-foreground);
 }
 
 .toc {
