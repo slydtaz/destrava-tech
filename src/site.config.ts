@@ -61,6 +61,10 @@ export const PILLARS = {
     label: 'Política e cidadania',
     description: 'Leis, partidos e votações em fontes oficiais',
   },
+  ciencia: {
+    label: 'Ciência e descobertas',
+    description: 'Pesquisas explicadas com fonte primária',
+  },
 } as const;
 
 export type PillarKey = keyof typeof PILLARS;

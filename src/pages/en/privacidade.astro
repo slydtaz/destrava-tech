@@ -22,7 +22,7 @@ const lang: Lang = 'en';
       <span class="kicker">Legal document</span>
       <h1>Privacy Policy</h1>
       <p class="lead">
-        Last updated: December 3, 2026.
+        Last updated: December 13, 2026.
       </p>
     </section>
 
@@ -35,27 +35,73 @@ const lang: Lang = 'en';
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
         </p>
 
-        <h2>2. What data we collect today</h2>
+        <h2>2. What data we collect</h2>
         <p>
-          <strong>No identifiable personal data.</strong> The site has no sign-up, forms,
-          comments or newsletter. Google Tag Manager is loaded to measure site usage; the
-          container is configured in the owner's account.
+          <strong>There is no sign-up, login, comment section or newsletter.</strong> Reading
+          the guides requires no data. There are three situations in which data passes
+          through the site:
         </p>
+
+        <h3>a) Tip form (/en/dicas/ or the Portuguese page)</h3>
+        <p>
+          You may send a name and e-mail (both optional), a subject and a message. The content
+          is sent to a Make webhook (hook.us2.make.com), which forwards the message to the
+          project's e-mail. It is used only to read the suggestion and, if you left an e-mail,
+          to reply.
+        </p>
+
+        <h3>b) Content report form</h3>
+        <p>
+          It receives a name and e-mail (optional), the type of report, the address of the
+          content and a description. It follows the same path as the item above: Make webhook,
+          then the project's e-mail.
+        </p>
+
+        <h3>c) Technical access data</h3>
         <p>
           Like any website, the hosting server records technical access data (such as IP
-          address, date/time and page accessed) in operational logs, used only for security
-          and the operation of the service. These logs are managed by the hosting provider
-          Vercel Inc. (<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">Vercel's privacy policy</a>).
+          address, date/time, page accessed and browser) in operational logs, used only for
+          security and the operation of the service. These logs are managed by the hosting
+          provider Vercel Inc. (<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">Vercel's privacy policy</a>).
         </p>
 
-        <h2>3. Fonts and typography</h2>
+        <h3>d) Audience measurement</h3>
         <p>
-          The fonts are hosted by the site itself. We make no calls to external font servers
-          or social networks to display this page. Google Tag Manager is loaded separately to
-          measure usage.
+          The site loads Google Tag Manager (container GTM-WLRH4RGN). The container may fire
+          Google Analytics 4, which records visits in aggregate form (page, source, device).
+          This may involve cookies set by Google. Google may process this data outside Brazil,
+          under the
+          <a href="https://policies.google.com/privacy?hl=en" rel="noopener noreferrer" target="_blank">Google privacy policy</a>.
+        </p>
+        <p>
+          The site's cookie banner is enabled together with ads. While the AdSense account is
+          under review, the site shows no ads and no advertising cookies.
         </p>
 
-        <h2>4. Ads (future phase)</h2>
+        <h2>3. What is stored in your browser</h2>
+        <p>
+          The site uses local storage only for preferences and limits, never to identify you:
+          theme, motion setting, checklist progress, form submission counters (3 per hour and
+          10 per day) and, when the banner is active, your consent choice. You can clear it in
+          your browser settings. None of it is sent to our server.
+        </p>
+
+        <h2>4. Sharing and transfers</h2>
+        <p>
+          Form data passes through Make (integration) and Gmail (receiving), both with servers
+          outside Brazil, and through Vercel (hosting). We do not sell, rent or share data with
+          third parties. There is no active advertising partner today.
+        </p>
+
+        <h2>5. How long we keep it</h2>
+        <p>
+          Tip and report messages stay in the project's e-mail while they are useful to read,
+          reply or resolve the report, and can be deleted at any time. You may request deletion
+          through the contact e-mail. Access logs follow the hosting provider's retention
+          period.
+        </p>
+
+        <h2>6. Ads (future phase)</h2>
         <p>
           When the site is approved for Google AdSense, ads may be displayed. At that stage:
         </p>
@@ -66,7 +112,7 @@ const lang: Lang = 'en';
           <li>This policy will be updated with the full list of cookies and purposes before activation.</li>
         </ul>
 
-        <h2>5. Your rights (LGPD, art. 18)</h2>
+        <h2>7. Your rights (LGPD, art. 18)</h2>
         <p>
           You can request confirmation of processing, access, correction, anonymization,
           portability or deletion of personal data, as well as information about sharing.
@@ -78,14 +124,14 @@ const lang: Lang = 'en';
           subject “Privacy”.
         </p>
 
-        <h2>6. Children and teenagers</h2>
+        <h2>8. Children and teenagers</h2>
         <p>
           The content is free and educational, suitable for all ages. We do not intentionally
           collect data from children. If you are a guardian and believe a child has sent us
           data, contact us for immediate deletion.
         </p>
 
-        <h2>7. Changes</h2>
+        <h2>9. Changes</h2>
         <p>
           This policy may change as the site evolves (for example, when ads are enabled). The
           date at the top indicates the last review. Relevant changes will be highlighted on

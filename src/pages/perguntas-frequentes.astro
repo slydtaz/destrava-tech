@@ -43,6 +43,50 @@ const faqs = [
     q: 'O Destrava Tech é ligado ao Google, à Meta ou a bancos?',
     a: 'Não. É um projeto independente. Marcas citadas pertencem aos seus donos e não há vínculo, patrocínio ou aprovação oficial.',
   },
+  {
+    q: 'Os guias são testados em aparelhos reais?',
+    a: 'Os passos são conferidos na documentação oficial do aplicativo ou serviço e revisados por uma pessoa antes da publicação. Quando o caminho muda entre versões ou modelos de aparelho, o guia avisa e explica o motivo, em vez de mostrar uma tela como se fosse igual em todo aparelho. Se o passo não bater com a sua tela, avise pela página de contato: o texto é corrigido e a data de atualização muda.',
+  },
+  {
+    q: 'Por que o site ainda não mostra anúncios?',
+    a: 'Hoje o site não exibe nenhum anúncio. A conta do Google AdSense do projeto já foi criada e está em análise pelo Google; a ativação depende da aprovação, e não existe data prometida. Quando os anúncios existirem, serão identificados como publicidade, aparecerão depois de um aviso de cookies que você pode recusar, e não alteram o conteúdo dos guias.',
+  },
+  {
+    q: 'Em quais idiomas o site está disponível?',
+    a: 'O conteúdo original é em português do Brasil. Há versões traduzidas em inglês (/en/) e espanhol (/es/), feitas por tradução automática: ajudam a entender o tema, mas o texto em português é a versão oficial. Nem todo guia tem tradução — quando existe, a versão em português é a referência.',
+  },
+  {
+    q: 'Como funciona a lista de tópicos HOT?',
+    a: 'A página /hot/ reúne os assuntos que mais cresceram nas buscas do Google no Brasil nos últimos 30 dias. A fonte, o período e a data da coleta ficam no topo da página. Volume é a ordem de grandeza das buscas; crescimento compara o fim do período com o começo. Os números são aproximados: a lista mostra o que as pessoas procuraram, não o que é mais importante.',
+  },
+  {
+    q: 'Como eu envio uma dica de guia?',
+    a: 'Na página /dicas/ o assunto do formulário é “Sugestão de guia”, “Correção em um guia”, “Dúvida” ou “Outro”. A mensagem chega no e-mail do projeto. O limite é de 3 dicas por hora e 10 por dia por navegador. O e-mail é opcional, mas só dá para responder e avisar quando o guia foi publicado se você deixar um.',
+  },
+  {
+    q: 'O que o site faz com os dados que eu mando nas dicas?',
+    a: 'O formulário envia o que você preencheu — nome, e-mail (se preencher), assunto e a mensagem — para o e-mail do projeto. A dica é usada só para ler a sugestão e responder: não há cadastro, newsletter ou lista de mailing. O seu navegador guarda apenas a contagem de envios, no próprio aparelho, para aplicar o limite de 3 por hora e 10 por dia. Os logs técnicos de acesso ficam com a hospedagem, como explica a Política de Privacidade.',
+  },
+  {
+    q: 'Qual a diferença entre o Destrava Tech e o suporte oficial do aplicativo?',
+    a: 'O Destrava Tech é um site educativo, sem vínculo com WhatsApp, Google, bancos ou fabricantes. Ele não acessa a sua conta nem devolve senha: se o caso precisa que a empresa abra um chamado, o canal é o suporte oficial dela. Aqui você encontra a explicação do caminho e o aviso de onde ele pode falhar.',
+  },
+  {
+    q: 'Onde eu encontro todos os guias?',
+    a: 'A página /guias/ lista tudo, organizado por tema: segurança digital, WhatsApp, IA na prática, celular, GitHub e código, Linux, sistemas, política e cidadania e ciência e descobertas. Se você já sabe o que procura, a busca em /buscar/ acha pela palavra-chave. O /mapa-do-site/ mostra todas as páginas do site, e o /glossario/ explica os termos que aparecem nos guias.',
+  },
+  {
+    q: 'Quanto tempo demora para uma dica virar guia?',
+    a: 'Não existe prazo fixo, e o site não promete data de publicação. A sugestão entra na fila de pauta e vira guia quando o tema é priorizado. O que muda a velocidade é a qualidade da mensagem: com o problema concreto, a versão do aplicativo e o que você já tentou, a priorização fica muito mais rápida.',
+  },
+  {
+    q: 'Vocês atendem por telefone, WhatsApp ou chat?',
+    a: 'Não. O contato do projeto é por e-mail e pelos formulários do próprio site (dica e denúncia). Não há telefone, WhatsApp oficial nem atendimento por chat. Se alguém pedir esses dados em nome do Destrava Tech, desconfie.',
+  },
+  {
+    q: 'Posso usar os guias em aula, no trabalho ou em material publicado?',
+    a: 'Pode, com crédito ao Destrava Tech e o link original: compartilhar o link e citar trechos com crédito é permitido. Reproduzir o texto inteiro em outro site não é permitido sem autorização. Para material publicado — curso, ebook, revista — escreva antes para o e-mail do projeto e pergunte.',
+  },
 ];
 
 const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
@@ -60,7 +104,7 @@ const jsonLd = {
 
 <Base
   title="Perguntas frequentes"
-  description="Perguntas frequentes sobre o Destrava Tech: autoria, uso de IA, revisão, atualizações, privacidade, correções e publicidade."
+  description="Perguntas frequentes sobre o Destrava Tech: autoria, uso de IA, revisão, atualizações, idiomas, HOT, envio de dicas, privacidade e publicidade."
   jsonLd={jsonLd}
 >
   <div class="container">
@@ -68,7 +112,8 @@ const jsonLd = {
       <span class="kicker">Sobre o site</span>
       <h1>Perguntas frequentes</h1>
       <p class="lead">
-        Dúvidas sobre quem escreve, como o conteúdo é feito e o que o site faz com seus dados.
+        Dúvidas sobre quem escreve, como o conteúdo é feito, em que idiomas o site existe, como
+        funciona a lista HOT e o que o site faz com seus dados.
       </p>
     </section>
 
@@ -84,8 +129,9 @@ const jsonLd = {
         }
       </div>
       <p class="faq-more">
-        Não encontrou a resposta? <a href="/contato/">Fale com a gente</a> ou leia a
-        <a href="/politica-editorial/">Política Editorial</a>.
+        Não encontrou a resposta? <a href="/contato/">Fale com a gente</a>, mande uma
+        <a href="/dicas/">dica</a> ou leia a <a href="/politica-editorial/">Política
+        Editorial</a>.
       </p>
     </section>
   </div>

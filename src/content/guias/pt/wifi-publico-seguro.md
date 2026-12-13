@@ -5,6 +5,7 @@ pillar: seguranca
 lang: pt
 updated: 2026-12-03
 published: 2026-12-03
+canonical: '/guias/wifi-publico-como-proteger-seus-dados/'
 sources:
   - name: 'CISA — Best Practices for Using Public Wi-Fi'
     url: 'https://www.cisa.gov/resources-tools/resources/best-practices-using-public-wi-fi-tip-card'

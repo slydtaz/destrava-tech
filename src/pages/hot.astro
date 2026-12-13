@@ -18,34 +18,69 @@ const numero = (valor) => {
 const ord = [...todos].sort((a, b) => numero(b.crescimento) - numero(a.crescimento));
 const ordenacao = 'crescimento';
 const categoria = '';
+
+const dataColeta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(
+  new Date(`${topicos.coletado_em}T12:00:00Z`)
+);
 ---
 
 <Base
-  title="HOT - Tópicos mais procurados nos últimos 30 dias"
-  description="O que o Brasil anda buscando no Google nos últimos 30 dias: golpes, gov.br, WhatsApp, Android, iPhone, notebook e mais. Com links para os guias do Destrava Tech."
+  title="HOT - Tópicos mais procurados no período"
+  description="O que o Brasil anda buscando no Google no período coletado: golpes, gov.br, WhatsApp, Android, iPhone, notebook e mais. Com links para os guias do Destrava Tech."
 >
   <div class="container">
     <section class="hero">
       <span class="kicker">Tendências</span>
       <h1>HOT - Tópicos mais falados e procurados</h1>
       <p class="lead">
-        Assuntos de tecnologia e segurança que mais cresceram nas buscas do Brasil nos
-        últimos 30 dias. Cada item aponta para o guia correspondente, quando existe.
+        Assuntos de tecnologia e segurança que mais cresceram nas buscas do Brasil no
+        período coletado. Cada item aponta para o guia correspondente, quando existe.
       </p>
       <p class="field-hint">
-        Coletado em {new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${topicos.coletado_em}T12:00:00Z`))} · Fonte: {topicos.fonte} · Período: {topicos.periodo}.
+        Coletado em {dataColeta} · Fonte: {topicos.fonte} · Período: {topicos.periodo}.
       </p>
     </section>
 
     <section class="section">
       <div class="legal-body">
-        <h2>Como ler esta lista</h2>
+        <h2>Como esta lista é feita</h2>
         <p>
-          <strong>Volume</strong> é a ordem de grandeza das buscas no período. <strong>Crescimento</strong>
+          A lista parte das buscas feitas no Google no Brasil. A fonte e a janela estão no topo
+          desta página, junto com a data da coleta: <strong>{topicos.fonte}</strong>, período de{' '}
+          <strong>{topicos.periodo}</strong>, coletado em <strong>{dataColeta}</strong>.
+        </p>
+        <p>
+          A janela é a que aparece no topo desta página. Ela pode ser menor que 30 dias,
+          dependendo do recorte disponível na fonte, então o que sobe e o que sai da lista
+          muda a cada rodada. A coleta é periódica — a lista é um retrato do período, não do
+          minuto, e não é atualizada em tempo real.
+        </p>
+        <p>
+          Os números são aproximados. O Trends trabalha com amostras e faixas de volume, não
+          com a contagem exata de buscas. Por isso o volume serve para comparar um tópico com
+          outro, e não para estimar quantas pessoas estão envolvidas.
+        </p>
+        <p>
+          A ordem da lista não depende do que é mais lido aqui dentro: ela vem ordenada por
+          crescimento no período. Quando o tópico tem guia no site, a coluna “Guia” leva
+          direto para ele; quando não tem, o assunto entra na fila de pauta.
+        </p>
+
+        <h2>Como ler os números</h2>
+        <p>
+          <strong>Volume</strong> é a ordem de grandeza das buscas no período — serve para
+          comparar tópicos entre si, não para contar pessoas. <strong>Crescimento</strong>
           compara o fim do período com o começo: +100% significa que a procura dobrou.
-          <strong>Procurado</strong> indica busca por informação; <strong>falado</strong> indica assunto
-          em conversa pública. Os números são aproximados e servem para orientar, não para medir
-          mercado.
+          <strong>Procurado</strong> indica busca por informação; <strong>falado</strong>
+          indica assunto em conversa pública.
+        </p>
+        <p>
+          Crescimento alto com volume baixo é o caso que mais chama atenção — e o mais fácil de
+          exagerar: um tema que estava quase parado e voltou. Por isso os dois números são
+          lidos juntos. O volume diz o tamanho; o crescimento diz o movimento.
+        </p>
+        <p>
+          Os números são aproximados e servem para orientar, não para medir mercado.
         </p>
 
         <form class="hot-filtros" role="search" aria-label="Filtrar tópicos HOT">
@@ -93,7 +128,7 @@ const categoria = '';
                 <th>Tópico</th>
                 <th>Categoria</th>
                 <th>Volume</th>
-                <th>Crescimento (30 dias)</th>
+                <th>Crescimento no período</th>
                 <th>Tipo</th>
                 <th>Guia</th>
               </tr>
@@ -122,18 +157,53 @@ const categoria = '';
 
         <p class="tip-status hot-vazio" data-kind="error" hidden>Nenhum tópico encontrado para este filtro.</p>
 
-        <h2>O que estes números não dizem</h2>
+        <h2>O que esta lista não diz</h2>
         <p>
-          A lista não mede intenção de compra, não separa curiosidade de problema real e não
-          cobre quem busca por voz ou dentro de aplicativos. Volume alto não significa assunto
-          mais importante: significa assunto mais buscado no período. Use a lista como ponto de
-          partida para entender o que as pessoas estão tentando resolver.
+          <strong>Não é um ranking de importância.</strong> Volume alto não significa assunto
+          mais importante: significa assunto mais buscado no período. Um tema pode ter volume
+          menor e ser muito mais útil para quem está com o mesmo problema.
         </p>
         <p>
-          Quando o tópico tem um guia no site, a coluna “Guia” leva direto para ele. Quando não
-          tem, o assunto entra na fila de pauta — e você pode sugerir prioridade pela página
-          <a href="/dicas/">Envie uma dica</a>.
+          <strong>Não é previsão.</strong> A lista olha para trás, para o período que já
+          passaram. Um tema que entrou com +1000% pode já estar saindo do período; um tema
+          estável pode ser o que mais cresce na próxima coleta.
         </p>
+        <p>
+          <strong>Não cobre todo o Brasil.</strong> É o recorte do Google Trends Brasil: quem
+          procura por voz, dentro de aplicativos ou em outro buscador não aparece aqui. A
+          lista também não mede intenção de compra e não separa curiosidade de problema real.
+        </p>
+        <p>
+          Use a lista como ponto de partida para entender o que as pessoas estão tentando
+          resolver. Quando o tópico tem um guia no site, a coluna “Guia” leva direto para ele.
+          Quando não tem, o assunto entra na fila de pauta — e você pode sugerir prioridade
+          pela página <a href="/dicas/">Envie uma dica</a>.
+        </p>
+
+        <h2>Por que um tema pode estar aqui</h2>
+        <p>
+          Estar na lista não significa que o assunto é importante nem que existe risco.
+          Significa apenas que o termo foi buscado mais no período. Quatro motivos explicam
+          quase tudo:
+        </p>
+        <ul>
+          <li>
+            <strong>Curiosidade.</strong> Recurso novo ou efeito novo que dá vontade de
+            testar: a busca cresce junto com a novidade, não com um problema grave.
+          </li>
+          <li>
+            <strong>Medo e risco.</strong> Golpe, vazamento ou cobrança inesperada empurram a
+            procura de quem já foi atingido — e de quem tem medo de ser.
+          </li>
+          <li>
+            <strong>Notícia.</strong> Um acontecimento novo move as buscas de quem se informa
+            sobre ele, e costuma sair da lista junto com a repercussão.
+          </li>
+          <li>
+            <strong>Sazonalidade.</strong> Perguntas que se repetem em meses específicos puxam as
+            buscas para cima todo ano, mesmo sem nada de novo acontecendo.
+          </li>
+        </ul>
 
       </div>
     </section>

@@ -12,7 +12,7 @@ import { SITE } from '../site.config';
       <span class="kicker">Documento legal</span>
       <h1>Política de Privacidade</h1>
       <p class="lead">
-        Última atualização: 3 de dezembro de 2026.
+        Última atualização: 13 de dezembro de 2026.
       </p>
     </section>
 
@@ -25,43 +25,89 @@ import { SITE } from '../site.config';
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
         </p>
 
-        <h2>2. Quais dados coletamos hoje</h2>
+        <h2>2. O que o site coleta</h2>
         <p>
-          <strong>Nenhum dado pessoal identificável.</strong> O site não tem cadastro,
-          formulários, comentários nem newsletter. Não usamos cookies de rastreamento nem
-          ferramentas de analytics de terceiros nesta fase.
-        </p>
-        <p>
-          Como qualquer site, o servidor de hospedagem registra dados técnicos de acesso
-          (como endereço IP, data/hora e página acessada) em logs operacionais, usados
-          apenas para segurança e funcionamento do serviço. Esses logs são gerenciados pelo
-          provedor de hospedagem Vercel Inc. (<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">política de privacidade da Vercel</a>).
+          <strong>Não existe cadastro, login, comentário nem newsletter.</strong> A leitura
+          dos guias não exige nenhum dado. Existem três situações em que algum dado passa
+          pelo site:
         </p>
 
-        <h2>3. Fontes e tipografia</h2>
+        <h3>a) Formulário de dica (/dicas/)</h3>
         <p>
-          As fontes tipográficas são hospedadas pelo próprio site. Não fazemos chamadas a
-          servidores externos de fontes nem a redes sociais para exibir esta página.
+          Você pode enviar nome e e-mail (ambos opcionais), assunto e mensagem. O conteúdo é
+          enviado para um webhook do Make (hook.us2.make.com), que encaminha a mensagem para
+          o e-mail do projeto. É usado apenas para ler a sugestão e, se você deixou e-mail,
+          responder.
         </p>
 
-        <h2>4. Anúncios (fase futura)</h2>
+        <h3>b) Formulário de denúncia (/denunciar-conteudo/)</h3>
         <p>
-          Quando o site for aprovado no Google AdSense, poderão ser exibidos anúncios.
-          Nessa fase:
+          Recebe nome e e-mail (opcionais), tipo de denúncia, endereço do conteúdo e
+          descrição. Segue o mesmo caminho do item anterior: webhook do Make e e-mail do
+          projeto.
+        </p>
+
+        <h3>c) Dados técnicos de acesso</h3>
+        <p>
+          Como qualquer site, o servidor de hospedagem registra dados técnicos (endereço IP,
+          data/hora, página acessada, navegador) em logs operacionais, usados para segurança
+          e funcionamento do serviço. Esses logs são gerenciados pela Vercel Inc.
+          (<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">política de privacidade da Vercel</a>).
+        </p>
+
+        <h3>d) Medição de audiência</h3>
+        <p>
+          O site carrega o Google Tag Manager (contêiner GTM-WLRH4RGN). O contêiner pode
+          acionar o Google Analytics 4, que registra visitas de forma agregada (página,
+          origem, dispositivo). Isso pode envolver cookies definidos pelo Google. O Google
+          pode tratar esses dados fora do Brasil, conforme a
+          <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer" target="_blank">política de privacidade do Google</a>.
+        </p>
+        <p>
+          O banner de cookies do site é ativado junto com os anúncios. Enquanto a conta do
+          AdSense está em análise, o site não exibe anúncios nem cookies de publicidade.
+        </p>
+
+        <h2>3. O que fica guardado no seu navegador</h2>
+        <p>
+          O site usa armazenamento local (localStorage) apenas para preferências e limites,
+          nunca para identificar você:
         </p>
         <ul>
-          <li>Um aviso de cookies pedirá seu consentimento <strong>antes</strong> de qualquer cookie de anúncio ser usado, conforme a LGPD;</li>
-          <li>Você poderá recusar e continuar navegando normalmente;</li>
-          <li>O Google poderá usar cookies para personalizar anúncios, conforme a <a href="https://policies.google.com/technologies/ads?hl=pt-BR" rel="noopener noreferrer" target="_blank">política de publicidade do Google</a>;</li>
-          <li>Esta política será atualizada com a lista completa de cookies e finalidades antes da ativação.</li>
+          <li><strong>tema</strong> (claro ou escuro);</li>
+          <li><strong>animações</strong> (ligadas ou desligadas);</li>
+          <li><strong>progresso dos checklists</strong> dos guias;</li>
+          <li><strong>contagem de envios</strong> de dica e denúncia, para aplicar o limite de 3 por hora e 10 por dia;</li>
+          <li><strong>escolha de consentimento</strong>, quando o banner estiver ativo.</li>
         </ul>
+        <p>
+          Você pode apagar tudo nas configurações do navegador. Nada disso é enviado para
+          servidor nosso.
+        </p>
 
-        <h2>5. Seus direitos (LGPD, art. 18)</h2>
+        <h2>4. Compartilhamento e transferência</h2>
+        <p>
+          Os dados dos formulários passam pelo Make (integração) e pelo Gmail (recebimento),
+          ambos com servidores fora do Brasil, e pela Vercel (hospedagem). Não vendemos,
+          alugamos nem cedemos dados para terceiros. Não há parceiro de publicidade ativo
+          hoje.
+        </p>
+
+        <h2>5. Por quanto tempo guardamos</h2>
+        <p>
+          Mensagens de dica e denúncia ficam no e-mail do projeto enquanto forem úteis para
+          ler, responder ou resolver a denúncia, e podem ser apagadas a qualquer momento.
+          Você pode pedir a exclusão pelo e-mail de contato. Logs de acesso seguem o prazo da
+          hospedagem.
+        </p>
+
+        <h2>6. Seus direitos (LGPD, art. 18)</h2>
         <p>
           Você pode solicitar confirmação de tratamento, acesso, correção, anonimização,
           portabilidade ou eliminação de dados pessoais, além de informações sobre
-          compartilhamento. Como não coletamos dados pessoais identificáveis nesta fase,
-          normalmente não há dados a excluir — mas você pode perguntar a qualquer momento.
+          compartilhamento. Basta escrever para o canal abaixo, com o assunto “Privacidade”.
+          Se o pedido for sobre uma mensagem enviada em formulário, informe a data aproximada
+          para facilitar a localização.
         </p>
         <p>
           Canal de atendimento:
@@ -69,14 +115,14 @@ import { SITE } from '../site.config';
           “Privacidade”.
         </p>
 
-        <h2>6. Crianças e adolescentes</h2>
+        <h2>7. Crianças e adolescentes</h2>
         <p>
           O conteúdo é livre e educativo, adequado a todas as idades. Não coletamos
           intencionalmente dados de crianças. Se você é responsável e acredita que uma
           criança nos enviou dados, entre em contato para eliminação imediata.
         </p>
 
-        <h2>7. Alterações</h2>
+        <h2>8. Alterações</h2>
         <p>
           Esta política pode mudar conforme o site evolui (por exemplo, ao ativar
           anúncios). A data no topo indica a última revisão. Mudanças relevantes serão

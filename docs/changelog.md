@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.4 - 2026-12-13 (publicado)
+
+- **Pilar “Ciência e descobertas”** com 4 guias em PT, todos com fonte primária e seção “o que é boato”: fungos que degradam plástico e fungos radiotróficos (1.118 palavras), CAR-T (1.129), IA que lê exames (1.138) e recorde solar de perovskita (1.107). Nenhum promete cura; dois têm ressalva explícita de que não são orientação médica.
+- **Conteúdo em páginas finas** (subagente + revisão): sobre 264→928 palavras, contato 69→616, dicas 160→791, perguntas frequentes 374→1.131 (21 Q&As), hot 476→924. Sem prazo prometido, sem número inventado.
+- **Política de Privacidade reescrita (PT/EN/ES)**: passa a declarar formulários, webhook do Make, Gmail, GTM/GA4, transferência internacional, retenção e o que fica no navegador. Antes dizia “não temos formulários” — era falso e é exatamente o tipo de coisa que o AdSense chama de conteúdo enganoso.
+- **Traduções resumidas saem do índice**: guias EN/ES com menos de 700 palavras ou menos de 60% do PT recebem `noindex, follow` e saem do sitemap (103 → 75 URLs). Continuam legíveis para quem chega pelo seletor de idioma.
+- **Duplicidade de Wi-Fi**: campo `canonical` no schema; o guia antigo aponta para o principal.
+- **HOT**: texto deixa de prometer “30 dias” quando a janela coletada é menor e passa a citar o período real.
+- **hreflang**: só é emitido para idioma cujo caminho existe; `/dicas/` caiu de 4 para 2 links.
+- **Auditoria AdSense**: relatório em `docs/adsense-audit-2026-12-13.md`, com o que foi aplicado e o que depende de decisão do proprietário.
+- **Verificação**: build 104 páginas; auditoria com 29 avisos esperados (1 canonical intencional + 28 exclusões do sitemap) e 0 problemas reais; axe 0 violações em home, privacidade, hot, sobre, contato, dicas e nos 4 guias novos.
+
 ## 0.4.3 - 2026-12-13 (publicado)
 
 - **Pilar novo: “Política e cidadania”** — conteúdo institucional, não opinativo. Quatro guias em PT, todos com fontes oficiais: “Como funcionam os partidos políticos no Brasil” (1.170 palavras), “Como uma lei nasce: acompanhe um projeto do começo ao fim” (1.142), “Como consultar o voto de deputados e senadores” (1.119) e “Como checar notícia política antes de compartilhar” (1.132). Fontes: Planalto, TSE, Câmara, Senado, Imprensa Nacional, dados abertos, Comprova, Aos Fatos, Lupa.

@@ -31,7 +31,7 @@ Atualizado: 2026-11-24
 
 13. ~~Validar no ar a verificação do Google e o sitemap~~ ✅ **FEITO (2026-11-23):** `/googlee2e464378dc22f96.html` 200 com a linha exata; `/sitemap-index.xml` 200; `/sitemap-0.xml` 200 com 60 URLs e 180 alternates `pt-BR`/`en`/`es`; `robots.txt`, `ads.txt`, home PT/EN/ES e guia 200; 404 personalizado retornado para caminho inexistente.
 
-14. **PENDENTE — AdSense:** a conta já foi configurada e a revisão solicitada pelo proprietário (2026-11-23); falta a decisão do Google. Depois da aprovação, substituir em `public/ads.txt` o `pub-1903855512494155` (valor de previsão) pelo `pub-...` real da conta aprovada e só então ativar `SITE.adsEnabled`. Atualmente `false` — o site segue sem anúncios.
+14. **PENDENTE — AdSense:** a conta já foi configurada e a revisão solicitada pelo proprietário (2026-11-23); falta a decisão do Google. Depois da aprovação, substituir em `public/ads.txt` o `pub-1903855512494155` (publisher real da conta, conforme o painel do AdSense em 10/12) pelo `pub-...` real da conta aprovada e só então ativar `SITE.adsEnabled`. Atualmente `false` — o site segue sem anúncios.
 
 16. **PENDENTE — Search Console:** a verificação de propriedade já foi feita pelo proprietário, mas ela apenas prova posse; **não** coloca o site na busca. ✅ **FEITO (2026-11-23):** (a) o Google leu `sitemap-index.xml` e confirmou as **60 páginas** — não é preciso reenviar; o aspecto de "HTML puro" era apenas XML cru no navegador. **Faltam:** (b) *Inspecionar qualquer URL* → home → *Solicitar indexação*; (c) aguardar dias/semanas. Métodos extras de verificação (tag HTML, Analytics, Tag Manager, DNS) são apenas reserva de posse, não etapa de indexação. Até 2026-11-23 a URL canônica `-rho` não aparecia nos resultados de busca consultados; existe outro projeto com nome parecido em `destrava-tech.vercel.app`.
 
@@ -61,6 +61,10 @@ Deploy automático pela integração Git da Vercel após push na `main` (commits
 28. ✅ **FEITO (2026-12-10) - datas com fuso fixo:** `mapa-do-site` e busca usam `timeZone: 'UTC'`; `/hot/` usa `T12:00:00Z`. Antes, data de frontmatter em UTC meia-noite aparecia um dia antes em UTC-3.
 
 29. **DECISÃO EDITORIAL (2026-12-13) - pilar “Política e cidadania”:** foram publicados 4 guias sobre partidos, tramitação de lei, consulta de voto e checagem de notícia, todos com fonte oficial. **Não** foram publicados perfis de Lula, Bolsonaro, partidos específicos ou candidatos: exigiria apuração contínua, envelhece rápido e vira opinião. Se o proprietário quiser esse tipo de conteúdo, precisa definir responsável editorial e rotina de revisão — o site não tem redação. O pilar inteiro se declara apartidário em cada guia.
+
+30. ✅ **FEITO (2026-12-13) - pilar “Ciência e descobertas”:** 4 guias com fonte primária (NIOZ, PLOS ONE, NCI, JAMA, RSNA, pv magazine, Nature Reviews) e seção “o que é boato”. Dois tratam de saúde e declaram que não são orientação médica.
+31. ✅ **FEITO (2026-12-13) - traduções resumidas fora do índice:** 28 guias EN/ES com menos de 700 palavras ou menos de 60% do PT recebem `noindex, follow` e saem do sitemap (103 → 75 URLs). O motivo é objetivo: 336 palavras repetindo um guia de 1.109 é o exemplo clássico de conteúdo de baixo valor.
+32. **PENDENTE - decisões do proprietário (auditoria AdSense):** (a) fundir os dois guias de Wi-Fi — hoje o antigo só tem canonical; (b) decidir se o GTM/GA4 deve esperar consentimento (hoje mede sem banner); (c) se quiser publiar conteúdo de saúde com mais segurança, revisão por profissional antes de divulgar; (d) revisar os Termos com o responsável adulto (nome, cidade/UF e foro continuam pendentes desde novembro).
 
 ## Custos
 

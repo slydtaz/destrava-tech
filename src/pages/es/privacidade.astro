@@ -22,7 +22,7 @@ const lang: Lang = 'es';
       <span class="kicker">Documento legal</span>
       <h1>Política de Privacidad</h1>
       <p class="lead">
-        Última actualización: 3 de diciembre de 2026.
+        Última actualización: 13 de diciembre de 2026.
       </p>
     </section>
 
@@ -35,12 +35,27 @@ const lang: Lang = 'es';
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
         </p>
 
-        <h2>2. Qué datos recopilamos hoy</h2>
+        <h2>2. Qué datos recopilamos</h2>
         <p>
-          <strong>Ningún dato personal identificable.</strong> El sitio no tiene registro,
-          formularios, comentarios ni boletín. Se carga Google Tag Manager para medir el uso
-          del sitio; el contenedor se configura en la cuenta del propietario.
+          <strong>No hay registro, inicio de sesión, comentarios ni boletín.</strong> Leer las
+          guías no exige ningún dato. Hay tres situaciones en las que algún dato pasa por el
+          sitio:
         </p>
+
+        <h3>a) Formulario de sugerencia</h3>
+        <p>
+          Puedes enviar nombre y correo (ambos opcionales), asunto y mensaje. El contenido se
+          envía a un webhook de Make (hook.us2.make.com), que reenvía el mensaje al correo del
+          proyecto. Se usa solo para leer la sugerencia y, si dejaste correo, responder.
+        </p>
+
+        <h3>b) Formulario de denuncia</h3>
+        <p>
+          Recibe nombre y correo (opcionales), tipo de denuncia, dirección del contenido y
+          descripción. Sigue el mismo camino: webhook de Make y correo del proyecto.
+        </p>
+
+        <h3>c) Datos técnicos de acceso</h3>
         <p>
           Como cualquier sitio, el servidor de alojamiento registra datos técnicos de acceso
           (como dirección IP, fecha/hora y página visitada) en registros operativos, usados
@@ -48,14 +63,44 @@ const lang: Lang = 'es';
           gestionados por el proveedor de alojamiento Vercel Inc. (<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">política de privacidad de Vercel</a>).
         </p>
 
-        <h2>3. Fuentes y tipografía</h2>
+        <h3>d) Medición de audiencia</h3>
         <p>
-          Las fuentes tipográficas están alojadas por el propio sitio. No hacemos llamadas a
-          servidores externos de fuentes ni a redes sociales para mostrar esta página. Google
-          Tag Manager se carga aparte para medir el uso.
+          El sitio carga Google Tag Manager (contenedor GTM-WLRH4RGN). El contenedor puede
+          activar Google Analytics 4, que registra visitas de forma agregada (página, origen,
+          dispositivo). Esto puede implicar cookies definidas por Google. Google puede tratar
+          esos datos fuera de Brasil, según la
+          <a href="https://policies.google.com/privacy?hl=es" rel="noopener noreferrer" target="_blank">política de privacidad de Google</a>.
+        </p>
+        <p>
+          El aviso de cookies del sitio se activa junto con los anuncios. Mientras la cuenta
+          de AdSense está en revisión, el sitio no muestra anuncios ni cookies publicitarias.
         </p>
 
-        <h2>4. Anuncios (fase futura)</h2>
+        <h2>3. Qué se guarda en tu navegador</h2>
+        <p>
+          El sitio usa almacenamiento local solo para preferencias y límites, nunca para
+          identificarte: tema, animaciones, progreso de las listas, contadores de envío (3 por
+          hora y 10 por día) y, cuando el aviso está activo, tu elección de consentimiento.
+          Puedes borrarlo en la configuración del navegador. Nada de eso se envía a nuestro
+          servidor.
+        </p>
+
+        <h2>4. Compartición y transferencia</h2>
+        <p>
+          Los datos de los formularios pasan por Make (integración) y Gmail (recepción), ambos
+          con servidores fuera de Brasil, y por Vercel (alojamiento). No vendemos, alquilamos
+          ni cedemos datos a terceros. Hoy no hay socio publicitario activo.
+        </p>
+
+        <h2>5. Cuánto tiempo guardamos</h2>
+        <p>
+          Los mensajes de sugerencia y denuncia permanecen en el correo del proyecto mientras
+          sean útiles para leer, responder o resolver la denuncia, y pueden borrarse en
+          cualquier momento. Puedes pedir la eliminación por el correo de contacto. Los
+          registros de acceso siguen el plazo del alojamiento.
+        </p>
+
+        <h2>6. Anuncios (fase futura)</h2>
         <p>
           Cuando el sitio sea aprobado en Google AdSense, podrían mostrarse anuncios. En esa
           fase:
@@ -67,7 +112,7 @@ const lang: Lang = 'es';
           <li>Esta política se actualizará con la lista completa de cookies y finalidades antes de la activación.</li>
         </ul>
 
-        <h2>5. Tus derechos (LGPD, art. 18)</h2>
+        <h2>7. Tus derechos (LGPD, art. 18)</h2>
         <p>
           Puedes solicitar confirmación del tratamiento, acceso, corrección, anonimización,
           portabilidad o eliminación de datos personales, además de información sobre la
@@ -79,14 +124,14 @@ const lang: Lang = 'es';
           asunto “Privacidad”.
         </p>
 
-        <h2>6. Niños y adolescentes</h2>
+        <h2>8. Niños y adolescentes</h2>
         <p>
           El contenido es libre y educativo, adecuado para todas las edades. No recopilamos
           intencionalmente datos de niños. Si eres responsable y crees que un niño nos envió
           datos, contacta para su eliminación inmediata.
         </p>
 
-        <h2>7. Cambios</h2>
+        <h2>9. Cambios</h2>
         <p>
           Esta política puede cambiar a medida que el sitio evoluciona (por ejemplo, al
           activar anuncios). La fecha en la parte superior indica la última revisión. Los

@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { thinTranslationPaths } from './src/lib/thin-translations.mjs';
 
 /**
  * Checklists em markdown viram <input type="checkbox" disabled> sem nome acessível.
@@ -54,6 +55,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       xslURL: '/sitemap.xsl',
+      // Traduções que ficaram como resumo (curtas ou muito menores que o PT)
+      // não entram no sitemap: página fina repete conteúdo e conta como baixo valor.
+      filter: (page) => !thinTranslationPaths().has(new URL(page).pathname),
       i18n: {
         defaultLocale: 'pt-BR',
         locales: { 'pt-BR': 'pt-BR', en: 'en', es: 'es' },

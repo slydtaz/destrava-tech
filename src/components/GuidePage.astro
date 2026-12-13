@@ -60,6 +60,9 @@ const minutosLeitura = Math.max(1, Math.round(palavras / 200));
 const leitura = t(lang, 'article.readingTime').replace('{n}', String(minutosLeitura));
 const autorHref = resolveHref(lang, `/autor/${SITE.author.slug}/`);
 const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
+const canonicalOverride = entry.data.canonical
+  ? new URL(localizedPath(lang, entry.data.canonical), SITE.url).href
+  : undefined;
 const shareHref = `https://wa.me/?text=${encodeURIComponent(`${title} ${pageUrl}`)}`;
 const checklistProgress = t(lang, 'guide.checklistProgress');
 const checklistReset = t(lang, 'guide.checklistReset');
@@ -71,6 +74,7 @@ const checklistReset = t(lang, 'guide.checklistReset');
   jsonLd={jsonLd}
   lang={lang}
   path={Astro.url.pathname}
+  canonicalUrl={canonicalOverride}
 >
   <div class="container">
     {
