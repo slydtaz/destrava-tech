@@ -6,7 +6,7 @@ const guias = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    pillar: z.enum(['seguranca', 'whatsapp', 'ia', 'celular', 'github', 'linux', 'sistemas']),
+    pillar: z.enum(['seguranca', 'whatsapp', 'ia', 'celular', 'github', 'linux', 'sistemas', 'politica']),
     lang: z.enum(['pt', 'en', 'es']),
     updated: z.coerce.date(),
     published: z.coerce.date().optional(),

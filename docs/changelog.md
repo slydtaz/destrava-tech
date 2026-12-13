@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3 - 2026-12-13 (publicado)
+
+- **Pilar novo: “Política e cidadania”** — conteúdo institucional, não opinativo. Quatro guias em PT, todos com fontes oficiais: “Como funcionam os partidos políticos no Brasil” (1.170 palavras), “Como uma lei nasce: acompanhe um projeto do começo ao fim” (1.142), “Como consultar o voto de deputados e senadores” (1.119) e “Como checar notícia política antes de compartilhar” (1.132). Fontes: Planalto, TSE, Câmara, Senado, Imprensa Nacional, dados abertos, Comprova, Aos Fatos, Lupa.
+- **Decisão editorial**: não foram criados perfis de Lula, Bolsonaro ou de candidatos. O pilar explica procedimento e verificação, que é o que dá para manter correto com fonte pública; perfil de pessoa exigiria apuração contínua e viraria opinião. Cada guia declara que o site não apoia partido nem candidato.
+- **Home**: texto de abertura passa a citar política em fonte oficial; grade de pilares com 8 cards e ícones novos para GitHub, Linux e Sistemas (antes só 4 pilares tinham ícone).
+- **Guia de checagem**: método de 5 minutos para print, áudio, vídeo cortado e deepfake, com checklist e seção de limitações.
+- **Verificação**: build 100 páginas; auditoria 101 documentos, 0 problemas; axe 0 violações na home, na lista, nos guias de lei e de voto; sitemap 99 URLs.
+
 ## 0.4.2 - 2026-12-13 (publicado)
 
 - **Guias novos (PT)**: “Assinaturas esquecidas: como achar e cancelar cobranças recorrentes” (1.297 palavras), “Git: como desfazer erros sem apagar seu trabalho” (1.417) e “Golpe do falso emprego: como reconhecer antes de pagar ou enviar dados” (1.321), todos com fontes oficiais (Google Play, Apple, git-scm, Receita Federal, CERT.br) e ilustração própria. Catálogo PT vai a 38 guias; sitemap com 95 URLs.

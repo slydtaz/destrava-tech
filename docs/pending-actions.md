@@ -60,6 +60,8 @@ Deploy automático pela integração Git da Vercel após push na `main` (commits
 27. ✅ **FEITO (2026-12-10) - aviso de bloqueador de anúncios:** componente `AdblockNotice.astro` com detecção local (isca no DOM), sem script externo, sem rede. Só entra no HTML com `SITE.adsEnabled = true`; hoje `false`, então o build não leva markup nem script. Cartão fixo, `role="status"`, botão de 44 px, contraste 10,4:1 / 6,9:1, dispensa persistida em `localStorage` com `try/catch`. Testado com bloqueador simulado, teclado e 320 px.
 28. ✅ **FEITO (2026-12-10) - datas com fuso fixo:** `mapa-do-site` e busca usam `timeZone: 'UTC'`; `/hot/` usa `T12:00:00Z`. Antes, data de frontmatter em UTC meia-noite aparecia um dia antes em UTC-3.
 
+29. **DECISÃO EDITORIAL (2026-12-13) - pilar “Política e cidadania”:** foram publicados 4 guias sobre partidos, tramitação de lei, consulta de voto e checagem de notícia, todos com fonte oficial. **Não** foram publicados perfis de Lula, Bolsonaro, partidos específicos ou candidatos: exigiria apuração contínua, envelhece rápido e vira opinião. Se o proprietário quiser esse tipo de conteúdo, precisa definir responsável editorial e rotina de revisão — o site não tem redação. O pilar inteiro se declara apartidário em cada guia.
+
 ## Custos
 
 - Hoje: **R$ 0** (hospedagem gratuita, sem domínio próprio).

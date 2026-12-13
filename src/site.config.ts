@@ -57,6 +57,10 @@ export const PILLARS = {
     label: 'Sistemas',
     description: 'Windows, macOS, Android, iOS e backup',
   },
+  politica: {
+    label: 'Política e cidadania',
+    description: 'Leis, partidos e votações em fontes oficiais',
+  },
 } as const;
 
 export type PillarKey = keyof typeof PILLARS;
