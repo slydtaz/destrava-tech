@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.5 - 2026-12-14 (publicado)
+
+- **Dados legais preenchidos**: responsável Artur Fernandes Macêdo Vinhas, Saubara/BA, em Privacidade e Termos (PT/EN/ES), com foro da Comarca de Saubara/BA e ressalva do foro do consumidor. Datas para 14/12/2026.
+- **GTM condicionado ao consentimento**: o script do Google Tag Manager saiu do `<head>`. O banner de cookies passa a aparecer para todo visitante; “Aceitar” injeta o GTM, “Recusar” não carrega nenhum script do Google. Visita seguinte com aceite carrega direto, sem banner. Privacidade reescrita nos três idiomas para refletir isso.
+- **Guia de Wi-Fi unificado**: o antigo `wifi-publico-seguro` foi incorporado ao guia principal (riscos, viagem/hotel, FAQ), que ficou com 1.735 palavras. O antigo virou redirecionamento 308 via `vercel.json`.
+- **Verificação**: build 103 páginas; sitemap 74 URLs; teste no navegador: recusar → 0 scripts do Google; aceitar → GTM carregado; retorno com aceite → carrega sem banner; axe 0 violações com o banner visível.
+
 ## 0.4.4 - 2026-12-13 (publicado)
 
 - **Pilar “Ciência e descobertas”** com 4 guias em PT, todos com fonte primária e seção “o que é boato”: fungos que degradam plástico e fungos radiotróficos (1.118 palavras), CAR-T (1.129), IA que lê exames (1.138) e recorde solar de perovskita (1.107). Nenhum promete cura; dois têm ressalva explícita de que não são orientação médica.

@@ -18,6 +18,12 @@ export const SITE = {
   // Limites antiabuso ficam no navegador (3/hora, 10/dia por sessão) + honeypot.
   // Para trocar sem editar código, defina PUBLIC_TIPS_WEBHOOK_URL no build (Vercel).
   tipsWebhookUrl: 'https://hook.us2.make.com/m5ue5ou7gl94qgl2n1g7oii5u9bhvell',
+  // Dados legais do responsável pelo projeto (Privacidade e Termos).
+  legal: {
+    responsible: 'Artur Fernandes Macêdo Vinhas',
+    city: 'Saubara',
+    state: 'Bahia',
+  },
   author: {
     name: 'Artur Fernandes Macêdo Vinhas',
     shortName: 'Artur Vinhas',

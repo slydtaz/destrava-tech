@@ -131,7 +131,7 @@ const dict = {
   'notfound.guides': 'Ver todas las guías',
 
   'consent.label': 'Aviso de cookies',
-  'consent.text': 'Usamos cookies de publicidad (Google AdSense) para mantener el sitio gratuito. Puedes aceptarlos o rechazarlos. Más información en la',
+  'consent.text': 'Usamos cookies de medición (Google Analytics) para entender cómo se usa el sitio y, cuando haya anuncios, cookies de publicidad (Google AdSense). Puedes aceptarlos o rechazarlos. Más información en la',
   'consent.privacy': 'Política de Privacidad',
   'consent.accept': 'Aceptar',
   'consent.reject': 'Rechazar',

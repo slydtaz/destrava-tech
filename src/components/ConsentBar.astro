@@ -1,8 +1,7 @@
 ---
-// Banner de consentimento (LGPD) — só aparece quando anúncios forem ativados.
-// O site carrega o Google Tag Manager, mas o banner continua desligado até o AdSense ser aprovado
-// (guia content-first-noise-reduction: não mostrar banner sem necessidade real).
-import { SITE } from '../site.config';
+// Banner de consentimento (LGPD).
+// Controla o Google Tag Manager: sem aceite, nenhum script do Google é carregado.
+// Quando anúncios forem ativados, o mesmo aceite cobre os cookies de publicidade.
 import { localizedPath, t } from '../i18n';
 import type { Lang } from '../i18n';
 
@@ -13,34 +12,42 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-{
-  SITE.adsEnabled && (
-    <div class="consent-bar" role="region" aria-label={t(lang, 'consent.label')}>
-      <p>
-        {t(lang, 'consent.text')}{' '}
-        <a href={localizedPath(lang, '/privacidade/')}>{t(lang, 'consent.privacy')}</a>.
-      </p>
-      <button type="button" class="consent-reject" data-consent="reject">{t(lang, 'consent.reject')}</button>
-      <button type="button" class="consent-accept" data-consent="accept">{t(lang, 'consent.accept')}</button>
-    </div>
-  )
-}
+<div class="consent-bar" data-consent-bar role="region" aria-label={t(lang, 'consent.label')}>
+  <p>
+    {t(lang, 'consent.text')}{' '}
+    <a href={localizedPath(lang, '/privacidade/')}>{t(lang, 'consent.privacy')}</a>.
+  </p>
+  <button type="button" class="consent-reject" data-consent="reject">{t(lang, 'consent.reject')}</button>
+  <button type="button" class="consent-accept" data-consent="accept">{t(lang, 'consent.accept')}</button>
+</div>
 
 <script>
   // Guarda apenas a escolha de consentimento (dado não sensível).
   const bar = document.querySelector<HTMLElement>('.consent-bar');
   if (bar) {
     const KEY = 'dt-consent';
-    const saved = localStorage.getItem(KEY);
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(KEY);
+    } catch {
+      // localStorage bloqueado: o banner fica visível e o aceite vale só nesta página.
+    }
     if (saved) {
       bar.remove();
     } else {
       bar.addEventListener('click', (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-consent]');
         if (!btn) return;
-        localStorage.setItem(KEY, btn.dataset.consent === 'accept' ? 'accepted' : 'rejected');
+        const accepted = btn.dataset.consent === 'accept';
+        try {
+          localStorage.setItem(KEY, accepted ? 'accepted' : 'rejected');
+        } catch {
+          // Sem armazenamento: a escolha vale para esta página.
+        }
         bar.remove();
-        // TODO(ads): carregar o script do AdSense SOMENTE aqui, se 'accepted'.
+        if (accepted) {
+          (window as unknown as { __dtLoadGtm?: () => void }).__dtLoadGtm?.();
+        }
       });
     }
   }

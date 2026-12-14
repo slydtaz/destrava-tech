@@ -233,9 +233,14 @@ Nenhuma dessas frases é má-fé. Todas são o tipo de frase que o site escreveu
 | MÉDIA — 82 hreflang mortos | Só emite hreflang para idioma cujo caminho existe de fato | `/dicas/` passou de 4 para 2 links |
 | Baixa — ads.txt com “valor de previsão” | Documento corrigido: `pub-1903855512494155` é o publisher real da conta | `docs/pending-actions.md` |
 
+## Atualização 14/12/2026
+
+- **Guias de Wi-Fi fundidos** (item 1 acima): conteúdo único incorporado ao principal; o antigo saiu do conteúdo e virou redirect 308 em `vercel.json`.
+- **GTM condicionado ao consentimento** (item 3 acima): sem aceite, nenhum script do Google é carregado; o banner agora aparece para todo visitante e cobre também os anúncios futuros.
+- **Dados legais preenchidos** (Privacidade e Termos, PT/EN/ES).
+
 ## Continua pendente (decisão do proprietário)
 
-1. **Fusão dos dois guias de Wi-Fi**: hoje o antigo tem canonical, mas o conteúdo duplicado continua publicado. Fundir em um só é o caminho definitivo.
-2. **Guias de saúde no pilar de ciência**: CAR-T e IA em exames têm ressalva de que não são orientação médica. Se quiser reforço, o próximo passo é revisão por profissional de saúde antes de divulgar.
-3. **Banner de consentimento e GTM**: o site mede audiência com GTM/GA4 sem banner (o banner só existe com anúncios). Para LGPD estrita, o certo é condicionar o GTM ao consentimento — decisão de produto, não de conteúdo.
-4. **ads.txt “Não encontrado” no AdSense**: o arquivo responde 200 com a linha correta; falta apenas o rastreio periódico do Google.
+1. **Guias de saúde no pilar de ciência**: CAR-T e IA em exames têm ressalva de que não são orientação médica. Se quiser reforço, o próximo passo é revisão por profissional de saúde antes de divulgar.
+2. **Revisão jurídica** dos Termos e da Privacidade por advogado — o texto é honesto, não é parecer.
+3. **ads.txt “Não encontrado” no AdSense**: o arquivo responde 200 com a linha correta; falta apenas o rastreio periódico do Google.

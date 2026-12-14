@@ -21,7 +21,7 @@ const lang: Lang = 'es';
       <Illustration src="/illustrations/terms.svg" />
       <span class="kicker">Documento legal</span>
       <h1>Términos de Uso</h1>
-      <p class="lead">Última actualización: 3 de diciembre de 2026.</p>
+      <p class="lead">Última actualización: 14 de diciembre de 2026.</p>
     </section>
 
     <section class="section">
@@ -59,11 +59,16 @@ const lang: Lang = 'es';
           El tratamiento de datos sigue la <a href={localizedPath(lang, '/privacidade/')}>Política de Privacidad</a>.
         </p>
 
-        <h2>6. Fuero y ley aplicable</h2>
+        <h2>6. Responsable y fuero</h2>
+        <p>
+          El sitio es mantenido por {SITE.legal.responsible}, con sede en {SITE.legal.city}, {SITE.legal.state}, Brasil.
+          Contacto: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+        </p>
         <p>
           Estos términos se rigen por las leyes de la República Federativa de Brasil,
           incluidos la Ley de Internet y la LGPD.
-          Cualquier controversia se resolverá en los tribunales del domicilio del usuario.
+          Cualquier controversia se resolverá en los tribunales de {SITE.legal.city}/{SITE.legal.state}, sin perjuicio del fuero
+          del domicilio del consumidor cuando sea aplicable la legislación de consumo.
         </p>
       </div>
     </section>

@@ -3,7 +3,7 @@ title: 'Wi-Fi público: como proteger seus dados'
 description: 'Como confirmar o nome da rede, ler o cadeado do site, evitar reconexão automática e usar dados móveis para informações sigilosas.'
 pillar: seguranca
 lang: pt
-updated: 2026-12-09
+updated: 2026-12-13
 sources:
   - name: 'CISA - Best Practices for Using Public Wi-Fi Tip Card (em inglês; página arquivada pela agência em 2020)'
     url: 'https://www.cisa.gov/resources-tools/resources/best-practices-using-public-wi-fi-tip-card'
@@ -121,6 +121,40 @@ Se você não usa VPN no dia a dia, não precisa instalar uma só para o Wi-Fi d
 **Recebeu aviso de login novo.** Troque a senha do serviço citado, encerre as sessões ativas nas configurações da conta e confira os dispositivos conectados.
 
 **Suspeita de rede falsa.** Avise o estabelecimento e, se possível, registre o nome da rede e o horário. Não tente "testar" a rede suspeita em outro aparelho.
+
+## Os riscos reais das redes Wi-Fi públicas
+
+**Hotspot falso.** Qualquer pessoa pode criar uma rede com o nome do estabelecimento — "Café_X_Grátis", "Hotel_WiFi" — e esperar que alguém conecte. O CERT.br recomenda confirmar o nome da rede com o balcão. Se aparecerem duas parecidas, pergunte qual é a oficial.
+
+**Interceptação (man-in-the-middle).** Numa rede sem criptografia, quem está conectado pode observar o tráfego e se colocar no meio da comunicação. Você digita a senha no que parece ser o banco e entrega para outro.
+
+**Portal cativo.** É a tela de login que aparece antes de navegar, comum em hotel e aeroporto. Também é um ponto de atenção: uma página falsa pode imitar o portal e pedir cartão, CPF ou senha de rede social.
+
+**Compartilhamento de arquivos.** No Windows, o computador pode continuar visível e compartilhando pastas com a rede local. Em rede pública o perfil é marcado como "Pública" e o compartilhamento é desativado sozinho — nem sempre no hotel. Quem está na mesma rede pode tentar acessar arquivos e impressoras compartilhados.
+
+## Viagem, hotel e aeroporto
+
+- **Hotel:** trate a rede do quarto como rede pública e use os dados móveis no que é sensível.
+- **Avião:** o Wi-Fi a bordo é mais restrito e monitorado que o de um café. Trate como inadequado para banco.
+- **Notebook em viagem:** usar o celular como roteador costuma ser mais previsível que a rede do hotel.
+- **Prefira rede com senha e criptografia** (WPA2 ou WPA3) a rede totalmente aberta, e **deixe o celular bloqueado**.
+- **Baixe o essencial antes de sair:** app do banco, gerenciador de senhas, e-mail e backup. A queda de Wi-Fi no meio de um pagamento já é problema.
+
+## Perguntas frequentes
+
+### O cadeado no navegador garante que estou seguro na rede pública?
+
+Ele garante que a comunicação com aquele site está criptografada. Se o site em si for falso, a criptografia não ajuda: confira o endereço e desconfie de link recebido.
+
+### A VPN deixa meu acesso anônimo?
+
+Não. Ela criptografa o tráfego e muda o endereço IP aparente, mas quem opera o serviço passa a ver tudo. Os sites continuam reconhecendo o que você entrega a eles, e a VPN não bloqueia phishing.
+
+### Dados móveis do celular são mais seguros que o Wi-Fi do hotel?
+
+Em geral, sim — é a recomendação do CISA para tarefas sensíveis. Mas não é infalível: continue com senha forte, verificação em duas etapas e sistema atualizado.
+
+Wi-Fi público não é proibido, é uma escolha que exige atenção. Confirme a rede e deixe o que é sensível para os dados do celular.
 
 ## Checklist rápido
 

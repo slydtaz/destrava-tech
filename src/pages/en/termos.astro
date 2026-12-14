@@ -21,7 +21,7 @@ const lang: Lang = 'en';
       <Illustration src="/illustrations/terms.svg" />
       <span class="kicker">Legal document</span>
       <h1>Terms of Use</h1>
-      <p class="lead">Last updated: December 3, 2026.</p>
+      <p class="lead">Last updated: December 14, 2026.</p>
     </section>
 
     <section class="section">
@@ -58,11 +58,16 @@ const lang: Lang = 'en';
           Data processing follows the <a href={localizedPath(lang, '/privacidade/')}>Privacy Policy</a>.
         </p>
 
-        <h2>6. Jurisdiction and applicable law</h2>
+        <h2>6. Operator and jurisdiction</h2>
+        <p>
+          The site is operated by {SITE.legal.responsible}, based in {SITE.legal.city}, {SITE.legal.state}, Brazil.
+          Contact: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+        </p>
         <p>
           These terms are governed by the laws of the Federative Republic of Brazil,
           including the Internet Bill of Rights and the LGPD.
-          Any disputes will be settled in the courts of the user's domicile.
+          Any disputes will be settled in the courts of {SITE.legal.city}/{SITE.legal.state}, without prejudice to the consumer's
+          domicile jurisdiction where consumer law applies.
         </p>
       </div>
     </section>

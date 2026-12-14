@@ -22,7 +22,7 @@ const lang: Lang = 'en';
       <span class="kicker">Legal document</span>
       <h1>Privacy Policy</h1>
       <p class="lead">
-        Last updated: December 13, 2026.
+        Last updated: December 14, 2026.
       </p>
     </section>
 
@@ -31,7 +31,8 @@ const lang: Lang = 'en';
         <h2>1. Who is the data controller</h2>
         <p>
           The {SITE.name} website is an independent project. The controller of personal data
-          is the project's legal representative, who can be contacted at
+          is {SITE.legal.responsible}, responsible for the project, based in {SITE.legal.city}, {SITE.legal.state}, Brazil,
+          who can be contacted at
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
         </p>
 
@@ -65,24 +66,28 @@ const lang: Lang = 'en';
           provider Vercel Inc. (<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">Vercel's privacy policy</a>).
         </p>
 
-        <h3>d) Audience measurement</h3>
+        <h3>d) Audience measurement (only with consent)</h3>
         <p>
-          The site loads Google Tag Manager (container GTM-WLRH4RGN). The container may fire
+          The site loads Google Tag Manager (container GTM-WLRH4RGN) only after you choose
+          <strong>Accept</strong> in the cookie banner. If you decline, no measurement script
+          is loaded and the site sets no Google cookies. With consent, the container may fire
           Google Analytics 4, which records visits in aggregate form (page, source, device).
           This may involve cookies set by Google. Google may process this data outside Brazil,
           under the
           <a href="https://policies.google.com/privacy?hl=en" rel="noopener noreferrer" target="_blank">Google privacy policy</a>.
         </p>
         <p>
-          The site's cookie banner is enabled together with ads. While the AdSense account is
-          under review, the site shows no ads and no advertising cookies.
+          The same consent covers advertising cookies when AdSense ads are enabled. Today the
+          account is under review and the site shows no ads. You can change your choice at
+          any time by clearing the site's local storage in your browser — the banner will
+          appear again on the next visit.
         </p>
 
         <h2>3. What is stored in your browser</h2>
         <p>
           The site uses local storage only for preferences and limits, never to identify you:
           theme, motion setting, checklist progress, form submission counters (3 per hour and
-          10 per day) and, when the banner is active, your consent choice. You can clear it in
+          10 per day) and your consent choice (accept or decline). You can clear it in
           your browser settings. None of it is sent to our server.
         </p>
 

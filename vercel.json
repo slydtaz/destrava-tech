@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/guias/wifi-publico-seguro/",
+      "destination": "/guias/wifi-publico-como-proteger-seus-dados/",
+      "permanent": true
+    }
+  ]
+}

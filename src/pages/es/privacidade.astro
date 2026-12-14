@@ -22,7 +22,7 @@ const lang: Lang = 'es';
       <span class="kicker">Documento legal</span>
       <h1>Política de Privacidad</h1>
       <p class="lead">
-        Última actualización: 13 de diciembre de 2026.
+        Última actualización: 14 de diciembre de 2026.
       </p>
     </section>
 
@@ -31,7 +31,8 @@ const lang: Lang = 'es';
         <h2>1. Quién es el responsable de los datos</h2>
         <p>
           El sitio {SITE.name} es un proyecto independiente. El responsable de los datos
-          personales es el representante legal del proyecto, quien puede ser contactado en
+          personales es {SITE.legal.responsible}, responsable del proyecto, con sede en
+          {SITE.legal.city}, {SITE.legal.state}, Brasil, quien puede ser contactado en
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
         </p>
 
@@ -63,24 +64,28 @@ const lang: Lang = 'es';
           gestionados por el proveedor de alojamiento Vercel Inc. (<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">política de privacidad de Vercel</a>).
         </p>
 
-        <h3>d) Medición de audiencia</h3>
+        <h3>d) Medición de audiencia (solo con aceptación)</h3>
         <p>
-          El sitio carga Google Tag Manager (contenedor GTM-WLRH4RGN). El contenedor puede
-          activar Google Analytics 4, que registra visitas de forma agregada (página, origen,
-          dispositivo). Esto puede implicar cookies definidas por Google. Google puede tratar
-          esos datos fuera de Brasil, según la
+          El sitio solo carga Google Tag Manager (contenedor GTM-WLRH4RGN) después de que
+          eliges <strong>Aceptar</strong> en el aviso de cookies. Si rechazas, no se carga
+          ningún script de medición y el sitio no usa cookies de Google. Con la aceptación, el
+          contenedor puede activar Google Analytics 4, que registra visitas de forma agregada
+          (página, origen, dispositivo). Esto puede implicar cookies definidas por Google.
+          Google puede tratar esos datos fuera de Brasil, según la
           <a href="https://policies.google.com/privacy?hl=es" rel="noopener noreferrer" target="_blank">política de privacidad de Google</a>.
         </p>
         <p>
-          El aviso de cookies del sitio se activa junto con los anuncios. Mientras la cuenta
-          de AdSense está en revisión, el sitio no muestra anuncios ni cookies publicitarias.
+          La misma aceptación cubre las cookies de publicidad cuando se activen los anuncios
+          de AdSense. Hoy la cuenta está en revisión y el sitio no muestra anuncios. Puedes
+          cambiar tu elección en cualquier momento borrando el almacenamiento local del sitio
+          en el navegador — el aviso aparecerá de nuevo en la próxima visita.
         </p>
 
         <h2>3. Qué se guarda en tu navegador</h2>
         <p>
           El sitio usa almacenamiento local solo para preferencias y límites, nunca para
           identificarte: tema, animaciones, progreso de las listas, contadores de envío (3 por
-          hora y 10 por día) y, cuando el aviso está activo, tu elección de consentimiento.
+          hora y 10 por día) y tu elección de consentimiento (aceptar o rechazar).
           Puedes borrarlo en la configuración del navegador. Nada de eso se envía a nuestro
           servidor.
         </p>

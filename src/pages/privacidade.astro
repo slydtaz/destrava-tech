@@ -12,7 +12,7 @@ import { SITE } from '../site.config';
       <span class="kicker">Documento legal</span>
       <h1>Política de Privacidade</h1>
       <p class="lead">
-        Última atualização: 13 de dezembro de 2026.
+        Última atualização: 14 de dezembro de 2026.
       </p>
     </section>
 
@@ -21,7 +21,8 @@ import { SITE } from '../site.config';
         <h2>1. Quem é o controlador dos dados</h2>
         <p>
           O site {SITE.name} é um projeto independente. O controlador dos dados pessoais é
-          o responsável legal pelo projeto, que pode ser contatado pelo e-mail
+          {SITE.legal.responsible}, responsável pelo projeto, com sede em {SITE.legal.city}/{SITE.legal.state},
+          que pode ser contatado pelo e-mail
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
         </p>
 
@@ -55,17 +56,21 @@ import { SITE } from '../site.config';
           (<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">política de privacidade da Vercel</a>).
         </p>
 
-        <h3>d) Medição de audiência</h3>
+        <h3>d) Medição de audiência (somente com aceite)</h3>
         <p>
-          O site carrega o Google Tag Manager (contêiner GTM-WLRH4RGN). O contêiner pode
-          acionar o Google Analytics 4, que registra visitas de forma agregada (página,
+          O site só carrega o Google Tag Manager (contêiner GTM-WLRH4RGN) depois que você
+          escolhe <strong>Aceitar</strong> no banner de cookies. Se recusar, nenhum script de
+          medição é carregado e o site não usa cookies do Google. Com o aceite, o contêiner
+          pode acionar o Google Analytics 4, que registra visitas de forma agregada (página,
           origem, dispositivo). Isso pode envolver cookies definidos pelo Google. O Google
           pode tratar esses dados fora do Brasil, conforme a
           <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer" target="_blank">política de privacidade do Google</a>.
         </p>
         <p>
-          O banner de cookies do site é ativado junto com os anúncios. Enquanto a conta do
-          AdSense está em análise, o site não exibe anúncios nem cookies de publicidade.
+          O mesmo aceite cobre os cookies de publicidade quando os anúncios do AdSense forem
+          ativados. Hoje a conta está em análise e o site não exibe anúncios. Você pode mudar
+          a escolha a qualquer momento apagando o armazenamento local do site no navegador —
+          o banner aparece de novo na próxima visita.
         </p>
 
         <h2>3. O que fica guardado no seu navegador</h2>
@@ -78,7 +83,7 @@ import { SITE } from '../site.config';
           <li><strong>animações</strong> (ligadas ou desligadas);</li>
           <li><strong>progresso dos checklists</strong> dos guias;</li>
           <li><strong>contagem de envios</strong> de dica e denúncia, para aplicar o limite de 3 por hora e 10 por dia;</li>
-          <li><strong>escolha de consentimento</strong>, quando o banner estiver ativo.</li>
+          <li><strong>escolha de consentimento</strong> (aceitar ou recusar o banner).</li>
         </ul>
         <p>
           Você pode apagar tudo nas configurações do navegador. Nada disso é enviado para

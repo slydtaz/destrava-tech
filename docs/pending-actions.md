@@ -66,6 +66,13 @@ Deploy automático pela integração Git da Vercel após push na `main` (commits
 31. ✅ **FEITO (2026-12-13) - traduções resumidas fora do índice:** 28 guias EN/ES com menos de 700 palavras ou menos de 60% do PT recebem `noindex, follow` e saem do sitemap (103 → 75 URLs). O motivo é objetivo: 336 palavras repetindo um guia de 1.109 é o exemplo clássico de conteúdo de baixo valor.
 32. **PENDENTE - decisões do proprietário (auditoria AdSense):** (a) fundir os dois guias de Wi-Fi — hoje o antigo só tem canonical; (b) decidir se o GTM/GA4 deve esperar consentimento (hoje mede sem banner); (c) se quiser publiar conteúdo de saúde com mais segurança, revisão por profissional antes de divulgar; (d) revisar os Termos com o responsável adulto (nome, cidade/UF e foro continuam pendentes desde novembro).
 
+## Rodada 0.4.5 (2026-12-14 - publicada)
+
+33. ✅ **FEITO (2026-12-14) - dados legais preenchidos:** responsável {Artur Fernandes Macêdo Vinhas}, {Saubara/BA}, aplicado em Privacidade (PT/EN/ES), Termos (PT/EN/ES, com foro da Comarca de Saubara/BA e ressalva do foro do consumidor) e `SITE.legal`. Datas atualizadas para 14/12/2026.
+34. ✅ **FEITO (2026-12-14) - guias de Wi-Fi fundidos:** o conteúdo único do antigo `wifi-publico-seguro` (riscos, viagem/hotel, FAQ) foi incorporado ao guia principal, que passou a 1.735 palavras. O antigo foi removido do conteúdo e recebe redirecionamento 308 via `vercel.json`. O campo `canonical` do schema continua disponível para futuros casos.
+35. ✅ **FEITO (2026-12-14) - GTM condicionado ao consentimento:** o Google Tag Manager não é mais carregado no `<head>`. O banner de cookies aparece para todo visitante; só o "Aceitar" injeta o GTM (e, no futuro, os anúncios). "Recusar" grava a escolha e nenhum script do Google é carregado. Testado: recusar → 0 scripts do Google; aceitar → GTM carregado; visita seguinte com aceite → carrega sozinho, sem banner. A política de privacidade foi ajustada nos três idiomas.
+36. **PENDENTE - decisões do proprietário:** (a) revisão dos guias de saúde (CAR-T, IA em exames) por profissional, se quiser reforço; (b) revisão jurídica dos Termos/Privacidade por advogado (o texto é honesto, não é parecer); (c) `ads.txt` segue "Não encontrado" no painel do AdSense, sem correção possível do nosso lado.
+
 ## Custos
 
 - Hoje: **R$ 0** (hospedagem gratuita, sem domínio próprio).

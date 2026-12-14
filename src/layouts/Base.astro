@@ -43,11 +43,26 @@ const isThinTranslation = thinTranslationPaths().has(normalizedPath);
 <html lang={lang === 'pt' ? 'pt-BR' : lang}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-WLRH4RGN"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      // GTM só carrega depois do aceite no banner de cookies (LGPD).
+      // Quem recusa navega sem script de medição e sem cookie do Google.
+      (() => {
+        window.__dtLoadGtm = () => {
+          if (window.__dtGtmLoaded) return;
+          window.__dtGtmLoaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WLRH4RGN';
+          document.head.appendChild(s);
+        };
+        try {
+          if (localStorage.getItem('dt-consent') === 'accepted') window.__dtLoadGtm();
+        } catch {
+          // localStorage bloqueado: segue sem medição.
+        }
+      })();
     </script>
     <script is:inline>
       // Aplica o tema antes de qualquer CSS para evitar flash de tema claro.
