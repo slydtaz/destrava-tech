@@ -73,7 +73,10 @@ Deploy automático pela integração Git da Vercel após push na `main` (commits
 35. ✅ **FEITO (2026-12-14) - GTM condicionado ao consentimento:** o Google Tag Manager não é mais carregado no `<head>`. O banner de cookies aparece para todo visitante; só o "Aceitar" injeta o GTM (e, no futuro, os anúncios). "Recusar" grava a escolha e nenhum script do Google é carregado. Testado: recusar → 0 scripts do Google; aceitar → GTM carregado; visita seguinte com aceite → carrega sozinho, sem banner. A política de privacidade foi ajustada nos três idiomas.
 36. **PENDENTE - decisões do proprietário:** (a) revisão dos guias de saúde (CAR-T, IA em exames) por profissional, se quiser reforço; (b) revisão jurídica dos Termos/Privacidade por advogado (o texto é honesto, não é parecer); (c) `ads.txt` segue "Não encontrado" no painel do AdSense, sem correção possível do nosso lado.
 
+37. **REVISÃO ads.txt (2026-12-19):** servidor conferido e correto — `https://destrava-tech-rho.vercel.app/ads.txt` responde **200**, `Content-Type: text/plain; charset=utf-8`, corpo exato `google.com, pub-1903855512494155, DIRECT, f08c47fec0942fa0`, sem BOM (60 bytes com LF final); `http://` faz **1 redirect** (308) e entrega 200; `robots.txt` não bloqueia; mesmo retorno para UAs `AdsBot-Google`, `Google-AdsBot`, `Googlebot`. O status "Não encontrado" do AdSense é da **última varredura** (coluna Atualizado em 9/dez 17:00), não do estado atual do arquivo. Segundo a ajuda oficial, o status pode levar dias e até ~1 mês em site com poucas requisições de anúncio; o Site → **Verificar atualizações** ("Check for updates") força nova checagem. Não apagar nem editar o arquivo (muda o tempo de revisão). Observação estrutural: o domínio é um subdomínio gratuito `*.vercel.app`; se após novo rastreio continuar "Não encontrado", o caminho definitivo é domínio próprio. Pendente: clicar "Verificar atualizações" (exige o perfil Brave com login no AdSense conectado).
+
 ## Custos
+
 
 - Hoje: **R$ 0** (hospedagem gratuita, sem domínio próprio).
 - Futuro opcional: domínio .com.br ~R$ 40/ano (compra é ação do responsável).
