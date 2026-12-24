@@ -1,9 +1,9 @@
 ---
 title: 'GitHub Pages: como hospedar um site no GitHub de graça (sem servidor)'
-description: 'Guia prático para publicar um site estático no GitHub Pages: repositório, branch ou pasta /docs, GitHub Actions, domínio próprio, HTTPS, limites do plano gratuito e erros comuns.'
+description: 'Guia prático para publicar um site estático no GitHub Pages: repositório, branch ou pasta /docs, caminhos de CSS e imagens, GitHub Actions, domínio próprio, HTTPS e erros comuns.'
 pillar: github
 lang: pt
-updated: 2026-12-03
+updated: 2026-12-24
 published: 2026-12-03
 sources:
   - name: 'GitHub Docs — Sobre o GitHub Pages'
@@ -14,6 +14,10 @@ sources:
     url: 'https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site'
   - name: 'GitHub Docs — Limites do GitHub Pages'
     url: 'https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits'
+  - name: 'GitHub Docs — Tipos de sites do GitHub Pages'
+    url: 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages'
+  - name: 'MDN — Resolução de referências relativas a uma URL'
+    url: 'https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references'
 ---
 
 Publicar um site não exige servidor próprio. Com o GitHub Pages, o repositório vira a hospedagem: você envia os arquivos, o GitHub constrói e publica o resultado.
@@ -107,6 +111,39 @@ Limites de uso, segundo a documentação:
 - **Acima da cota:** o GitHub pode pedir para reduzir o impacto do site ou usar uma CDN.
 
 O Pages **não é indicado para negócio online, loja virtual ou SaaS**.
+
+## Corrigindo CSS e imagens que somem depois da publicação
+
+Um erro comum em **sites de projeto** é a página abrir, mas aparecer sem cores ou sem imagens. Isso pode acontecer quando o HTML procura os arquivos na raiz do domínio, embora o site esteja publicado dentro de uma subpasta.
+
+Por padrão, um site de projeto do GitHub Pages usa um endereço parecido com `https://<usuario>.github.io/<repositorio>/`. Já um site de usuário ou organização usa `https://<usuario>.github.io/`. Essa diferença muda o resultado de caminhos que começam com barra.
+
+Imagine que o projeto se chama `meu-site` e o arquivo CSS está em `assets/style.css` dentro da pasta publicada:
+
+```html
+<!-- Pode falhar em um site de projeto: procura na raiz do domínio -->
+<link rel="stylesheet" href="/assets/style.css">
+
+<!-- Para uma página na raiz /meu-site/, procura dentro do projeto -->
+<link rel="stylesheet" href="./assets/style.css">
+```
+
+No primeiro caso, o navegador procura `https://<usuario>.github.io/assets/style.css`. No segundo, procura `https://<usuario>.github.io/meu-site/assets/style.css`.
+
+**Atenção:** `./` significa “a partir da pasta da página atual”. Se a página estiver em uma rota mais profunda, como `/meu-site/artigos/`, o mesmo caminho relativo apontará para `/meu-site/artigos/assets/`. Nesse caso, ajuste o caminho (por exemplo, `../assets/`) ou configure a URL-base do gerador de sites. Não copie um caminho sem conferir o endereço final que o navegador montou.
+
+### Como conferir o caminho que está falhando
+
+1. Abra a página publicada no navegador.
+2. Abra as ferramentas de desenvolvedor (no Chrome, pressione **F12** ou **Ctrl + Shift + I**).
+3. Entre na aba **Network** (Rede) e recarregue a página.
+4. Filtre por **CSS** ou **Img** e procure pedidos com status **404**.
+5. Clique no pedido com erro e confira a URL solicitada. Compare-a com o endereço em que o arquivo realmente foi publicado.
+6. Corrija o caminho no HTML ou na configuração de URL-base do gerador e publique novamente.
+
+Se o pedido retornar **200**, mas o estilo ainda não aparecer, confira se o arquivo recebido é mesmo o CSS esperado e veja a aba **Console** em busca de outros erros.
+
+A documentação do GitHub explica que sites de projeto ficam em uma subpasta com o nome do repositório. A MDN detalha como `./`, `../` e `/` são resolvidos em relação ao endereço da página. Consulte as fontes oficiais listadas no início deste guia.
 
 ## Erros comuns
 
