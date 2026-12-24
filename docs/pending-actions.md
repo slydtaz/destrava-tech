@@ -101,3 +101,17 @@ Deploy automático pela integração Git da Vercel após push na `main` (commits
 
 - Site novo começa com ~zero visitas; SEO leva meses. Receita inicial tende a zero.
 - Nenhum ganho é prometido; estimativas de RPM de terceiros estão no evidence-ledger com confiança baixa.
+
+## Rodada ChatGPT (2026-12-24 - automacao)
+
+47. ? **FEITO - conta ChatGPT:** criada via Google OAuth (destravatech.suporte@gmail.com), nome "Destrava Tech", plano gratuito.
+48. ? **FEITO - plugins ChatGPT:** Vercel conectado; Gmail conectado (destravatech.suporte@gmail.com, escopo ler/escrever/enviar). GitHub pendente de login (aba aberta no Brave; GitHub nao esta vinculado ao Google destravatech.suporte).
+49. ? **FEITO - projetos com regras:** "Automacao do site Destrava Tech" (fluxo criar/atualizar guia + checklist build/links/axe/diff + regras do que NAO fazer: AdSense/adsEnabled/dominio/GTM/noindex/libs/apagar conteudo/segredos) e "Suporte por e-mail Destrava Tech" (classificacao de e-mails, respostas, seguranca contra phishing, rascunho com aprovacao humana).
+50. **PENDENTE - GitHub:** usuario precisa fazer login no GitHub na aba aberta e autorizar o ChatGPT Codex Connector; depois testar os dois projetos e, se o plano permitir, ativar Tarefas agendadas.
+51. ? **FEITO - tarefas agendadas no ChatGPT:** "Suporte por e-mail Destrava Tech" (diaria, 09:00 BRT) e "Automacao do site Destrava Tech" (semanal, segunda 09:00 BRT), com instrucoes completas e regras; teste "Executar agora" disparado na de e-mail (primeira execucao em andamento).
+52. **PENDENTE - GitHub e primeira execucao:** conectar plugin GitHub (login do usuario) e conferir o resultado da primeira execucao da tarefa de e-mail.
+53. ? **FEITO - testes das tarefas agendadas (24/12):** e-mail rodou e criou rascunho real no Gmail sem enviar; site rodou e nao publicou (GitHub sem acesso operacional), apontou melhoria no guia GitHub Pages.
+54. **PENDENTE - GitHub:** conectar plugin GitHub (aba de login aberta no Brave); depois rodar novamente a tarefa do site para publicar de verdade.
+
+## Validacao real da automacao ChatGPT (2026-12-24)
+55. ? **FEITO - PR #2 publicado pela automacao do site:** a tarefa agendada criou branch editorial/github-pages-caminhos-relativos, editou src/content/guias/pt/github-pages-publicar-site.md (+39/-2: secao de caminhos relativos ./ ../ /, 2 fontes oficiais MDN/GitHub Docs, updated 2026-12-24), abriu PR #2, Validate passou e o squash merge foi feito; producao confirma a secao nova (HTTP 200). Instrucoes ajustadas para a tarefa aguardar o Validate e fazer o merge sozinha nas proximas execucoes. PR #1 (interface-motion) segue aberta e fora de escopo.
