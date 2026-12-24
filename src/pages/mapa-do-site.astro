@@ -3,10 +3,13 @@ import { getCollection } from 'astro:content';
 import { slugFromId } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { PILLARS, type PillarKey } from '../site.config';
+import { isPausedPillar } from '../lib/indexing.mjs';
 
-const guias = (await getCollection('guias', ({ data }) => !data.draft && data.lang === 'pt')).sort(
-  (a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR')
-);
+const guias = (
+  await getCollection('guias', ({ data }) => !data.draft && data.lang === 'pt')
+)
+  .filter((g) => !isPausedPillar(g.data.pillar))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
 const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
 

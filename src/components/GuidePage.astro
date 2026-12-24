@@ -181,6 +181,9 @@ const checklistReset = t(lang, 'guide.checklistReset');
             <p>{t(lang, 'article.sourcesFallback')}</p>
           )
         }
+        <p class="method-note">
+          {t(lang, 'article.methodNote').replace('{date}', fmt.format(updated))}
+        </p>
         <p>
           {t(lang, 'article.stepsNote')}{' '}
           <a href={localizedPath(lang, '/contato/')}>{t(lang, 'article.reportLink')}</a>.

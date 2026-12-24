@@ -1,5 +1,5 @@
 ---
-title: 'ChatGPT, Gemini ou Meta AI: qual usar para cada tarefa'
+title: 'Meta AI ou Gemini? ChatGPT, Gemini e Meta AI: qual usar para cada tarefa'
 description: 'Comparação prática entre ChatGPT, Gemini e Meta AI: qual serve para texto, estudo, código, pesquisa e imagens, como cada empresa usa seus dados e quando vale pagar.'
 pillar: ia
 lang: pt

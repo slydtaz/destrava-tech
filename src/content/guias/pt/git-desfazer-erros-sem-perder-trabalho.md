@@ -1,5 +1,5 @@
 ---
-title: 'Git: como desfazer erros sem apagar seu trabalho'
+title: 'Git: como desfazer o último commit (e outros erros) sem apagar seu trabalho'
 description: 'A diferença entre restore, reset, revert e reflog, com o comando certo para cada situação: descartar mudança, tirar arquivo do stage, corrigir o último commit, desfazer commit já enviado e recuperar o que parecia perdido.'
 pillar: github
 lang: pt

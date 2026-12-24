@@ -4,10 +4,13 @@ import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { PILLARS, type PillarKey } from '../../site.config';
 import { slugFromId, t } from '../../i18n';
+import { isPausedPillar } from '../../lib/indexing.mjs';
 
-const guias = (await getCollection('guias', ({ data }) => !data.draft && data.lang === 'pt')).sort(
-  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
-);
+const guias = (
+  await getCollection('guias', ({ data }) => !data.draft && data.lang === 'pt')
+)
+  .filter((g) => !isPausedPillar(g.data.pillar))
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf());
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
 ---
 

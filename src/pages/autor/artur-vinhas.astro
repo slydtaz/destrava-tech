@@ -3,12 +3,15 @@ import { getCollection } from 'astro:content';
 import { slugFromId } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import { SITE, PILLARS, type PillarKey } from '../../site.config';
+import { isPausedPillar } from '../../lib/indexing.mjs';
 
-const guias = (await getCollection('guias', ({ data }) => !data.draft && data.lang === 'pt')).sort(
-  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
-);
+const guias = (
+  await getCollection('guias', ({ data }) => !data.draft && data.lang === 'pt')
+)
+  .filter((g) => !isPausedPillar(g.data.pillar))
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf());
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
-const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' });
+const fmt = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
 const authorUrl = new URL(Astro.url.pathname, SITE.url).href;
 
 const jsonLd = {
@@ -97,6 +100,22 @@ const jsonLd = {
           O processo completo, incluindo uso de IA, fontes, correções e atualizações, está na
           <a href="/politica-editorial/">Política Editorial</a>.
         </p>
+
+        <h2>Onde o projeto é feito</h2>
+        <p>
+          Moro em Saubara, na Bahia. O site é um projeto independente, conduzido com o apoio
+          de um responsável adulto, sem redação nem equipe: quem pesquisa, escreve, revisa e
+          publica é uma pessoa só. Por isso os guias saem em ritmo menor e as correções
+          dependem de quem lê avisar.
+        </p>
+
+        <h2>O que não faço</h2>
+        <ul>
+          <li><strong>Não sou suporte oficial</strong> de WhatsApp, Google, bancos ou fabricantes, e não tenho acesso à sua conta.</li>
+          <li><strong>Não dou orientação médica, jurídica ou financeira</strong> para casos individuais. Quando um guia toca nesses temas, ele aponta o órgão ou a fonte oficial para você conferir.</li>
+          <li><strong>Não prometo resultado</strong>: recuperar conta, reaver dinheiro ou blindar aparelho contra todo golpe depende de fatores que não controlo.</li>
+          <li><strong>Não vendo posição</strong> nem escondo limitação de aplicativo por causa de anunciante.</li>
+        </ul>
 
         <h2>Independência</h2>
         <p>

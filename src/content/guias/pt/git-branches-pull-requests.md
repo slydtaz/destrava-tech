@@ -1,6 +1,6 @@
 ---
 title: 'Branch, commit e pull request: como contribuir em código sem quebrar nada'
-description: 'Guia prático de Git e GitHub: por que usar branch, como criar, commitar, enviar, abrir pull request, pedir revisão, mesclar e resolver conflitos.'
+description: 'Guia prático de Git e GitHub: por que usar branch, como criar, commitar, enviar, abrir pull request, pedir revisão, como dar merge no GitHub e resolver conflitos.'
 pillar: github
 lang: pt
 updated: 2026-12-03

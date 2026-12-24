@@ -1,6 +1,6 @@
 ---
-title: 'GitHub do zero: primeiros passos com Git e código'
-description: 'Guia de iniciante: a diferença entre Git e GitHub, criação de conta com verificação em duas etapas, primeiro repositório, primeiro commit, clonagem e o ciclo add, commit e push.'
+title: 'GitHub do zero: como funciona, primeiros passos e primeiro repositório'
+description: 'Como funciona o GitHub na prática para iniciantes: a diferença entre Git e GitHub, criação de conta com verificação em duas etapas, primeiro repositório, primeiro commit, clonagem e o ciclo add, commit e push.'
 pillar: github
 lang: pt
 updated: 2026-12-03

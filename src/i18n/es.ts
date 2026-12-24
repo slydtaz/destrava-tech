@@ -67,6 +67,7 @@ const dict = {
   'article.sourcesFallback': 'Esta guía usa pasos generales de las aplicaciones. Consulta siempre el soporte oficial.',
   'article.stepsNote': 'Los pasos pueden variar un poco según la versión de la aplicación y el modelo del dispositivo. ¿Encontraste algo distinto?',
   'article.reportLink': 'Avísanos',
+  'article.methodNote': 'Cómo se hizo esta guía: investigación en documentación oficial y en las fuentes listadas arriba, redacción en lenguaje sencillo y revisión humana antes de publicar. La IA se usa como apoyo para organizar ideas y revisar el lenguaje; la verificación de datos y la decisión final son humanas. Última revisión: {date}.',
   'article.toc': 'En esta guía',
   'article.copyLink': 'Copiar enlace de esta guía',
   'article.copied': 'Enlace copiado',

@@ -12,8 +12,7 @@ import AdblockNotice from '../components/AdblockNotice.astro';
 import { SITE } from '../site.config';
 import { LANGS, alternateUrl, t } from '../i18n';
 import type { Lang } from '../i18n';
-import { thinTranslationPaths } from '../lib/thin-translations.mjs';
-import { langHasBarePath } from '../lib/translations.mjs';
+import { isNoindexPath } from '../lib/indexing.mjs';
 
 interface Props {
   title: string;
@@ -36,7 +35,7 @@ const canonical = canonicalUrl ?? new URL(Astro.url.pathname, SITE.url).href;
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const ogLocale: Record<Lang, string> = { pt: 'pt_BR', en: 'en_US', es: 'es_ES' };
 const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const isThinTranslation = thinTranslationPaths().has(normalizedPath);
+const noindex = isNoindexPath(normalizedPath);
 ---
 
 <!doctype html>
@@ -108,12 +107,12 @@ const isThinTranslation = thinTranslationPaths().has(normalizedPath);
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author.name} />
     <link rel="canonical" href={canonical} />
-    {isThinTranslation && <meta name="robots" content="noindex, follow" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" hreflang="x-default" href={alternateUrl('pt', path)} />
     {
-      LANGS.filter((l) => l === 'pt' || langHasBarePath(l, path)).map((l) => (
+      LANGS.filter((l) => l === 'pt').map((l) => (
         <link rel="alternate" hreflang={l === 'pt' ? 'pt-BR' : l} href={alternateUrl(l, path)} />
       ))
     }

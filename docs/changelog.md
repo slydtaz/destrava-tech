@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.6 - 2026-12-24 (publicado)
+
+- **Cópia duplicada removida**: projeto Vercel `slydtx/interface-motion` apagado; `https://interface-motion.vercel.app/` passou a responder 404. Era uma versão antiga completa do site no ar.
+- **Política de indexação** (`src/lib/indexing.mjs`): todas as páginas EN/ES (28 guias + 14 páginas estáticas) recebem `noindex, follow` e saem do sitemap; `/buscar/` também; os pilares **Política e cidadania** e **Ciência e descobertas** (8 guias) foram pausados — saem do índice, do sitemap, da home, da lista de guias, do mapa do site e da página do autor. Sitemap: 74 → **51 URLs** (37 guias de tecnologia + 14 páginas do site).
+- **hreflang**: só PT (x-default + pt-BR), já que as outras línguas estão fora do índice.
+- **Transparência em cada guia**: caixa "Como este guia foi feito" com método, uso de IA como apoio, revisão humana e data da última revisão.
+- **Página do autor**: cidade (Saubara/BA), seção "O que não faço" e data do último guia em UTC.
+- **Títulos/descrições** de 5 guias ajustados para as consultas que já aparecem no Search Console (ex.: "como funciona o github", "desfazer último commit", "meta ai ou gemini", "hospedar um site no github", "dar merge no github").
+- **Verificação**: build 103 páginas; 51 indexáveis e 51 com noindex; axe 0 violações em home, guias, mapa, autor e guia.
+
 ## 0.4.5 - 2026-12-14 (publicado)
 
 - **Dados legais preenchidos**: responsável Artur Fernandes Macêdo Vinhas, Saubara/BA, em Privacidade e Termos (PT/EN/ES), com foro da Comarca de Saubara/BA e ressalva do foro do consumidor. Datas para 14/12/2026.

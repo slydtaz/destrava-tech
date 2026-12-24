@@ -1,5 +1,5 @@
 ---
-title: 'GitHub Pages: como publicar seu site sem servidor'
+title: 'GitHub Pages: como hospedar um site no GitHub de graça (sem servidor)'
 description: 'Guia prático para publicar um site estático no GitHub Pages: repositório, branch ou pasta /docs, GitHub Actions, domínio próprio, HTTPS, limites do plano gratuito e erros comuns.'
 pillar: github
 lang: pt

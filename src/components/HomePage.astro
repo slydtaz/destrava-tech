@@ -6,6 +6,7 @@ import Illustration from './Illustration.astro';
 import TranslationNotice from './TranslationNotice.astro';
 import { SITE, PILLARS, type PillarKey } from '../site.config';
 import { localizedPath, slugFromId, t, type Lang } from '../i18n';
+import { isPausedPillar } from '../lib/indexing.mjs';
 import topicos from '../content/data/topicos-30dias.json';
 
 interface Props {
@@ -15,9 +16,11 @@ interface Props {
 const { lang } = Astro.props;
 
 // Mesmo filtro dos artigos: só guias do idioma atual, sem misturar prefixos.
-const guias = (await getCollection('guias', ({ data }) => !data.draft && data.lang === lang)).sort(
-  (a, b) => b.data.updated.valueOf() - a.data.updated.valueOf()
-);
+const guias = (
+  await getCollection('guias', ({ data }) => !data.draft && data.lang === lang)
+)
+  .filter((g) => !isPausedPillar(g.data.pillar))
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf());
 const latest = guias.slice(0, 6);
 const pillarKeys = Object.keys(PILLARS) as PillarKey[];
 const hotTop = [...topicos.topicos]

@@ -67,6 +67,7 @@ const dict = {
   'article.sourcesFallback': 'This guide uses general app steps. Always check the official support.',
   'article.stepsNote': 'The steps may vary slightly depending on the app version and the device model. Found something different?',
   'article.reportLink': 'Let us know',
+  'article.methodNote': 'How this guide was made: research in official documentation and the sources listed above, plain-language writing and human review before publishing. AI is used as support for organizing ideas and reviewing language; fact-checking and the final decision are human. Last reviewed on {date}.',
   'article.toc': 'On this page',
   'article.copyLink': 'Copy link to this guide',
   'article.copied': 'Link copied',

@@ -75,6 +75,14 @@ Deploy automático pela integração Git da Vercel após push na `main` (commits
 
 37. **REVISÃO ads.txt (2026-12-19):** servidor conferido e correto — `https://destrava-tech-rho.vercel.app/ads.txt` responde **200**, `Content-Type: text/plain; charset=utf-8`, corpo exato `google.com, pub-1903855512494155, DIRECT, f08c47fec0942fa0`, sem BOM (60 bytes com LF final); `http://` faz **1 redirect** (308) e entrega 200; `robots.txt` não bloqueia; mesmo retorno para UAs `AdsBot-Google`, `Google-AdsBot`, `Googlebot`. O status "Não encontrado" do AdSense é da **última varredura** (coluna Atualizado em 9/dez 17:00), não do estado atual do arquivo. Segundo a ajuda oficial, o status pode levar dias e até ~1 mês em site com poucas requisições de anúncio; o Site → **Verificar atualizações** ("Check for updates") força nova checagem. Não apagar nem editar o arquivo (muda o tempo de revisão). Observação estrutural: o domínio é um subdomínio gratuito `*.vercel.app`; se após novo rastreio continuar "Não encontrado", o caminho definitivo é domínio próprio. Pendente: clicar "Verificar atualizações" (exige o perfil Brave com login no AdSense conectado).
 
+## Rodada 0.4.6 (2026-12-24 - publicado)
+
+38. ✅ **FEITO (2026-12-24) - cópia duplicada removida:** `vercel project delete interface-motion --confirm-name interface-motion --scope slydtx`; `interface-motion.vercel.app` agora dá 404.
+39. ✅ **FEITO (2026-12-24) - política de indexação:** `src/lib/indexing.mjs` centraliza o noindex. Saíram do índice e do sitemap (74 → 51 URLs): todas as 28 páginas EN/ES (incluindo home, contato, sobre, termos, privacidade, autor, lista) + `/buscar/` + os 8 guias de Política e Ciência (pilares pausados, também removidos das listagens). `hreflang` agora só PT.
+40. ✅ **FEITO (2026-12-24) - confiança/SEO:** caixa “Como este guia foi feito” em todos os guias; página do autor com cidade e “O que não faço”; títulos/descrições de 5 guias ajustados para consultas já vistas no Search Console.
+41. **PENDENTE - tráfego:** 29 dias até 23/12: 1.190 impressões, 1 clique. AdSense pede “presença consistente na web” e “interesse do usuário”: continuar publicando pouco e melhor, ganhar links/menções e só então reenviar. Domínio próprio ficou fora por decisão do proprietário (“menos o domínio próprio”).
+42. **PENDENTE - reenvio ao AdSense:** só depois de novas melhorias de conteúdo e algumas semanas de tráfego; a caixa “Confirmo que corrija os problemas” + “Pedir revisão” não foram acionadas.
+
 ## Custos
 
 
