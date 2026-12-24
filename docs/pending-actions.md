@@ -83,6 +83,13 @@ Deploy automático pela integração Git da Vercel após push na `main` (commits
 41. **PENDENTE - tráfego:** 29 dias até 23/12: 1.190 impressões, 1 clique. AdSense pede “presença consistente na web” e “interesse do usuário”: continuar publicando pouco e melhor, ganhar links/menções e só então reenviar. Domínio próprio ficou fora por decisão do proprietário (“menos o domínio próprio”).
 42. **PENDENTE - reenvio ao AdSense:** só depois de novas melhorias de conteúdo e algumas semanas de tráfego; a caixa “Confirmo que corrija os problemas” + “Pedir revisão” não foram acionadas.
 
+## Rodada 0.4.7 (2026-12-24 - publicada)
+
+43. ✅ **FEITO (2026-12-24) - ferramenta “Gerador de senha”:** `/ferramentas/gerador-de-senha/`, gerada no navegador com `crypto.getRandomValues` (sorteio sem viés), 8–64 caracteres, 4 conjuntos, medidor de entropia, copiar, fallback sem JS; no rodapé, no mapa do site e linkada em 3 guias de segurança. Testada no navegador; axe 0.
+44. ✅ **FEITO (2026-12-24) - RSS e IndexNow:** `/rss.xml` (30 guias) com `<link rel="alternate">` no `<head>`; arquivo-chave IndexNow na raiz (`/dfd4cada85920b007884fee999cbaf41.txt`) e envio das 52 URLs do sitemap para Bing/Yandex (HTTP 202).
+45. ✅ **FEITO (2026-12-24) - link quebrado no glossário:** duas referências ao antigo `/guias/wifi-publico-seguro/` atualizadas para o guia unificado.
+46. **PENDENTE - tráfego e reenvio:** monitorar Search Console/Bing nas próximas semanas; quando houver cliques orgânicos consistentes, reenviar ao AdSense (não clicado ainda). Domínio próprio segue fora por decisão do proprietário.
+
 ## Custos
 
 
