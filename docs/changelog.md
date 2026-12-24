@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.7 - 2026-12-24 (publicado)
+
+- **Ferramenta nova: gerador de senha** (`/ferramentas/gerador-de-senha/`) — roda 100% no navegador com `crypto.getRandomValues`, sorteio sem viés, comprimento de 8 a 64, conjuntos de caracteres configuráveis, medidor de entropia em bits, botão de copiar e fallback sem JavaScript. Nenhuma senha é enviada ou salva. Texto de apoio (~900 palavras) e FAQ.
+- **Links**: rodapé (“Gerador de senha”), mapa do site e três guias de segurança apontando para a ferramenta.
+- **Feed RSS** em `/rss.xml` (30 guias PT de tecnologia, com `<link rel="alternate">` no `<head>`).
+- **IndexNow**: arquivo-chave na raiz e envio das URLs do sitemap para Bing/Yandex (sem conta necessária).
+- **Verificação**: build 104 páginas; sitemap 52 URLs; gerador testado (20→32 caracteres, só símbolos, limite sem seleção, status, medidor, copiar) e axe 0 violações na página.
+
 ## 0.4.6 - 2026-12-24 (publicado)
 
 - **Cópia duplicada removida**: projeto Vercel `slydtx/interface-motion` apagado; `https://interface-motion.vercel.app/` passou a responder 404. Era uma versão antiga completa do site no ar.

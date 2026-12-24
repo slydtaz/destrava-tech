@@ -32,7 +32,7 @@ A CISA resume a senha forte em três pontos: **longa** (pelo menos 16 caracteres
 
 Um gerenciador resolve: gera senhas aleatórias, guarda cada uma no lugar certo e preenche o login. Você decora só a senha do gerenciador — pode ser uma frase de palavras sem relação.
 
-Não anote a senha-mestra em bloco de notas do celular; guarde o código de recuperação em papel. Veja o [guia de senhas fortes](/guias/senhas-fortes-gerenciador-de-senhas/).
+Não anote a senha-mestra em bloco de notas do celular; guarde o código de recuperação em papel. Veja o [guia de senhas fortes](/guias/senhas-fortes-gerenciador-de-senhas/). Para criar uma senha aleatória agora, use o [gerador de senha](/ferramentas/gerador-de-senha/).
 
 ## Verificação em duas etapas e passkey
 

@@ -25,6 +25,7 @@ const dict = {
   'footer.tips': 'Send a tip',
   'footer.report': 'Report content',
   'footer.glossary': 'Glossary',
+  'footer.toolPassword': 'Password generator',
   'footer.search': 'Search',
   'footer.sitemap': 'Sitemap',
   'footer.faq': 'FAQ',

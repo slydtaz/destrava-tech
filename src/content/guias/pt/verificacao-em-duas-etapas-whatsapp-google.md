@@ -72,7 +72,7 @@ De nada adianta proteger o WhatsApp se o e-mail que recupera a conta estiver abe
 - **E-mail principal:** ative a verificação em duas etapas também no Gmail, Outlook ou Yahoo. Quem entra no seu e-mail reseta a senha de quase tudo.
 - **Operadora:** ative uma senha de atendimento e desconfie de pedidos de portabilidade que você não fez. O golpe da clonagem de chip começa aí.
 - **Banco:** use o app oficial, ative notificações e limites de Pix. Não faça transferência guiado por telefone.
-- **Senhas:** use um gerenciador de senhas e não repita a mesma senha em contas diferentes.
+- **Senhas:** use um gerenciador de senhas e não repita a mesma senha em contas diferentes. Para gerar uma senha aleatória, use o [gerador de senha](/ferramentas/gerador-de-senha/).
 
 ## Se você perder o celular
 

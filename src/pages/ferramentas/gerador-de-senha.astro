@@ -1,0 +1,307 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
+
+const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Gerador de senha segura do Destrava Tech',
+  url: pageUrl,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Qualquer navegador moderno',
+  inLanguage: 'pt-BR',
+  description:
+    'Gerador de senha aleatória que roda inteiramente no navegador, sem enviar nem salvar os dados.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+};
+---
+
+<Base
+  title="Gerador de senha segura e grátis (roda no seu navegador)"
+  description="Crie senhas aleatórias fortes com o tamanho que você quiser. A geração acontece no seu navegador, com criptografia do próprio aparelho, e nada é enviado nem salvo."
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <section class="hero">
+      <span class="kicker">Ferramenta grátis</span>
+      <h1>Gerador de senha segura</h1>
+      <p class="lead">
+        Crie uma senha aleatória e forte na hora. A conta é feita <strong>no seu navegador</strong>:
+        nada é enviado para servidor nenhum e nada fica salvo depois que você fecha a página.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="gerador">
+      <h2 id="gerador" class="visually-hidden">Gerar senha</h2>
+
+      <form class="pwgen" data-pwgen novalidate>
+        <div class="pwgen-output-row">
+          <label class="pwgen-label" for="pw-output">Senha gerada</label>
+          <input
+            id="pw-output"
+            class="pwgen-output"
+            type="text"
+            readonly
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-describedby="pw-privacy"
+            data-pw-output
+          />
+        </div>
+
+        <div class="pwgen-actions">
+          <button class="button" type="submit" data-pw-generate>Gerar outra senha</button>
+          <button
+            class="button secondary"
+            type="button"
+            data-pw-copy
+            data-label="Copiar"
+            data-label-copied="Copiado"
+          >Copiar</button>
+        </div>
+
+        <p class="pwgen-status" role="status" aria-live="polite" data-pw-status></p>
+
+        <div class="pwgen-strength" aria-live="polite">
+          <span class="pwgen-strength-label">Força estimada:</span>
+          <strong data-pw-strength>—</strong>
+          <span class="pwgen-strength-track" aria-hidden="true"><span class="pwgen-strength-bar" data-pw-strength-bar></span></span>
+        </div>
+
+        <div class="pwgen-options">
+          <div class="field pwgen-length">
+            <label for="pw-length">Tamanho: <strong data-pw-length-label>20</strong> caracteres</label>
+            <input id="pw-length" type="range" min="8" max="64" step="1" value="20" data-pw-length />
+          </div>
+
+          <fieldset class="pwgen-sets">
+            <legend>Incluir</legend>
+            <label><input type="checkbox" checked data-pw-set="upper" /> Maiúsculas (A–Z)</label>
+            <label><input type="checkbox" checked data-pw-set="lower" /> Minúsculas (a–z)</label>
+            <label><input type="checkbox" checked data-pw-set="digits" /> Números (2–9)</label>
+            <label><input type="checkbox" checked data-pw-set="symbols" /> Símbolos (!@#$…)</label>
+          </fieldset>
+        </div>
+
+        <p id="pw-privacy" class="field-hint">
+          Tudo acontece neste aparelho, usando o gerador criptográfico do navegador
+          (<code>crypto.getRandomValues</code>). Funciona sem internet depois de aberta; a página
+          não registra a senha, não usa cookies para isso e não tem botão de “salvar”.
+        </p>
+        <p class="pwgen-fallback" data-pw-fallback hidden>
+          Seu navegador não expõe o gerador criptográfico necessário. Use um navegador atualizado
+          (Chrome, Firefox, Edge, Safari ou Brave) para gerar a senha com segurança.
+        </p>
+      </form>
+    </section>
+
+    <section class="section">
+      <div class="legal-body">
+        <h2>Por que usar um gerador em vez de inventar</h2>
+        <p>
+          A cabeça humana é ruim em aleatoriedade. Sem perceber, repetimos padrões: nome de
+          alguém, data, time, cidade, “senha” com número no fim, troca de letra por símbolo
+          (<code>@</code> no lugar de <code>a</code>). São justamente as primeiras combinações
+          que ferramentas de ataque testam.
+        </p>
+        <p>
+          Outro hábito caro é reutilizar a mesma senha. Quando um site vaza, quem roubou os dados
+          tenta a mesma combinação no e-mail, no banco e nas redes sociais. Senha única por conta
+          resolve isso — e só um gerador torna isso prático.
+        </p>
+
+        <h2>Tamanho importa mais do que “símbolo bonito”</h2>
+        <p>
+          A força de uma senha aleatória vem do tamanho do conjunto de caracteres e do
+          comprimento. Cada caractere a mais multiplica as possibilidades. Por isso uma senha
+          aleatória de 16 caracteres é muito mais difícil de adivinhar do que uma palavra curta
+          cheia de enfeites.
+        </p>
+        <p>
+          O número em <strong>bits</strong> mostrado acima é uma estimativa da entropia: ele diz
+          quantas tentativas, em média, seriam necessárias para acertar a senha sorteada. Acima
+          de 80 bits já é bastante forte; 20 caracteres com todos os tipos passa de 120 bits.
+        </p>
+
+        <h2>Como este gerador funciona</h2>
+        <ul>
+          <li><strong>Fonte aleatória:</strong> usa <code>crypto.getRandomValues</code>, o gerador criptográfico do navegador — não <code>Math.random</code>.</li>
+          <li><strong>Sem viés:</strong> o sorteio descarta valores fora da faixa para cada caractere ter a mesma chance.</li>
+          <li><strong>Garantia:</strong> se você marcar maiúsculas, minúsculas, números e símbolos, a senha tem pelo menos um de cada tipo, e a ordem é embaralhada.</li>
+          <li><strong>Sem letras confundíveis:</strong> o conjunto evita <code>I</code>, <code>O</code>, <code>0</code>, <code>1</code> e <code>l</code>, para você não errar ao digitar no celular.</li>
+          <li><strong>Sem rede:</strong> nada é enviado para servidor, nem para o nosso. Você pode até desconectar da internet depois de abrir a página.</li>
+        </ul>
+
+        <h2>Senha ou frase-senha?</h2>
+        <p>
+          Senha aleatória curta (16 a 24 caracteres) é ótima para o gerenciador de senhas guardar.
+          Se você precisa <em>decorar</em> uma senha — a do próprio gerenciador ou do computador —
+          uma frase-senha de 4 a 6 palavras aleatórias costuma ser mais fácil de lembrar e ainda
+          longa o bastante. O ponto fraco é escolher palavras ligadas a você; use palavras
+          sorteadas ou o método de dados.
+        </p>
+
+        <h2>Onde guardar</h2>
+        <ol>
+          <li>Use um <a href="/guias/senhas-fortes-gerenciador-de-senhas/">gerenciador de senhas</a> para guardar tudo.</li>
+          <li>Ative a <a href="/guias/verificacao-em-duas-etapas-whatsapp-google/">verificação em duas etapas</a> nas contas importantes — senha forte sozinha não basta.</li>
+          <li>Comece pelo <a href="/guias/email-seguro-2fa-recuperacao/">e-mail</a>, porque é por ele que quase todo login é recuperado.</li>
+          <li>Tenha um código de recuperação guardado fora do celular, em papel ou em outro lugar seguro.</li>
+        </ol>
+
+        <h2>Erros comuns que anulam a senha forte</h2>
+        <ul>
+          <li><strong>Guardar no bloco de notas do celular</strong> ou em foto: fica visível para quem pegar o aparelho.</li>
+          <li><strong>Mandar a senha por WhatsApp</strong> ou e-mail: conversa pode ser lida e backup pode vazar.</li>
+          <li><strong>Usar a mesma senha em dois sites</strong> “só nos que não importam”. Um site fraco vaza e compromete o resto.</li>
+          <li><strong>Salvar no navegador de um computador compartilhado</strong>: qualquer pessoa que usar o perfil é logada sem digitar nada.</li>
+          <li><strong>Trocar só um número</strong> quando o site pede para atualizar: <code>Senha1</code> vira <code>Senha2</code> e continua previsível.</li>
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>A senha é enviada para vocês ou para alguém?</h3>
+        <p>
+          Não. O sorteio acontece no seu navegador e a senha não sai do aparelho. O código desta
+          página está publicado no repositório do site para quem quiser conferir.
+        </p>
+        <h3>Posso usar esta senha no banco e no e-mail?</h3>
+        <p>
+          Pode. Ela é aleatória e tem entropia suficiente com 16 caracteres ou mais. Só guarde-a
+          num gerenciador de senhas em vez de anotar em papel visível.
+        </p>
+        <h3>Quantos caracteres devo escolher?</h3>
+        <p>
+          Para a maioria das contas, 16 a 20 com todos os tipos é ótimo. Para a senha mestra do
+          gerenciador, 24 ou mais.
+        </p>
+        <h3>O gerador funciona sem internet?</h3>
+        <p>
+          A parte de gerar, sim: ela roda no navegador. A página em si precisa ter sido carregada
+          uma vez. Depois disso, gerar e copiar não usam rede.
+        </p>
+        <h3>Por que não tem letra “O”, “I” ou número “1”?</h3>
+        <p>
+          Para evitar confusão na hora de digitar. O conjunto menor não enfraquece a senha: o
+          tamanho escolhido continua valendo e a entropia aparece na barra.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pwgen {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: 42rem;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pwgen-output-row {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pwgen-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .pwgen-output {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding: var(--space-2) var(--space-3);
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: clamp(1rem, 2.6vw, 1.35rem);
+    letter-spacing: 0.04em;
+    color: var(--color-foreground);
+    background: var(--color-background);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+  }
+
+  .pwgen-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pwgen-status {
+    min-block-size: 1.4em;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+  }
+
+  .pwgen-strength {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: 0.9rem;
+  }
+
+  .pwgen-strength-track {
+    flex: 1 1 8rem;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-muted);
+    overflow: hidden;
+  }
+
+  .pwgen-strength-bar {
+    display: block;
+    block-size: 100%;
+    inline-size: 0%;
+    background: var(--color-primary);
+    transition: inline-size var(--transition);
+  }
+
+  .pwgen-options {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pwgen-length input[type='range'] {
+    inline-size: 100%;
+    min-block-size: 44px;
+    accent-color: var(--color-primary);
+  }
+
+  .pwgen-sets {
+    margin: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .pwgen-sets legend {
+    padding-inline: var(--space-2);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .pwgen-sets label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 44px;
+    cursor: pointer;
+  }
+
+  .pwgen-fallback {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-destructive);
+    border-radius: var(--radius);
+    color: var(--color-destructive);
+  }
+</style>

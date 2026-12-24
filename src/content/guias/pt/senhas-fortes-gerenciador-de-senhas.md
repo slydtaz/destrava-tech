@@ -32,6 +32,8 @@ O problema óbvio: ninguém decora 40 senhas. É aí que entra o gerenciador.
 
 “Senha123!” parece segura por causa do símbolo, mas é uma das primeiras combinações testadas. O mesmo vale para `Brasil2026`, `Familia@123` e a data de nascimento com um ponto no meio.
 
+Quer gerar uma agora? Use o [gerador de senha do site](/ferramentas/gerador-de-senha/) — ele roda no seu navegador e não envia nada para servidor nenhum.
+
 ## A frase-senha: a única que você decora
 
 A técnica mais fácil e forte é a **frase-senha**: junte 4 ou 5 palavras aleatórias que formem uma imagem mental absurda — quanto mais estranha, mais memorável:
